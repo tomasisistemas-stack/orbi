@@ -1603,7 +1603,7 @@ end;
 procedure TFmOrdemCompra.CarregaUltimasCompras(produto: string);
 begin
   Q_UltimasCompras.Close;
-  Q_UltimasCompras.ParamByName('produto').Value := produto;
+  Q_UltimasCompras.ParamByName('produto').AsInteger := StrToIntDef(Trim(produto), 0);
   Q_UltimasCompras.Open;
 end;
 

@@ -227,6 +227,7 @@ object Fr_PDV: TFr_PDV
       TabOrder = 4
       Text = '0,00'
       OnExit = edDescontoItemExit
+      OnKeyPress = edDescontoItemKeyPress
     end
     object edTotalItem: TEdit
       Left = 769

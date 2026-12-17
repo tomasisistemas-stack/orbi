@@ -12,8 +12,8 @@ object fr_ultimas_vendas: Tfr_ultimas_vendas
   Font.Style = []
   KeyPreview = True
   OldCreateOrder = False
-  OnClose = FormClose
   Position = poScreenCenter
+  OnClose = FormClose
   OnKeyPress = FormKeyPress
   OnShow = FormShow
   PixelsPerInch = 96

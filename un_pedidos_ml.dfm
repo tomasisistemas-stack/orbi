@@ -164,6 +164,8 @@ object FrPedidosML: TFrPedidosML
     TitleFont.Name = 'MS Sans Serif'
     TitleFont.Style = []
     OnDrawColumnCell = dgPedidosDrawColumnCell
+    OnDblClick = dgPedidosDblClick
+    OnMouseUp = dgPedidosMouseUp
   end
   object dsPedidos: TDataSource
     DataSet = qPedidos
@@ -173,17 +175,54 @@ object FrPedidosML: TFrPedidosML
   object qPedidos: TFDQuery
     Connection = dao.CN
     SQL.Strings = (
+      'select '
+      '  q.numdoc,'
+      '  q.buyer_name,'
+      '  q.total_amount,'
+      '  q.taxa_ml,'
+      '  q.taxa_frete,'
+      '  q.data_fechamento,'
+      '  q.status,'
+      '  q.tem_danfe,'
+      '  q.tem_etiq, '
+      '  q.tot_liquido,'
+      '  q.custo,'
+      '  cast(case when q.custo > 0 '
       
-        'select m.numdoc, cast(upper(m.buyer_name) as varchar(200)) buyer' +
-        '_name, m.total_amount,'
-      'm.taxa_ml, m.taxa_frete, m.data_fechamento,'
+        '       then (((q.tot_liquido - q.taxa_frete - q.taxa_ml - q.cust' +
+        'o) / (q.custo + q.taxa_frete + q.taxa_ml)) * 100) '
+      '  else 0'
+      '  end as numeric(15,2)) margem'
+      'from'
+      '('
+      '   select '
+      '     m.numdoc, '
+      '     cast(upper(m.buyer_name) as varchar(200)) buyer_name, '
+      '     m.total_amount,'
+      '     m.taxa_ml, '
+      '     m.taxa_frete, '
+      '     m.data_fechamento,'
       
-        'cast(case v.faturado when 0 then '#39'FATURAR'#39' when 1 then '#39'FATURADO' +
-        #39
-      'when 2 then '#39'CANCELADO'#39' end as varchar(100)) status'
+        '     cast(case when v.chave_nfe is not null then 1 else 0 end as' +
+        ' varchar(50)) tem_danfe, '
+      
+        '     (select cast(count(*) as varchar(50)) from ml_nfe_envio e w' +
+        'here e.numdoc = m.numdoc and e.etiqueta is not null) tem_etiq, '
+      '     cast(case v.faturado when 0 then '#39'FATURAR'#39' '
+      '                          when 1 then '#39'FATURADO'#39
+      '                          when 2 then '#39'CANCELADO'#39' '
+      '          end as varchar(100)) status,'
+      '     v.tot_liquido,'
+      '     (select sum(p.custo * vc.qtd) '
+      '      from vendas2 vc '
+      '      inner join produto p on p.cod_produto = vc.cod_produto'
+      '      where vc.numdoc = v.NUMDOC) custo'
+      ''
       'from ml_pedido m'
       'inner join vendas1 v on v.numdoc = m.numdoc'
-      'order by 1 desc')
+      ') q'
+      'order by 2 desc'
+      '')
     Left = 120
     Top = 120
     object qPedidosnumdoc: TIntegerField
@@ -208,14 +247,6 @@ object FrPedidosML: TFrPedidosML
       ReadOnly = True
       Size = 100
     end
-    object qPedidostotal_amount: TBCDField
-      DisplayLabel = 'Valor'
-      FieldName = 'total_amount'
-      Origin = 'total_amount'
-      currency = True
-      Precision = 15
-      Size = 2
-    end
     object qPedidosstatus: TStringField
       AutoGenerateValue = arDefault
       DisplayLabel = 'Status'
@@ -225,14 +256,21 @@ object FrPedidosML: TFrPedidosML
       ReadOnly = True
       Size = 100
     end
-    object qPedidostaxa_ml: TBCDField
-      DisplayLabel = 'Taxa ML'
-      DisplayWidth = 10
-      FieldName = 'taxa_ml'
-      Origin = 'taxa_ml'
+    object qPedidostotal_amount: TBCDField
+      DisplayLabel = 'Valor ML'
+      FieldName = 'total_amount'
+      Origin = 'total_amount'
       currency = True
       Precision = 15
       Size = 2
+    end
+    object qPedidostot_liquido: TBCDField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'Vlr. Pedido'
+      FieldName = 'tot_liquido'
+      Origin = 'tot_liquido'
+      currency = True
+      Precision = 15
     end
     object qPedidostaxa_frete: TBCDField
       DisplayLabel = 'Taxa Frete'
@@ -243,8 +281,53 @@ object FrPedidosML: TFrPedidosML
       Precision = 15
       Size = 2
     end
+    object qPedidostaxa_ml: TBCDField
+      DisplayLabel = 'Taxa ML'
+      DisplayWidth = 10
+      FieldName = 'taxa_ml'
+      Origin = 'taxa_ml'
+      currency = True
+      Precision = 15
+      Size = 2
+    end
+    object qPedidoscusto: TFMTBCDField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'Custo Ped.'
+      DisplayWidth = 16
+      FieldName = 'custo'
+      Origin = 'custo'
+      ReadOnly = True
+      currency = True
+      Precision = 64
+      Size = 0
+    end
+    object qPedidosmargem: TBCDField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'M.Luc.(%)'
+      DisplayWidth = 10
+      FieldName = 'margem'
+      ProviderFlags = []
+      DisplayFormat = '##0.00'
+      Precision = 15
+      Size = 2
+    end
+    object qPedidostem_danfe: TStringField
+      Alignment = taCenter
+      DisplayLabel = 'NF-e'
+      DisplayWidth = 8
+      FieldName = 'tem_danfe'
+      Size = 50
+    end
+    object qPedidostem_etiq: TStringField
+      Alignment = taCenter
+      DisplayLabel = 'Etiqueta'
+      DisplayWidth = 8
+      FieldName = 'tem_etiq'
+      Size = 50
+    end
   end
   object fR_RELATORIO: TfrxReport
+    Tag = 1
     Version = '6.9.3'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
@@ -253,12 +336,35 @@ object FrPedidosML: TFrPedidosML
     PrintOptions.Printer = 'Padr'#227'o'
     PrintOptions.PrintOnSheet = 0
     ReportOptions.CreateDate = 46322.474736805600000000
-    ReportOptions.LastChange = 46323.338347465300000000
+    ReportOptions.LastChange = 46357.309169594900000000
     ScriptLanguage = 'PascalScript'
     ScriptText.Strings = (
+      'var ZebraFlag: Integer;'
+      ''
+      'procedure ZebraBandOnBeforePrint(Sender: TfrxComponent);'
+      'begin'
+      '  if Sender is TfrxBand then'
+      '  begin'
+      '    ZebraFlag := ZebraFlag + 1;'
+      '    with TfrxMasterData(Sender) do'
+      '    begin'
+      '      if (ZebraFlag mod 2) = 0 then'
+      '        TfrxBrushFill(Fill).BackColor := $00E0E0E0'
+      '      else'
+      '        TfrxBrushFill(Fill).BackColor := clwhite;'
+      '    end;'
+      '  end;'
+      'end;'
+      ''
+      'procedure ReportOnStartReport(Sender: TfrxComponent);'
+      'begin'
+      '  ZebraFlag := 0;'
+      'end;'
+      ''
       'begin'
       ''
       'end.')
+    OnReportPrint = 'frxReportOnReportPrint'
     Left = 320
     Top = 120
     Datasets = <
@@ -327,7 +433,7 @@ object FrPedidosML: TFrPedidosML
         object hNum: TfrxMemoView
           AllowVectorExport = True
           Top = 2.000000000000000000
-          Width = 70.000000000000000000
+          Width = 47.244094490000000000
           Height = 18.000000000000000000
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
@@ -336,14 +442,14 @@ object FrPedidosML: TFrPedidosML
           Font.Style = [fsBold]
           Frame.Typ = [ftBottom]
           Memo.UTF8W = (
-            'N'#186' Pedido')
+            'N'#186' Ped.')
           ParentFont = False
         end
         object hData: TfrxMemoView
           AllowVectorExport = True
-          Left = 70.000000000000000000
+          Left = 47.000000000000000000
           Top = 2.000000000000000000
-          Width = 130.000000000000000000
+          Width = 105.826771650000000000
           Height = 18.000000000000000000
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
@@ -357,13 +463,13 @@ object FrPedidosML: TFrPedidosML
         end
         object hComprador: TfrxMemoView
           AllowVectorExport = True
-          Left = 200.000000000000000000
+          Left = 153.000000000000000000
           Top = 2.000000000000000000
-          Width = 380.000000000000000000
+          Width = 377.952755910000000000
           Height = 18.000000000000000000
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
-          Font.Height = -12
+          Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
           Frame.Typ = [ftBottom]
@@ -373,9 +479,9 @@ object FrPedidosML: TFrPedidosML
         end
         object hValor: TfrxMemoView
           AllowVectorExport = True
-          Left = 580.000000000000000000
-          Top = 2.000000000000000000
-          Width = 100.000000000000000000
+          Left = 530.645640000000000000
+          Top = 1.779530000000000000
+          Width = 75.590551180000000000
           Height = 18.000000000000000000
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
@@ -390,9 +496,9 @@ object FrPedidosML: TFrPedidosML
         end
         object hTaxaMl: TfrxMemoView
           AllowVectorExport = True
-          Left = 680.000000000000000000
+          Left = 606.188930000000000000
           Top = 2.000000000000000000
-          Width = 100.000000000000000000
+          Width = 62.204700000000000000
           Height = 18.000000000000000000
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
@@ -407,9 +513,9 @@ object FrPedidosML: TFrPedidosML
         end
         object hTaxaFrete: TfrxMemoView
           AllowVectorExport = True
-          Left = 780.000000000000000000
+          Left = 668.393630000000000000
           Top = 2.000000000000000000
-          Width = 100.000000000000000000
+          Width = 65.984230000000000000
           Height = 18.000000000000000000
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
@@ -438,6 +544,43 @@ object FrPedidosML: TFrPedidosML
             'Status')
           ParentFont = False
         end
+        object Memo1: TfrxMemoView
+          AllowVectorExport = True
+          Left = 808.039890000000000000
+          Top = 2.000000000000000000
+          Width = 71.811023620000000000
+          Height = 18.000000000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -12
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftBottom]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '% Marg.L.')
+          ParentFont = False
+          UseDefaultCharset = True
+        end
+        object Memo3: TfrxMemoView
+          AllowVectorExport = True
+          Left = 733.228820000000000000
+          Top = 1.779530000000000000
+          Width = 75.590551180000000000
+          Height = 18.000000000000000000
+          DataSet = frxDBDataset1
+          DataSetName = 'Pedidos'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -12
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftBottom]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Custo')
+          ParentFont = False
+        end
       end
       object MasterData1: TfrxMasterData
         FillType = ftBrush
@@ -456,7 +599,7 @@ object FrPedidosML: TFrPedidosML
         RowCount = 0
         object dNum: TfrxMemoView
           AllowVectorExport = True
-          Width = 70.000000000000000000
+          Width = 47.244094490000000000
           Height = 18.000000000000000000
           DataField = 'numdoc'
           DataSet = frxDBDataset1
@@ -483,8 +626,8 @@ object FrPedidosML: TFrPedidosML
         end
         object dData: TfrxMemoView
           AllowVectorExport = True
-          Left = 70.000000000000000000
-          Width = 130.000000000000000000
+          Left = 47.000000000000000000
+          Width = 105.826771653543300000
           Height = 18.000000000000000000
           DisplayFormat.FormatStr = 'dd/mm/yyyy hh:nn'
           DisplayFormat.Kind = fkDateTime
@@ -510,12 +653,12 @@ object FrPedidosML: TFrPedidosML
         end
         object dComprador: TfrxMemoView
           AllowVectorExport = True
-          Left = 200.000000000000000000
-          Width = 380.000000000000000000
+          Left = 153.000000000000000000
+          Width = 377.952755905511800000
           Height = 18.000000000000000000
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
-          Font.Height = -12
+          Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
           Frame.Typ = []
@@ -535,8 +678,8 @@ object FrPedidosML: TFrPedidosML
         end
         object dValor: TfrxMemoView
           AllowVectorExport = True
-          Left = 580.000000000000000000
-          Width = 100.000000000000000000
+          Left = 530.645640000000000000
+          Width = 75.590551180000000000
           Height = 18.000000000000000000
           DisplayFormat.FormatStr = '#,##0.00'
           DisplayFormat.Kind = fkNumeric
@@ -563,8 +706,8 @@ object FrPedidosML: TFrPedidosML
         end
         object dTaxaMl: TfrxMemoView
           AllowVectorExport = True
-          Left = 680.000000000000000000
-          Width = 100.000000000000000000
+          Left = 606.188930000000000000
+          Width = 62.204700000000000000
           Height = 18.000000000000000000
           DisplayFormat.FormatStr = '#,##0.00'
           DisplayFormat.Kind = fkNumeric
@@ -591,8 +734,8 @@ object FrPedidosML: TFrPedidosML
         end
         object dTaxaFrete: TfrxMemoView
           AllowVectorExport = True
-          Left = 780.000000000000000000
-          Width = 100.000000000000000000
+          Left = 668.393630000000000000
+          Width = 65.984230000000000000
           Height = 18.000000000000000000
           DisplayFormat.FormatStr = '#,##0.00'
           DisplayFormat.Kind = fkNumeric
@@ -642,12 +785,74 @@ object FrPedidosML: TFrPedidosML
             '[Pedidos."STATUS"]')
           ParentFont = False
         end
+        object Memo2: TfrxMemoView
+          AllowVectorExport = True
+          Left = 808.039890000000000000
+          Width = 71.811023620000000000
+          Height = 18.000000000000000000
+          DataField = 'margem'
+          DataSet = frxDBDataset1
+          DataSetName = 'Pedidos'
+          DisplayFormat.FormatStr = '#,##0.00'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -12
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haCenter
+          Highlight.ApplyFont = False
+          Highlight.Font.Charset = DEFAULT_CHARSET
+          Highlight.Font.Color = clRed
+          Highlight.Font.Height = -13
+          Highlight.Font.Name = 'Arial'
+          Highlight.Font.Style = []
+          Highlight.Condition = '<Line#> mod 2 = 0'
+          Highlight.FillType = ftBrush
+          Highlight.Fill.BackColor = 15724527
+          Highlight.Frame.Typ = []
+          Memo.UTF8W = (
+            '[Pedidos."margem"]')
+          ParentFont = False
+        end
+        object Memo4: TfrxMemoView
+          AllowVectorExport = True
+          Left = 733.228820000000000000
+          Width = 75.590551180000000000
+          Height = 18.000000000000000000
+          DataField = 'custo'
+          DataSet = frxDBDataset1
+          DataSetName = 'Pedidos'
+          DisplayFormat.FormatStr = '#,##0.00'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -12
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Highlight.ApplyFont = False
+          Highlight.Font.Charset = DEFAULT_CHARSET
+          Highlight.Font.Color = clRed
+          Highlight.Font.Height = -13
+          Highlight.Font.Name = 'Arial'
+          Highlight.Font.Style = []
+          Highlight.Condition = '<Line#> mod 2 = 0'
+          Highlight.FillType = ftBrush
+          Highlight.Fill.BackColor = 15724527
+          Highlight.Frame.Typ = []
+          Memo.UTF8W = (
+            '[Pedidos."custo"]')
+          ParentFont = False
+        end
       end
       object PageFooter1: TfrxPageFooter
         FillType = ftBrush
         Frame.Typ = []
         Height = 20.000000000000000000
-        Top = 249.448980000000000000
+        Top = 294.803340000000000000
         Width = 1046.929810000000000000
         object mRodape: TfrxMemoView
           AllowVectorExport = True
@@ -664,6 +869,162 @@ object FrPedidosML: TFrPedidosML
           HAlign = haRight
           Memo.UTF8W = (
             'P'#225'gina [Page#] de [TotalPages#]')
+          ParentFont = False
+        end
+      end
+      object ReportSummary1: TfrxReportSummary
+        FillType = ftBrush
+        Frame.Typ = []
+        Height = 22.677180000000000000
+        Top = 249.448980000000000000
+        Width = 1046.929810000000000000
+        object Memo5: TfrxMemoView
+          AllowVectorExport = True
+          Left = 529.134200000000000000
+          Width = 75.590551180000000000
+          Height = 18.000000000000000000
+          DisplayFormat.FormatStr = '#,##0.00'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -12
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop]
+          HAlign = haRight
+          Highlight.ApplyFont = False
+          Highlight.Font.Charset = DEFAULT_CHARSET
+          Highlight.Font.Color = clRed
+          Highlight.Font.Height = -13
+          Highlight.Font.Name = 'Arial'
+          Highlight.Font.Style = []
+          Highlight.Condition = '<Line#> mod 2 = 0'
+          Highlight.FillType = ftBrush
+          Highlight.Fill.BackColor = 15724527
+          Highlight.Frame.Typ = []
+          Memo.UTF8W = (
+            '[SUM(<Pedidos."total_amount">,MasterData1)]')
+          ParentFont = False
+        end
+        object Memo6: TfrxMemoView
+          AllowVectorExport = True
+          Left = 604.677490000000000000
+          Width = 62.204700000000000000
+          Height = 18.000000000000000000
+          DisplayFormat.FormatStr = '#,##0.00'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -12
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop]
+          HAlign = haRight
+          Highlight.ApplyFont = False
+          Highlight.Font.Charset = DEFAULT_CHARSET
+          Highlight.Font.Color = clRed
+          Highlight.Font.Height = -13
+          Highlight.Font.Name = 'Arial'
+          Highlight.Font.Style = []
+          Highlight.Condition = '<Line#> mod 2 = 0'
+          Highlight.FillType = ftBrush
+          Highlight.Fill.BackColor = 15724527
+          Highlight.Frame.Typ = []
+          Memo.UTF8W = (
+            '[SUM(<Pedidos."taxa_ml">,MasterData1)]'
+            '')
+          ParentFont = False
+        end
+        object Memo7: TfrxMemoView
+          AllowVectorExport = True
+          Left = 666.882190000000000000
+          Width = 65.984230000000000000
+          Height = 18.000000000000000000
+          DisplayFormat.FormatStr = '#,##0.00'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -12
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop]
+          HAlign = haRight
+          Highlight.ApplyFont = False
+          Highlight.Font.Charset = DEFAULT_CHARSET
+          Highlight.Font.Color = clRed
+          Highlight.Font.Height = -13
+          Highlight.Font.Name = 'Arial'
+          Highlight.Font.Style = []
+          Highlight.Condition = '<Line#> mod 2 = 0'
+          Highlight.FillType = ftBrush
+          Highlight.Fill.BackColor = 15724527
+          Highlight.Frame.Typ = []
+          Memo.UTF8W = (
+            '[SUM(<Pedidos."taxa_frete">,MasterData1)]')
+          ParentFont = False
+        end
+        object Memo8: TfrxMemoView
+          AllowVectorExport = True
+          Left = 806.528450000000000000
+          Width = 71.811023620000000000
+          Height = 18.000000000000000000
+          DataSet = frxDBDataset1
+          DataSetName = 'Pedidos'
+          DisplayFormat.FormatStr = '#,##0.00'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -12
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop]
+          HAlign = haCenter
+          Highlight.ApplyFont = False
+          Highlight.Font.Charset = DEFAULT_CHARSET
+          Highlight.Font.Color = clRed
+          Highlight.Font.Height = -13
+          Highlight.Font.Name = 'Arial'
+          Highlight.Font.Style = []
+          Highlight.Condition = '<Line#> mod 2 = 0'
+          Highlight.FillType = ftBrush
+          Highlight.Fill.BackColor = 15724527
+          Highlight.Frame.Typ = []
+          Memo.UTF8W = (
+            
+              '[(((SUM(<Pedidos."total_amount">) - (SUM(<Pedidos."custo">)+SUM(' +
+              '<Pedidos."taxa_frete">)+SUM(<Pedidos."taxa_ml">)))/(SUM(<Pedidos' +
+              '."custo">)+SUM(<Pedidos."taxa_frete">)+SUM(<Pedidos."taxa_ml">))' +
+              '))*100]')
+          ParentFont = False
+        end
+        object Memo9: TfrxMemoView
+          AllowVectorExport = True
+          Left = 731.717380000000000000
+          Width = 75.590551180000000000
+          Height = 18.000000000000000000
+          DataSet = frxDBDataset1
+          DataSetName = 'Pedidos'
+          DisplayFormat.FormatStr = '#,##0.00'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -12
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop]
+          HAlign = haRight
+          Highlight.ApplyFont = False
+          Highlight.Font.Charset = DEFAULT_CHARSET
+          Highlight.Font.Color = clRed
+          Highlight.Font.Height = -13
+          Highlight.Font.Name = 'Arial'
+          Highlight.Font.Style = []
+          Highlight.Condition = '<Line#> mod 2 = 0'
+          Highlight.FillType = ftBrush
+          Highlight.Fill.BackColor = 15724527
+          Highlight.Frame.Typ = []
+          Memo.UTF8W = (
+            '[SUM(<Pedidos."custo">,MasterData1)]')
           ParentFont = False
         end
       end
@@ -708,10 +1069,158 @@ object FrPedidosML: TFrPedidosML
       'total_amount=total_amount'
       'status=status'
       'taxa_ml=taxa_ml'
-      'taxa_frete=taxa_frete')
+      'taxa_frete=taxa_frete'
+      'tem_danfe=tem_danfe'
+      'tem_etiq=tem_etiq'
+      'margem=margem'
+      'tot_liquido=tot_liquido'
+      'custo=custo')
     DataSet = qPedidos
     BCDToCurrency = False
     Left = 240
     Top = 120
+  end
+  object ImageListGrid: TImageList
+    Left = 440
+    Top = 296
+    Bitmap = {
+      494C010102002C002C0010001000FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      0000000000003600000028000000400000001000000001002000000000000010
+      000000000000000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFF
+      FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+      FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000FF000000FF000000FF0000
+      00FF000000FF000000FF000000FF000000FF000000FF000000FF000000FF0000
+      00FF000000FF000000FF000000FF000000FF0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000C0C0C000F0FBFF00000000000000
+      000000000000000000000000000000000000000000FF000000FF000000FF0000
+      00FF000000FF000000FF000000FF000000FF000000FF000000FF000000FF0000
+      00FF000000FF000000FF000000FF000000FF0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000CCCC9900F0CAA600CC999900000000000000
+      000000000000000000000000000000000000000000FF000000FF000000FF0000
+      00FF8080800080808000C0C0C0008080800080808000C0C0C00080808000C0C0
+      C000000000FF000000FF000000FF000000FF0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000F0FBFF00F0CAA600F0CAA600C0C0C0000000
+      000000000000000000000000000000000000000000FF000000FF000000FF0000
+      00FF808080008080800080808000808080008080800080808000808080008080
+      8000000000FF000000FF000000FF000000FF0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000099CCCC0099CCCC00F0CAA600F0CAA600CC999900F0FB
+      FF0000000000000000000000000000000000000000FF000000FF000000FF0000
+      00FFC0C0C000C0C0C000000000FF000000FF000000FF000000FF000000FF0000
+      00FF000000FF000000FF000000FF000000FF0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000F0FBFF0033996600A4A0A0007777770077777700F0CAA600F0CAA600CCCC
+      9900CC999900F0FBFF000000000000000000C0C0C000C0C0C000C0C0C000C0C0
+      C00080808000C0C0C000C0C0C000C0C0C00080808000C0C0C00080808000C0C0
+      C00080808000C0C0C00080808000808080000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00008686860099CCCC0000000000F0CAA600F0CAA60077777700CCCC9900F0CA
+      A600F0CAA600CC99990000000000000000008080800080808000C0C0C0008080
+      8000C0C0C00080808000C0C0C00080808000000000FFC0C0C000808080008000
+      0000000000FF80000000C0C0C000808080000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00008686860099CCCC00F0CAA600CCCC9900C0C0C000CCCC990099996600CC99
+      9900F0CAA600CCCC99000000000000000000C0C0C000C0C0C000C0C0C0000000
+      00FF80808000000000FFC0C0C000000000FFC0C0C000000000FFC0C0C0000000
+      00FFC0C0C00080808000C0C0C000C0C0C0000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000086868600CCCC9900F0CAA60000000000C0DCC00000000000C0C0C0007777
+      7700F0CAA600CCCC9900F0FBFF0000000000000000FF000000FF000000FF0000
+      00FF000000FF000000FFC0C0C000C0C0C000C0C0C000000000FF000000FF0000
+      00FF000000FF000000FF000000FF000000FF0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000C0DCC000CCCC9900C0C0
+      C000CCCC990099996600F0CAA60000000000C0C0C000C0DCC000C0C0C000F0CA
+      A60099993300F0CAA600CC99990000000000000000FF000000FF000000FF0000
+      00FF808080008080800000808000008080000080800000808000808080000000
+      00FF000000FF000000FF000000FF000000FF0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000F0FBFF00F0CAA600F0CAA600F0CA
+      A600F0CAA60077777700F0CAA60000000000CCCC9900C0DCC000F0FBFF00F0CA
+      A60099996600F0CAA600F0CAA600CCCC9900000000FF000000FF000000FF8080
+      800000FFFF0000FFFF00C0C0C000C0C0C000C0C0C00000FFFF0000FFFF008080
+      8000000000FF000000FF000000FF000000FF0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000CCCC9900C0DCC000CCCC
+      9900CCCC9900F0CAA60033993300F0CAA6000000000000000000F0CAA600F0CA
+      A600CCCC9900CC999900F0CAA600F0FBFF00000000FF000000FF000000FF00FF
+      FF0000FFFF00C0C0C000C0C0C000000000FF000000FFC0C0C0008080800000FF
+      FF00C0C0C000000000FF000000FF000000FF0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000C0DCC00000000000CCCC
+      9900F0FBFF00C0DCC000F0CAA60033993300CC999900CCCC9900F0CAA600F0CA
+      A600F0CAA600339999000000000000000000000000FF000000FF000000FFC0C0
+      C000000000FF000000FFC0C0C000000000FF000000FF000000FF000000FFC0C0
+      C000C0C0C000000000FF000000FF000000FF0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000CCCC9900C0DC
+      C00000000000C0C0C000CCCC9900F0CAA600999966003366330099CC990099CC
+      CC0033996600F0FBFF000000000000000000000000FF000000FF000000FFC0C0
+      C000C0C0C000C0C0C000C0C0C000C0C0C000C0C0C000C0C0C000C0C0C000C0C0
+      C000000000FF000000FF000000FF000000FF0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000F0CAA600F0CAA600F0FBFF0000000000F0FBFF00C0DCC000C0DCC000C0DC
+      C00000000000000000000000000000000000000000FF000000FF000000FF0000
+      00FFC0C0C000C0C0C00000FFFF000080800000FFFF00C0C0C000C0C0C0000000
+      00FF000000FF000000FF000000FF000000FF0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000FF000000FF000000FF0000
+      00FF000000FF000000FF000000FF000000FF000000FF000000FF000000FF0000
+      00FF000000FF000000FF000000FF000000FF0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000424D3E000000000000003E000000
+      2800000040000000100000000100010000000000800000000000000000000000
+      000000000000000000000000FFFFFF000000FFFF00000000FF3FFFFF00000000
+      FE3FF00F00000000FE1FF00F00000000FC0FF3FF00000000F003000000000000
+      F203008800000000F003155000000000F141FC7F000000008101F01F00000000
+      0100E00F0000000080C0E18700000000A003EDE700000000C803E00F00000000
+      F10FF01F00000000FFFFFFFF0000000000000000000000000000000000000000
+      000000000000}
   end
 end

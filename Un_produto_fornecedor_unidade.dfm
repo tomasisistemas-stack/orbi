@@ -3,8 +3,8 @@ object Fr_produto_fornecedor_unidade: TFr_produto_fornecedor_unidade
   Top = 186
   BorderIcons = [biSystemMenu]
   Caption = 'Fornecedor - Unidades'
-  ClientHeight = 83
-  ClientWidth = 491
+  ClientHeight = 98
+  ClientWidth = 502
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText

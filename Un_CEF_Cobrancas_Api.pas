@@ -13,7 +13,8 @@ uses
   EncdDecd,
   IdURI,
   UnFun,
-  Un_CEF_Cobrancas;
+  Un_CEF_Cobrancas,
+  Un_Api_Log;
 
 type
   TCEFApiAmbiente = (cefProducao, cefHomologacao);
@@ -90,6 +91,8 @@ function CEFMontarNossoNumeroApi(ADataSet: TDataSet): string;
 function CEFNovoHeaderApi(ADataSet: TDataSet; const ACodigoBeneficiario,
   ANossoNumero: string; ADataVencimento: TDateTime; AValor: Double;
   AUsarDadosTitulo: Boolean): TCEFHeader;
+function CEFApiRetorna504(ADataSet: TDataSet; AAmbiente: TCEFApiAmbiente;
+  ALog: TCEFApiLogProc): Boolean;
 function CEFBoletoRegistradoNaApi(ADataSet: TDataSet; AAmbiente: TCEFApiAmbiente;
   ALog: TCEFApiLogProc; out ADataPagamento: TDateTime; out AValorPago: Double): Boolean;
 function CEFBoletoRegistradoNaApiComApi(ADataSet: TDataSet; AAmbiente: TCEFApiAmbiente;
@@ -403,6 +406,45 @@ begin
             (Pos('INEXIST', Msg) > 0);
 end;
 
+function CEFApiRetorna504(ADataSet: TDataSet; AAmbiente: TCEFApiAmbiente;
+  ALog: TCEFApiLogProc): Boolean;
+var
+  Api: TCEFApiCobrancas;
+  Header: TCEFHeader;
+  Resposta: TCEFRespostaServico;
+  CodigoBeneficiario, NossoNumero, CNPJBeneficiario: string;
+begin
+  // Teste de funcionamento da API CEF: consulta um boleto do titulo informado.
+  // Retorna True somente quando a API responde HTTP 504 (gateway timeout).
+  Result := False;
+  CodigoBeneficiario := CEFCodigoBeneficiarioApi(ADataSet);
+  NossoNumero := CEFMontarNossoNumeroApi(ADataSet);
+  CNPJBeneficiario := CEFCNPJBeneficiarioApi(ADataSet);
+  if (CodigoBeneficiario = '') or (NossoNumero = '') or (CNPJBeneficiario = '') then
+    Exit;
+
+  Api := TCEFApiCobrancas.Create;
+  Header := nil;
+  try
+    Api.Ambiente := AAmbiente;
+    Header := CEFNovoHeaderApi(ADataSet, CodigoBeneficiario, NossoNumero, 0, 0, False);
+    try
+      Resposta := Api.ConsultarBoleto(CodigoBeneficiario, NossoNumero, Header);
+      Resposta.Free;
+    except
+      on E: TCEFApiException do
+      begin
+        Result := E.StatusCode = 504;
+        CEFLog(ALog, 'Teste API CEF ERRO HTTP - ambiente=' + CEFAmbienteNome(AAmbiente) +
+          ', erro=' + E.Message);
+      end;
+    end;
+  finally
+    Header.Free;
+    Api.Free;
+  end;
+end;
+
 function CEFBoletoRegistradoNaApi(ADataSet: TDataSet; AAmbiente: TCEFApiAmbiente;
   ALog: TCEFApiLogProc; out ADataPagamento: TDateTime; out AValorPago: Double): Boolean;
 begin
@@ -681,8 +723,10 @@ procedure TCEFApiCobrancas.ExecuteRequest(const AUrl, ABody, ASOAPAction: string
 var
   Http: OleVariant;
   ComInit: Integer;
+  T0: Cardinal;
 begin
   ComInit := BeginComThread;
+  T0 := ApiLogTickCount;
   try
     Http := CreateOleObject('WinHttp.WinHttpRequest.5.1');
     ConfigureWinHttpSecureProtocols(Http);
@@ -691,11 +735,29 @@ begin
     Http.SetRequestHeader('Content-Type', 'text/xml; charset=utf-8');
     Http.SetRequestHeader('SOAPAction', '"' + ASOAPAction + '"');
     Http.SetTimeouts(FTimeoutConexao, FTimeoutConexao, FTimeoutEnvio, FTimeoutRecebimento);
-    Http.Send(ABody);
+    try
+      Http.Send(ABody);
+    except
+      on E: Exception do
+      begin
+        LogApiCobranca('CEF', CEFAmbienteNome(FAmbiente), 'SOAP ' + ASOAPAction, AUrl, 0,
+          ApiLogTickCount - T0, 'ERRO_CONEXAO', E.Message);
+        raise;
+      end;
+    end;
 
     ARetorno.StatusCode := Integer(Http.Status);
     ARetorno.StatusText := VarToStr(Http.StatusText);
     ARetorno.ResponseText := VarToStr(Http.ResponseText);
+
+    // Corpo nao e gravado no log de sucesso (pode conter dados do pagador).
+    if (ARetorno.StatusCode < 200) or (ARetorno.StatusCode > 299) then
+      LogApiCobranca('CEF', CEFAmbienteNome(FAmbiente), 'SOAP ' + ASOAPAction, AUrl,
+        ARetorno.StatusCode, ApiLogTickCount - T0, ApiLogResultado(ARetorno.StatusCode),
+        ARetorno.ResponseText)
+    else
+      LogApiCobranca('CEF', CEFAmbienteNome(FAmbiente), 'SOAP ' + ASOAPAction, AUrl,
+        ARetorno.StatusCode, ApiLogTickCount - T0, ApiLogResultado(ARetorno.StatusCode), '');
 
     if (ARetorno.StatusCode < 200) or (ARetorno.StatusCode > 299) then
       raise TCEFApiException.Create(ARetorno.StatusCode, ARetorno.StatusText, ARetorno.ResponseText);
@@ -709,8 +771,10 @@ procedure TCEFApiCobrancas.ExecuteRestRequest(const AMethod, AUrl, ABody: string
 var
   Http: OleVariant;
   ComInit: Integer;
+  T0: Cardinal;
 begin
   ComInit := BeginComThread;
+  T0 := ApiLogTickCount;
   try
     Http := CreateOleObject('WinHttp.WinHttpRequest.5.1');
     ConfigureWinHttpSecureProtocols(Http);
@@ -729,11 +793,28 @@ begin
       Http.SetRequestHeader('X-Application-Key', Trim(FApplicationKeyRest));
     end;
     Http.SetTimeouts(FTimeoutConexao, FTimeoutConexao, FTimeoutEnvio, FTimeoutRecebimento);
-    Http.Send(ABody);
+    try
+      Http.Send(ABody);
+    except
+      on E: Exception do
+      begin
+        LogApiCobranca('CEF', CEFAmbienteNome(FAmbiente), AMethod, AUrl, 0,
+          ApiLogTickCount - T0, 'ERRO_CONEXAO', E.Message);
+        raise;
+      end;
+    end;
 
     ARetorno.StatusCode := Integer(Http.Status);
     ARetorno.StatusText := VarToStr(Http.StatusText);
     ARetorno.ResponseText := VarToStr(Http.ResponseText);
+
+    if (ARetorno.StatusCode < 200) or (ARetorno.StatusCode > 299) then
+      LogApiCobranca('CEF', CEFAmbienteNome(FAmbiente), AMethod, AUrl,
+        ARetorno.StatusCode, ApiLogTickCount - T0, ApiLogResultado(ARetorno.StatusCode),
+        ARetorno.ResponseText)
+    else
+      LogApiCobranca('CEF', CEFAmbienteNome(FAmbiente), AMethod, AUrl,
+        ARetorno.StatusCode, ApiLogTickCount - T0, ApiLogResultado(ARetorno.StatusCode), '');
   finally
     EndComThread(ComInit);
   end;
@@ -747,6 +828,7 @@ var
   JsonValue: TJSONValue;
   AccessValue: TJSONValue;
   StatusCode, Tentativa, ExpiraSegundos: Integer;
+  T0: Cardinal;
 begin
   Result := '';
   CacheChave := LowerCase(Trim(OAuthUrlRest)) + '|' + Trim(AClientId);
@@ -757,6 +839,8 @@ begin
        (CEFTokenCacheValor <> '') and
        (CEFTokenCacheValidade > Now) then
     begin
+      LogApiCobranca('CEF', CEFAmbienteNome(FAmbiente), 'CACHE', 'token', 0, 0,
+        'OK', 'token reutilizado do cache');
       Result := CEFTokenCacheValor;
       FAccessTokenRest := Result;
       Exit;
@@ -767,6 +851,7 @@ begin
       Tentativa := 0;
       repeat
         Inc(Tentativa);
+        T0 := ApiLogTickCount;
         Http := CreateOleObject('WinHttp.WinHttpRequest.5.1');
         ConfigureWinHttpSecureProtocols(Http);
         Http.Open('POST', OAuthUrlRest, False);
@@ -779,6 +864,10 @@ begin
           '&grant_type=client_credentials');
 
         StatusCode := Integer(Http.Status);
+        // Token nunca e gravado; apenas status, tempo e numero da tentativa.
+        LogApiCobranca('CEF', CEFAmbienteNome(FAmbiente), 'POST', 'oauth/token', StatusCode,
+          ApiLogTickCount - T0, ApiLogResultado(StatusCode),
+          'tentativa ' + IntToStr(Tentativa));
         if (StatusCode <> 429) or (Tentativa >= 4) then
           Break;
 

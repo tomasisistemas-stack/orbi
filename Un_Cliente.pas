@@ -347,6 +347,7 @@ type
     procedure PrNom_FantasiaKeyPress(Sender: TObject; var Key: Char);
     procedure RelaodeClientes1Click(Sender: TObject);
     procedure EtiquetasparaMalaDireta1Click(Sender: TObject);
+    procedure ExportarClientesAlessiClick(Sender: TObject);
     procedure Prid_representanteButtonClick(Sender: TObject);
     procedure Prid_representanteExit(Sender: TObject);
     procedure BtBuscaEndClick(Sender: TObject);
@@ -428,6 +429,8 @@ private
     function VerificaCPFCadastrados(cpf, cliente: string): Boolean;
     function EncodeUrlParam(const AValue: string): string;
     function ExpandSiglas(const AEndereco: string): string;
+    function CampoCSV(const AValor: string): string;
+    function SoDigitos(const AValor: string): string;
     function MontarEnderecoGeocode: string;
     function GeocodeAddress(const Address: string; out Lat, Lng: string): Boolean;
     procedure PreencherLatitudeLongitudeSeNecessario(const ACodCliente: string);
@@ -2675,6 +2678,102 @@ begin
   Application.CreateForm(TFr_opc_etiqueta, Fr_opc_etiqueta);
   tipo_relatorio := 'etiqueta_cliente';
   Fr_opc_etiqueta.ShowModal;
+end;
+
+function TFr_Cliente.CampoCSV(const AValor: string): string;
+var
+  v: string;
+begin
+  // o separador do CSV e ';': remove ';' e quebras de linha do conteudo
+  v := StringReplace(AValor, ';', ',', [rfReplaceAll]);
+  v := StringReplace(v, #13, ' ', [rfReplaceAll]);
+  v := StringReplace(v, #10, ' ', [rfReplaceAll]);
+  Result := Trim(v);
+end;
+
+function TFr_Cliente.SoDigitos(const AValor: string): string;
+var
+  i: Integer;
+begin
+  Result := '';
+  for i := 1 to Length(AValor) do
+    if CharInSet(AValor[i], ['0' .. '9']) then
+      Result := Result + AValor[i];
+end;
+
+procedure TFr_Cliente.ExportarClientesAlessiClick(Sender: TObject);
+// Gera o CSV de clientes no padrao do arquivo de referencia (ArquivoClientesPT.csv):
+// NOME;CNPJ;CPF;RG;CATEGORIA;CEP;ENDERECO;BAIRRO;CIDADE;UF;TELEFONE;CELULAR;CONTATO;EMAIL;OBSERVACAO
+// Codificacao ANSI (Windows-1252, a mesma do arquivo de referencia), quebra de linha CRLF.
+var
+  SD: TSaveDialog;
+  SL: TStringList;
+  endereco, categoria, linha: string;
+  total: Integer;
+begin
+  SD := TSaveDialog.Create(Self);
+  try
+    SD.Title := 'Exportar clientes para o SISTEMA CORES (Alessi)';
+    SD.DefaultExt := 'csv';
+    SD.Filter := 'Arquivo CSV (*.csv)|*.csv';
+    SD.FileName := 'ArquivoClientesPT.csv';
+    if not SD.Execute then
+      Exit;
+
+    dao.Geral1('select a.nom_cliente, a.cnpj, a.cpf, a.rg, a.consumidor_final, a.cep, ' +
+      'a.endereco, a.nr_endereco, a.bairro, a.telefone, a.celular, a.contato, a.email, a.observacoes, ' +
+      'c.nom_cidade, c.uf ' +
+      'from cliente a left join cidades c on c.cod_cidade = a.cod_cidade ' +
+      'where coalesce(a.cliente_bloqueado, '''') <> ''S'' ' +
+      'order by a.cod_cliente');
+
+    SL := TStringList.Create;
+    try
+      SL.Add('NOME;CNPJ;CPF;RG;CATEGORIA;CEP;ENDERE' + #199 + 'O;BAIRRO;CIDADE;UF;TELEFONE;CELULAR;CONTATO;EMAIL;OBSERVA' + #199 + #195 + 'O');
+      total := 0;
+      dao.Q1.First;
+      while not dao.Q1.Eof do
+      begin
+        endereco := CampoCSV(dao.Q1.FieldByName('endereco').AsString);
+        if Trim(dao.Q1.FieldByName('nr_endereco').AsString) <> '' then
+          endereco := endereco + ', ' + CampoCSV(dao.Q1.FieldByName('nr_endereco').AsString);
+
+        if dao.Q1.FieldByName('consumidor_final').AsString = 'S' then
+          categoria := 'CONSUMIDOR'
+        else
+          categoria := '';
+
+        linha := CampoCSV(dao.Q1.FieldByName('nom_cliente').AsString) + ';' +
+          SoDigitos(dao.Q1.FieldByName('cnpj').AsString) + ';' +
+          SoDigitos(dao.Q1.FieldByName('cpf').AsString) + ';' +
+          CampoCSV(dao.Q1.FieldByName('rg').AsString) + ';' +
+          categoria + ';' +
+          SoDigitos(dao.Q1.FieldByName('cep').AsString) + ';' +
+          endereco + ';' +
+          CampoCSV(dao.Q1.FieldByName('bairro').AsString) + ';' +
+          CampoCSV(dao.Q1.FieldByName('nom_cidade').AsString) + ';' +
+          CampoCSV(dao.Q1.FieldByName('uf').AsString) + ';' +
+          SoDigitos(dao.Q1.FieldByName('telefone').AsString) + ';' +
+          SoDigitos(dao.Q1.FieldByName('celular').AsString) + ';' +
+          CampoCSV(dao.Q1.FieldByName('contato').AsString) + ';' +
+          CampoCSV(dao.Q1.FieldByName('email').AsString) + ';' +
+          CampoCSV(dao.Q1.FieldByName('observacoes').AsString);
+
+        SL.Add(linha);
+        Inc(total);
+        dao.Q1.Next;
+      end;
+
+      SL.SaveToFile(SD.FileName, TEncoding.ANSI);
+    finally
+      SL.Free;
+    end;
+
+    MessageBox(Handle, PChar('Exportacao concluida: ' + IntToStr(total) + ' cliente(s) gravado(s) em ' + SD.FileName),
+      'ORBI', MB_ICONINFORMATION);
+  finally
+    SD.Free;
+  end;
 end;
 
 procedure TFr_Cliente.atualiza_cadastro_cliente_lojas;

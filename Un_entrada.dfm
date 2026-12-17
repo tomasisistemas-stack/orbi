@@ -4,7 +4,7 @@ object Fr_entrada: TFr_entrada
   BorderIcons = [biSystemMenu]
   BorderStyle = bsSingle
   Caption = 'Entrada de Mercadorias/Notas Especiais'
-  ClientHeight = 672
+  ClientHeight = 689
   ClientWidth = 930
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
@@ -27,7 +27,7 @@ object Fr_entrada: TFr_entrada
     Left = 0
     Top = 89
     Width = 930
-    Height = 512
+    Height = 529
     ActivePage = TabSheet1
     Align = alClient
     TabOrder = 1
@@ -36,10 +36,6 @@ object Fr_entrada: TFr_entrada
       Caption = 'Dados da Entrada'
       SkinData.CustomColor = False
       SkinData.CustomFont = False
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
       object GroupBox1: TsGroupBox
         Left = 2
         Top = -3
@@ -327,28 +323,15 @@ object Fr_entrada: TFr_entrada
           end
         end
         object Gbcp1: TsGroupBox
-          Left = 2
-          Top = 327
+          Left = 3
+          Top = 330
           Width = 367
           Height = 100
           TabOrder = 2
           SkinData.SkinSection = 'GROUPBOX'
-          object Label8: TsLabel
-            Left = 7
-            Top = 10
-            Width = 63
-            Height = 13
-            Caption = 'Qtd parcelas:'
-            ParentFont = False
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clBlack
-            Font.Height = -11
-            Font.Name = 'MS Sans Serif'
-            Font.Style = []
-          end
           object Label9: TsLabel
             Left = 5
-            Top = 53
+            Top = 10
             Width = 104
             Height = 13
             Caption = 'Forma de Pagamento:'
@@ -362,7 +345,34 @@ object Fr_entrada: TFr_entrada
           end
           object Lbnom_fop: TsLabel
             Left = 75
-            Top = 71
+            Top = 28
+            Width = 9
+            Height = 13
+            Caption = '...'
+            ParentFont = False
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -11
+            Font.Name = 'MS Sans Serif'
+            Font.Style = []
+          end
+          object sLabel9: TsLabel
+            Left = 3
+            Top = 51
+            Width = 102
+            Height = 13
+            Caption = 'Prazo de Pagamento:'
+            ParentFont = False
+            PopupMenu = PopupMenu1
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -11
+            Font.Name = 'MS Sans Serif'
+            Font.Style = []
+          end
+          object Lbprazo_pgto: TsLabel
+            Left = 73
+            Top = 73
             Width = 9
             Height = 13
             Caption = '...'
@@ -374,8 +384,8 @@ object Fr_entrada: TFr_entrada
             Font.Style = []
           end
           object sbParc: TsSpeedButton
-            Left = 47
-            Top = 24
+            Left = 334
+            Top = 70
             Width = 24
             Height = 22
             Hint = 'Alterar'
@@ -405,39 +415,9 @@ object Fr_entrada: TFr_entrada
             OnClick = sbParcClick
             SkinData.SkinSection = 'SPEEDBUTTON'
           end
-          object PrQtd_parcelas: TsCurrencyEdit
-            Left = 6
-            Top = 25
-            Width = 39
-            Height = 21
-            AutoSize = False
-            Color = clWhite
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clBlack
-            Font.Height = -11
-            Font.Name = 'MS Sans Serif'
-            Font.Style = []
-            ParentFont = False
-            TabOrder = 0
-            OnEnter = PrQtd_parcelasEnter
-            OnKeyPress = Prdta_documentoKeyPress
-            BoundLabel.Indent = 0
-            BoundLabel.Font.Charset = DEFAULT_CHARSET
-            BoundLabel.Font.Color = clWindowText
-            BoundLabel.Font.Height = -11
-            BoundLabel.Font.Name = 'MS Sans Serif'
-            BoundLabel.Font.Style = []
-            BoundLabel.Layout = sclLeft
-            BoundLabel.MaxWidth = 0
-            BoundLabel.UseSkinColor = True
-            SkinData.SkinSection = 'EDIT'
-            GlyphMode.Blend = 0
-            GlyphMode.Grayed = False
-            DisplayFormat = ' 0'
-          end
           object Prcod_fop: TsComboEdit
             Left = 5
-            Top = 67
+            Top = 24
             Width = 66
             Height = 21
             AutoSize = False
@@ -448,7 +428,7 @@ object Fr_entrada: TFr_entrada
             Font.Name = 'MS Sans Serif'
             Font.Style = []
             ParentFont = False
-            TabOrder = 1
+            TabOrder = 0
             Text = ''
             OnExit = Prcod_fopExit
             OnKeyPress = Prcod_fopKeyPress
@@ -464,6 +444,37 @@ object Fr_entrada: TFr_entrada
             BoundLabel.UseSkinColor = True
             SkinData.SkinSection = 'EDIT'
             OnButtonClick = Prcod_fopButtonClick
+            GlyphMode.Blend = 0
+            GlyphMode.Grayed = False
+          end
+          object Prcod_prazo_pgto: TsComboEdit
+            Left = 3
+            Top = 70
+            Width = 66
+            Height = 21
+            AutoSize = False
+            Color = clWhite
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -11
+            Font.Name = 'MS Sans Serif'
+            Font.Style = []
+            ParentFont = False
+            TabOrder = 1
+            Text = ''
+            OnExit = Prcod_prazo_pgtoExit
+            CheckOnExit = True
+            BoundLabel.Indent = 0
+            BoundLabel.Font.Charset = DEFAULT_CHARSET
+            BoundLabel.Font.Color = clWindowText
+            BoundLabel.Font.Height = -11
+            BoundLabel.Font.Name = 'MS Sans Serif'
+            BoundLabel.Font.Style = []
+            BoundLabel.Layout = sclLeft
+            BoundLabel.MaxWidth = 0
+            BoundLabel.UseSkinColor = True
+            SkinData.SkinSection = 'EDIT'
+            OnButtonClick = Prcod_prazo_pgtoButtonClick
             GlyphMode.Blend = 0
             GlyphMode.Grayed = False
           end
@@ -1208,15 +1219,11 @@ object Fr_entrada: TFr_entrada
       ImageIndex = 1
       SkinData.CustomColor = False
       SkinData.CustomFont = False
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
       object GroupBox6: TsGroupBox
-        Left = 12
-        Top = 266
-        Width = 745
-        Height = 195
+        Left = 3
+        Top = 265
+        Width = 909
+        Height = 196
         TabOrder = 0
         SkinData.SkinSection = 'GROUPBOX'
         object Label15: TsLabel
@@ -1246,8 +1253,8 @@ object Fr_entrada: TFr_entrada
           Font.Style = []
         end
         object Label17: TsLabel
-          Left = 280
-          Top = 49
+          Left = 59
+          Top = 48
           Width = 58
           Height = 13
           Caption = 'Quantidade:'
@@ -1259,8 +1266,8 @@ object Fr_entrada: TFr_entrada
           Font.Style = []
         end
         object Label18: TsLabel
-          Left = 342
-          Top = 49
+          Left = 134
+          Top = 48
           Width = 30
           Height = 13
           Caption = 'Custo:'
@@ -1272,8 +1279,8 @@ object Fr_entrada: TFr_entrada
           Font.Style = []
         end
         object Label19: TsLabel
-          Left = 606
-          Top = 50
+          Left = 447
+          Top = 45
           Width = 25
           Height = 13
           Caption = 'Icms:'
@@ -1285,8 +1292,8 @@ object Fr_entrada: TFr_entrada
           Font.Style = []
         end
         object Label20: TsLabel
-          Left = 666
-          Top = 51
+          Left = 832
+          Top = 45
           Width = 46
           Height = 13
           Caption = 'Sub-Total'
@@ -1298,8 +1305,8 @@ object Fr_entrada: TFr_entrada
           Font.Style = []
         end
         object Lbembalagem: TsLabel
-          Left = 649
-          Top = 29
+          Left = 815
+          Top = 26
           Width = 13
           Height = 13
           Alignment = taRightJustify
@@ -1312,8 +1319,8 @@ object Fr_entrada: TFr_entrada
           Font.Style = [fsBold]
         end
         object Label21: TsLabel
-          Left = 516
-          Top = 49
+          Left = 223
+          Top = 48
           Width = 55
           Height = 13
           Caption = 'Custo Final:'
@@ -1337,21 +1344,8 @@ object Fr_entrada: TFr_entrada
           Font.Name = 'MS Sans Serif'
           Font.Style = [fsBold]
         end
-        object Label31: TsLabel
-          Left = 424
-          Top = 40
-          Width = 77
-          Height = 13
-          Caption = 'Pre'#231'o de Venda'
-          ParentFont = False
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'MS Sans Serif'
-          Font.Style = []
-        end
         object Label39: TsLabel
-          Left = 228
+          Left = 7
           Top = 48
           Width = 38
           Height = 13
@@ -1364,8 +1358,8 @@ object Fr_entrada: TFr_entrada
           Font.Style = []
         end
         object Label4: TsLabel
-          Left = 677
-          Top = 12
+          Left = 843
+          Top = 9
           Width = 59
           Height = 13
           Caption = 'Qtd Estoque'
@@ -1377,8 +1371,8 @@ object Fr_entrada: TFr_entrada
           Font.Style = []
         end
         object btGrafico: TsSpeedButton
-          Left = 312
-          Top = 98
+          Left = 474
+          Top = 97
           Width = 129
           Height = 81
           Caption = 'Gr'#225'fico'
@@ -1455,7 +1449,7 @@ object Fr_entrada: TFr_entrada
         end
         object lbHodometro: TsLabel
           Left = 168
-          Top = 48
+          Top = 84
           Width = 52
           Height = 13
           Caption = 'Hod'#244'metro'
@@ -1468,7 +1462,7 @@ object Fr_entrada: TFr_entrada
         end
         object lbVeiculo: TsLabel
           Left = 58
-          Top = 67
+          Top = 103
           Width = 9
           Height = 13
           Caption = '...'
@@ -1481,7 +1475,7 @@ object Fr_entrada: TFr_entrada
         end
         object lbsVeiculo: TsLabel
           Left = 6
-          Top = 48
+          Top = 84
           Width = 37
           Height = 13
           Caption = 'Ve'#237'culo'
@@ -1491,6 +1485,58 @@ object Fr_entrada: TFr_entrada
           Font.Height = -11
           Font.Name = 'MS Sans Serif'
           Font.Style = []
+        end
+        object sLabel5: TsLabel
+          Left = 533
+          Top = 45
+          Width = 40
+          Height = 13
+          Caption = 'Vlr. Icms'
+          ParentFont = False
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'MS Sans Serif'
+          Font.Style = []
+        end
+        object sLabel6: TsLabel
+          Left = 635
+          Top = 45
+          Width = 11
+          Height = 13
+          Caption = 'Ipi'
+          ParentFont = False
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'MS Sans Serif'
+          Font.Style = []
+        end
+        object sLabel7: TsLabel
+          Left = 714
+          Top = 45
+          Width = 29
+          Height = 13
+          Caption = 'Vlr. Ipi'
+          ParentFont = False
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'MS Sans Serif'
+          Font.Style = []
+        end
+        object sLabel8: TsLabel
+          Left = 313
+          Top = 41
+          Width = 95
+          Height = 16
+          Caption = 'Pre'#231'o Venda:'
+          ParentFont = False
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'MS Sans Serif'
+          Font.Style = [fsBold]
         end
         object Emcod_produto: TRxDBComboEdit
           Left = 5
@@ -1533,55 +1579,92 @@ object Fr_entrada: TFr_entrada
           OnKeyDown = Emcod_produtoKeyDown
           OnKeyPress = Emcod_produtoKeyPress
         end
-        object Emqtd_entrada: TDBEdit
-          Left = 278
-          Top = 61
-          Width = 59
+        object Emqtd_entrada: TsDBCalcEdit
+          Left = 57
+          Top = 62
+          Width = 75
           Height = 21
           AutoSize = False
           Color = clWhite
-          DataField = 'QTD_ENTRADA'
-          DataSource = dsEntradas2
-          TabOrder = 5
+          TabOrder = 4
           OnExit = Emqtd_entradaExit
           OnKeyPress = Emqtd_entradaKeyPress
+          BoundLabel.Indent = 0
+          BoundLabel.Font.Charset = DEFAULT_CHARSET
+          BoundLabel.Font.Color = clWindowText
+          BoundLabel.Font.Height = -11
+          BoundLabel.Font.Name = 'Tahoma'
+          BoundLabel.Font.Style = []
+          BoundLabel.Layout = sclLeft
+          BoundLabel.MaxWidth = 0
+          BoundLabel.UseSkinColor = True
+          SkinData.SkinSection = 'EDIT'
+          GlyphMode.Blend = 0
+          GlyphMode.Grayed = False
+          DecimalPlaces = 3
+          DisplayFormat = '### ### ##0.000;-### ### ##0.000;0.000'
+          DataSource = dsEntradas2
+          DataField = 'QTD_ENTRADA'
         end
-        object Emcusto: TDBEdit
-          Left = 340
-          Top = 61
-          Width = 73
+        object Emcusto: TsDBCalcEdit
+          Left = 135
+          Top = 62
+          Width = 83
           Height = 21
           AutoSize = False
           Color = clWhite
-          DataField = 'CUSTO'
-          DataSource = dsEntradas2
-          TabOrder = 6
+          TabOrder = 5
           OnEnter = EmcustoEnter
           OnExit = EmcustoExit
           OnKeyPress = EmcustoKeyPress
+          BoundLabel.Indent = 0
+          BoundLabel.Font.Charset = DEFAULT_CHARSET
+          BoundLabel.Font.Color = clWindowText
+          BoundLabel.Font.Height = -11
+          BoundLabel.Font.Name = 'Tahoma'
+          BoundLabel.Font.Style = []
+          BoundLabel.Layout = sclLeft
+          BoundLabel.MaxWidth = 0
+          BoundLabel.UseSkinColor = True
+          SkinData.SkinSection = 'EDIT'
+          GlyphMode.Blend = 0
+          GlyphMode.Grayed = False
+          DisplayFormat = '### ### ##0.000;-### ### ##0.000;0.000'
+          DataSource = dsEntradas2
+          DataField = 'CUSTO'
         end
-        object EmIcms: TDBEdit
-          Left = 600
-          Top = 63
-          Width = 59
+        object EmIcms: TsDBCalcEdit
+          Left = 445
+          Top = 59
+          Width = 76
           Height = 21
           AutoSize = False
           Color = clWhite
-          DataField = 'ICMS'
-          DataSource = dsEntradas2
-          TabOrder = 9
+          TabOrder = 6
           OnExit = EmIcmsExit
-          OnKeyPress = EmIcmsKeyPress
+          BoundLabel.Indent = 0
+          BoundLabel.Font.Charset = DEFAULT_CHARSET
+          BoundLabel.Font.Color = clWindowText
+          BoundLabel.Font.Height = -11
+          BoundLabel.Font.Name = 'Tahoma'
+          BoundLabel.Font.Style = []
+          BoundLabel.Layout = sclLeft
+          BoundLabel.MaxWidth = 0
+          BoundLabel.UseSkinColor = True
+          SkinData.SkinSection = 'EDIT'
+          GlyphMode.Blend = 0
+          GlyphMode.Grayed = False
+          DisplayFormat = '### ### ##0.00%;-### ### ##0.00%;0.00%'
+          DataSource = dsEntradas2
+          DataField = 'ICMS'
         end
-        object Emsub_total: TDBEdit
-          Left = 664
-          Top = 63
-          Width = 73
+        object Emsub_total: TsDBCalcEdit
+          Left = 790
+          Top = 59
+          Width = 113
           Height = 21
           AutoSize = False
           Color = clWhite
-          DataField = 'SUB_TOTAL'
-          DataSource = dsEntradas2
           Enabled = False
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
@@ -1590,17 +1673,30 @@ object Fr_entrada: TFr_entrada
           Font.Style = [fsBold]
           ParentFont = False
           TabOrder = 10
-          OnKeyPress = Emsub_totalKeyPress
+          BoundLabel.Indent = 0
+          BoundLabel.Font.Charset = DEFAULT_CHARSET
+          BoundLabel.Font.Color = clWindowText
+          BoundLabel.Font.Height = -11
+          BoundLabel.Font.Name = 'Tahoma'
+          BoundLabel.Font.Style = []
+          BoundLabel.Layout = sclLeft
+          BoundLabel.MaxWidth = 0
+          BoundLabel.UseSkinColor = True
+          SkinData.SkinSection = 'EDIT'
+          GlyphMode.Blend = 0
+          GlyphMode.Grayed = False
+          DecimalPlaces = 3
+          DisplayFormat = '### ### ##0.000;-### ### ##0.000;0.000'
+          DataSource = dsEntradas2
+          DataField = 'SUB_TOTAL'
         end
-        object EmCusto_final: TDBEdit
-          Left = 514
+        object EmCusto_final: TsDBCalcEdit
+          Left = 220
           Top = 62
-          Width = 73
+          Width = 89
           Height = 21
           AutoSize = False
           Color = clWhite
-          DataField = 'CUSTO_FINAL'
-          DataSource = dsEntradas2
           Enabled = False
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
@@ -1608,9 +1704,25 @@ object Fr_entrada: TFr_entrada
           Font.Name = 'MS Sans Serif'
           Font.Style = [fsBold]
           ParentFont = False
-          TabOrder = 8
+          TabOrder = 19
           OnExit = EmcustoExit
           OnKeyPress = EmCusto_finalKeyPress
+          BoundLabel.Indent = 0
+          BoundLabel.Font.Charset = DEFAULT_CHARSET
+          BoundLabel.Font.Color = clWindowText
+          BoundLabel.Font.Height = -11
+          BoundLabel.Font.Name = 'Tahoma'
+          BoundLabel.Font.Style = []
+          BoundLabel.Layout = sclLeft
+          BoundLabel.MaxWidth = 0
+          BoundLabel.UseSkinColor = True
+          SkinData.SkinSection = 'EDIT'
+          GlyphMode.Blend = 0
+          GlyphMode.Grayed = False
+          DecimalPlaces = 3
+          DisplayFormat = '### ### ##0.000;-### ### ##0.000;0.000'
+          DataSource = dsEntradas2
+          DataField = 'CUSTO_FINAL'
         end
         object paAtributo: TsPanel
           Left = -68
@@ -1748,37 +1860,6 @@ object Fr_entrada: TFr_entrada
             OnKeyPress = Emid_TamanhoKeyPress
           end
         end
-        object zzPreco_venda_atualizar: TsCurrencyEdit
-          Left = 420
-          Top = 57
-          Width = 88
-          Height = 26
-          AutoSize = False
-          Color = clWhite
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -16
-          Font.Name = 'MS Sans Serif'
-          Font.Style = [fsBold]
-          ParentFont = False
-          TabOrder = 7
-          OnEnter = zzPreco_venda_atualizarEnter
-          OnExit = zzPreco_venda_atualizarExit
-          BoundLabel.Indent = 0
-          BoundLabel.Font.Charset = DEFAULT_CHARSET
-          BoundLabel.Font.Color = clWindowText
-          BoundLabel.Font.Height = -11
-          BoundLabel.Font.Name = 'MS Sans Serif'
-          BoundLabel.Font.Style = []
-          BoundLabel.Layout = sclLeft
-          BoundLabel.MaxWidth = 0
-          BoundLabel.UseSkinColor = True
-          SkinData.SkinSection = 'EDIT'
-          GlyphMode.Blend = 0
-          GlyphMode.Grayed = False
-          DecimalPlaces = 4
-          DisplayFormat = ' ,0.0000;- ,0.0000'
-        end
         object Emid: TDBEdit
           Left = 48
           Top = 177
@@ -1787,24 +1868,36 @@ object Fr_entrada: TFr_entrada
           TabStop = False
           DataField = 'ID'
           DataSource = dsEntradas2
-          TabOrder = 11
+          TabOrder = 13
           Visible = False
         end
-        object EmVolume: TDBEdit
-          Left = 226
-          Top = 61
+        object EmVolume: TsDBCalcEdit
+          Left = 5
+          Top = 62
           Width = 49
           Height = 21
           AutoSize = False
           Color = clWhite
-          DataField = 'VOLUME'
-          DataSource = dsEntradas2
-          TabOrder = 4
+          TabOrder = 3
           OnKeyPress = EmVolumeKeyPress
+          BoundLabel.Indent = 0
+          BoundLabel.Font.Charset = DEFAULT_CHARSET
+          BoundLabel.Font.Color = clWindowText
+          BoundLabel.Font.Height = -11
+          BoundLabel.Font.Name = 'Tahoma'
+          BoundLabel.Font.Style = []
+          BoundLabel.Layout = sclLeft
+          BoundLabel.MaxWidth = 0
+          BoundLabel.UseSkinColor = True
+          SkinData.SkinSection = 'EDIT'
+          GlyphMode.Blend = 0
+          GlyphMode.Grayed = False
+          DataSource = dsEntradas2
+          DataField = 'VOLUME'
         end
         object zzEstoque: TsCurrencyEdit
-          Left = 664
-          Top = 26
+          Left = 830
+          Top = 23
           Width = 73
           Height = 21
           AutoSize = False
@@ -1816,7 +1909,7 @@ object Fr_entrada: TFr_entrada
           Font.Name = 'MS Sans Serif'
           Font.Style = []
           ParentFont = False
-          TabOrder = 12
+          TabOrder = 2
           BoundLabel.Indent = 0
           BoundLabel.Font.Charset = DEFAULT_CHARSET
           BoundLabel.Font.Color = clWindowText
@@ -1838,7 +1931,7 @@ object Fr_entrada: TFr_entrada
           Height = 21
           DataField = 'COD_COLECAO'
           DataSource = dsEntradas2
-          TabOrder = 13
+          TabOrder = 14
           Visible = False
         end
         object Emcod_fornecedor: TDBEdit
@@ -1848,7 +1941,7 @@ object Fr_entrada: TFr_entrada
           Height = 21
           DataField = 'COD_FORNECEDOR'
           DataSource = dsEntradas2
-          TabOrder = 14
+          TabOrder = 15
           Visible = False
         end
         object Emnr_documento: TDBEdit
@@ -1858,18 +1951,18 @@ object Fr_entrada: TFr_entrada
           Height = 21
           DataField = 'NR_DOCUMENTO'
           DataSource = dsEntradas2
-          TabOrder = 15
+          TabOrder = 16
           Visible = False
         end
         object Panel4: TsPanel
-          Left = 609
-          Top = 85
+          Left = 771
+          Top = 84
           Width = 132
           Height = 106
           BevelInner = bvRaised
           BevelOuter = bvLowered
           Color = clWhite
-          TabOrder = 16
+          TabOrder = 17
           SkinData.SkinSection = 'PANEL'
           object Foto: TImage
             Left = 2
@@ -1879,15 +1972,17 @@ object Fr_entrada: TFr_entrada
             Align = alClient
             Center = True
             Proportional = True
+            ExplicitLeft = -1
+            ExplicitTop = 4
           end
         end
         object Gbanalise_custo: TsGroupBox
-          Left = 447
-          Top = 91
+          Left = 609
+          Top = 90
           Width = 155
           Height = 95
           Caption = 'An'#225'lise do Produto'
-          TabOrder = 17
+          TabOrder = 18
           SkinData.SkinSection = 'GROUPBOX'
           object Label40: TsLabel
             Left = 7
@@ -1941,66 +2036,114 @@ object Fr_entrada: TFr_entrada
             Font.Name = 'MS Sans Serif'
             Font.Style = []
           end
-          object emCustoPro: TDBEdit
+          object emCustoPro: TsDBCalcEdit
             Left = 4
             Top = 29
             Width = 68
             Height = 21
             AutoSize = False
             Color = clMoneyGreen
-            DataField = 'CUSTO_PRO'
-            DataSource = dsEntradas2
             TabOrder = 0
+            BoundLabel.Indent = 0
+            BoundLabel.Font.Charset = DEFAULT_CHARSET
+            BoundLabel.Font.Color = clWindowText
+            BoundLabel.Font.Height = -11
+            BoundLabel.Font.Name = 'Tahoma'
+            BoundLabel.Font.Style = []
+            BoundLabel.Layout = sclLeft
+            BoundLabel.MaxWidth = 0
+            BoundLabel.UseSkinColor = True
+            SkinData.SkinSection = 'EDIT'
+            GlyphMode.Blend = 0
+            GlyphMode.Grayed = False
+            DataSource = dsEntradas2
+            DataField = 'CUSTO_PRO'
           end
-          object emImpostosPro: TDBEdit
+          object emImpostosPro: TsDBCalcEdit
             Left = 81
             Top = 29
             Width = 68
             Height = 21
             AutoSize = False
             Color = clMoneyGreen
-            DataField = 'IMPOSTO_PRO'
-            DataSource = dsEntradas2
             TabOrder = 1
+            BoundLabel.Indent = 0
+            BoundLabel.Font.Charset = DEFAULT_CHARSET
+            BoundLabel.Font.Color = clWindowText
+            BoundLabel.Font.Height = -11
+            BoundLabel.Font.Name = 'Tahoma'
+            BoundLabel.Font.Style = []
+            BoundLabel.Layout = sclLeft
+            BoundLabel.MaxWidth = 0
+            BoundLabel.UseSkinColor = True
+            SkinData.SkinSection = 'EDIT'
+            GlyphMode.Blend = 0
+            GlyphMode.Grayed = False
+            DataSource = dsEntradas2
+            DataField = 'IMPOSTO_PRO'
           end
-          object emIPIPro: TDBEdit
+          object emIPIPro: TsDBCalcEdit
             Left = 4
             Top = 68
             Width = 68
             Height = 22
             AutoSize = False
             Color = clMoneyGreen
-            DataField = 'IPI_PRO'
-            DataSource = dsEntradas2
             TabOrder = 2
+            BoundLabel.Indent = 0
+            BoundLabel.Font.Charset = DEFAULT_CHARSET
+            BoundLabel.Font.Color = clWindowText
+            BoundLabel.Font.Height = -11
+            BoundLabel.Font.Name = 'Tahoma'
+            BoundLabel.Font.Style = []
+            BoundLabel.Layout = sclLeft
+            BoundLabel.MaxWidth = 0
+            BoundLabel.UseSkinColor = True
+            SkinData.SkinSection = 'EDIT'
+            GlyphMode.Blend = 0
+            GlyphMode.Grayed = False
+            DataSource = dsEntradas2
+            DataField = 'IPI_PRO'
           end
-          object emGeralPro: TDBEdit
+          object emGeralPro: TsDBCalcEdit
             Left = 83
             Top = 68
             Width = 68
             Height = 21
             AutoSize = False
             Color = clMoneyGreen
-            DataField = 'GERAL_PRO'
-            DataSource = dsEntradas2
             TabOrder = 3
+            BoundLabel.Indent = 0
+            BoundLabel.Font.Charset = DEFAULT_CHARSET
+            BoundLabel.Font.Color = clWindowText
+            BoundLabel.Font.Height = -11
+            BoundLabel.Font.Name = 'Tahoma'
+            BoundLabel.Font.Style = []
+            BoundLabel.Layout = sclLeft
+            BoundLabel.MaxWidth = 0
+            BoundLabel.UseSkinColor = True
+            SkinData.SkinSection = 'EDIT'
+            GlyphMode.Blend = 0
+            GlyphMode.Grayed = False
+            DataSource = dsEntradas2
+            DataField = 'GERAL_PRO'
           end
         end
         object EmHodometro: TDBEdit
-          Left = 166
-          Top = 61
+          Left = 165
+          Top = 97
           Width = 57
           Height = 21
           AutoSize = False
           Color = clWhite
           DataField = 'HODOMETRO'
           DataSource = dsEntradas2
-          TabOrder = 3
+          TabOrder = 12
           OnKeyPress = EmVolumeKeyPress
         end
         object EmID_VEICULO: TRxDBComboEdit
           Left = 5
-          Top = 61
+          Top = 97
           Width = 52
           Height = 21
           DataField = 'ID_VEICULO'
@@ -2033,10 +2176,117 @@ object Fr_entrada: TFr_entrada
             FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
             00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF}
           NumGlyphs = 1
-          TabOrder = 2
+          TabOrder = 11
           OnButtonClick = EmID_VEICULOButtonClick
           OnExit = EmID_VEICULOExit
           OnKeyDown = EmID_VEICULOKeyDown
+        end
+        object EmVlrIcms: TsDBCalcEdit
+          Left = 528
+          Top = 59
+          Width = 91
+          Height = 21
+          AutoSize = False
+          Color = clWhite
+          TabOrder = 7
+          OnExit = EmIcmsExit
+          BoundLabel.Indent = 0
+          BoundLabel.Font.Charset = DEFAULT_CHARSET
+          BoundLabel.Font.Color = clWindowText
+          BoundLabel.Font.Height = -11
+          BoundLabel.Font.Name = 'Tahoma'
+          BoundLabel.Font.Style = []
+          BoundLabel.Layout = sclLeft
+          BoundLabel.MaxWidth = 0
+          BoundLabel.UseSkinColor = True
+          SkinData.SkinSection = 'EDIT'
+          GlyphMode.Blend = 0
+          GlyphMode.Grayed = False
+          DisplayFormat = '### ### ##0.000;-### ### ##0.000;0.000'
+          DataSource = dsEntradas2
+          DataField = 'VALOR_ICMS'
+        end
+        object emipi_item: TsDBCalcEdit
+          Left = 626
+          Top = 59
+          Width = 78
+          Height = 21
+          AutoSize = False
+          Color = clWhite
+          TabOrder = 8
+          OnExit = emipi_itemExit
+          BoundLabel.Indent = 0
+          BoundLabel.Font.Charset = DEFAULT_CHARSET
+          BoundLabel.Font.Color = clWindowText
+          BoundLabel.Font.Height = -11
+          BoundLabel.Font.Name = 'Tahoma'
+          BoundLabel.Font.Style = []
+          BoundLabel.Layout = sclLeft
+          BoundLabel.MaxWidth = 0
+          BoundLabel.UseSkinColor = True
+          SkinData.SkinSection = 'EDIT'
+          GlyphMode.Blend = 0
+          GlyphMode.Grayed = False
+          DisplayFormat = '### ### ##0.00%;-### ### ##0.00%;0.00%'
+          DataSource = dsEntradas2
+          DataField = 'ipi_item'
+        end
+        object emvlr_ipi_item: TsDBCalcEdit
+          Left = 709
+          Top = 59
+          Width = 79
+          Height = 21
+          AutoSize = False
+          Color = clWhite
+          TabOrder = 9
+          OnExit = emipi_itemExit
+          BoundLabel.Indent = 0
+          BoundLabel.Font.Charset = DEFAULT_CHARSET
+          BoundLabel.Font.Color = clWindowText
+          BoundLabel.Font.Height = -11
+          BoundLabel.Font.Name = 'Tahoma'
+          BoundLabel.Font.Style = []
+          BoundLabel.Layout = sclLeft
+          BoundLabel.MaxWidth = 0
+          BoundLabel.UseSkinColor = True
+          SkinData.SkinSection = 'EDIT'
+          GlyphMode.Blend = 0
+          GlyphMode.Grayed = False
+          DecimalPlaces = 3
+          DisplayFormat = '### ### ##0.000;-### ### ##0.000;0.000'
+          DataSource = dsEntradas2
+          DataField = 'vlr_ipi_item'
+        end
+        object zzPreco_venda_atualizar: TsCurrencyEdit
+          Left = 313
+          Top = 59
+          Width = 128
+          Height = 26
+          AutoSize = False
+          Color = clWhite
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -16
+          Font.Name = 'MS Sans Serif'
+          Font.Style = [fsBold]
+          ParentFont = False
+          TabOrder = 20
+          OnEnter = zzPreco_venda_atualizarEnter
+          OnExit = zzPreco_venda_atualizarExit
+          BoundLabel.Indent = 0
+          BoundLabel.Font.Charset = DEFAULT_CHARSET
+          BoundLabel.Font.Color = clWindowText
+          BoundLabel.Font.Height = -11
+          BoundLabel.Font.Name = 'MS Sans Serif'
+          BoundLabel.Font.Style = []
+          BoundLabel.Layout = sclLeft
+          BoundLabel.MaxWidth = 0
+          BoundLabel.UseSkinColor = True
+          SkinData.SkinSection = 'EDIT'
+          GlyphMode.Blend = 0
+          GlyphMode.Grayed = False
+          DecimalPlaces = 4
+          DisplayFormat = ' ,0.0000;- ,0.0000'
         end
       end
       object GbProduto: TsGroupBox
@@ -2129,6 +2379,20 @@ object Fr_entrada: TFr_entrada
             end
             item
               Expanded = False
+              FieldName = 'ipi_item'
+              Title.Alignment = taCenter
+              Title.Caption = 'IPI'
+              Visible = True
+            end
+            item
+              Expanded = False
+              FieldName = 'vlr_ipi_item'
+              Title.Alignment = taCenter
+              Title.Caption = 'Vlr. IPI'
+              Visible = True
+            end
+            item
+              Expanded = False
               FieldName = 'SUB_TOTAL'
               Title.Alignment = taCenter
               Title.Caption = 'Sub Total'
@@ -2138,7 +2402,7 @@ object Fr_entrada: TFr_entrada
       end
       object Panel3: TsPanel
         Left = 0
-        Top = 450
+        Top = 467
         Width = 922
         Height = 34
         Align = alBottom
@@ -2203,10 +2467,6 @@ object Fr_entrada: TFr_entrada
       ImageIndex = 2
       SkinData.CustomColor = False
       SkinData.CustomFont = False
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
       object sDBGrid1: TDBGrid
         Left = 0
         Top = 0
@@ -2762,7 +3022,7 @@ object Fr_entrada: TFr_entrada
   end
   object sb_entrada: TStatusBar
     Left = 0
-    Top = 653
+    Top = 670
     Width = 930
     Height = 19
     Panels = <
@@ -2775,7 +3035,7 @@ object Fr_entrada: TFr_entrada
   end
   object Panel1: TsPanel
     Left = 0
-    Top = 601
+    Top = 618
     Width = 930
     Height = 52
     Align = alBottom
@@ -3509,6 +3769,7 @@ object Fr_entrada: TFr_entrada
     end
     object mmEntradas2ICMS: TFloatField
       FieldName = 'ICMS'
+      DisplayFormat = '0.00%'
     end
     object mmEntradas2VALOR_ICMS: TCurrencyField
       DisplayWidth = 15
@@ -3562,6 +3823,13 @@ object Fr_entrada: TFr_entrada
     object mmEntradas2HODOMETRO: TIntegerField
       FieldName = 'HODOMETRO'
     end
+    object mmEntradas2ipi_item: TFloatField
+      FieldName = 'ipi_item'
+      DisplayFormat = '0.00%'
+    end
+    object mmEntradas2vlr_ipi_item: TCurrencyField
+      FieldName = 'vlr_ipi_item'
+    end
   end
   object dsEntradas2: TDataSource
     AutoEdit = False
@@ -3580,8 +3848,8 @@ object Fr_entrada: TFr_entrada
       '  produto p'
       'inner join subcategoria s on (s.ID = p.SUBCATEGORIA)'
       'where p.cod_produto =:produto')
-    Left = 240
-    Top = 496
+    Left = 208
+    Top = 560
     ParamData = <
       item
         Name = 'produto'
@@ -3778,8 +4046,8 @@ object Fr_entrada: TFr_entrada
     end
   end
   object DlgXml: TOpenDialog
-    Left = 304
-    Top = 485
+    Left = 320
+    Top = 605
   end
   object Q_produto: TFDQuery
     Connection = dao.CN

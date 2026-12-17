@@ -50,7 +50,7 @@ end;
 procedure Tfm_definir_saldo_inicial.FormClose(Sender: TObject;
   var Action: TCloseAction);
 begin
-  Action := caFree;
+  Action := caHide;
 end;
 
 end.

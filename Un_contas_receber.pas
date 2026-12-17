@@ -442,7 +442,11 @@ begin
   Titulo := CRBBFieldStr(ADataSet, 'titulo', '');
   Sequencia := CRBBFieldStr(ADataSet, 'sequencia', '');
   //ANossoNumero := PadLeft(AConvenio, 7, '0') + RightStr(ANossoNumero, 10);
-  Result := RightStr(Titulo, 10) + CRBBLeftPadDigits(Sequencia, 1);
+  // Parcelas 1 a 9: formato original. A partir da 10: 2 digitos (evita colisao).
+  if StrToIntDef(CRBBOnlyNumbers(Sequencia), 0) < 10 then
+    Result := RightStr(Titulo, 10) + CRBBLeftPadDigits(Sequencia, 1)
+  else
+    Result := RightStr(Titulo, 8) + CRBBLeftPadDigits(Sequencia, 2);
   Result := fmfun.MontaNossoNumero(Result);
 end;
 

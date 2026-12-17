@@ -47,6 +47,7 @@ type
     unidade, id: string;
     busca_qualquer_posicao_pesquisada: boolean;
     campo_pesquisado, dado_pesquisado: string;
+    nome_produto: string;
     procedure ativa_unidade(unidade, id: string);
     procedure mostra_campos(prefixo: string);
 
@@ -379,6 +380,8 @@ end;
 
 procedure TFr_produto_fornecedor_unidade.FormShow(Sender: TObject);
 begin
+  if nome_produto <> '' then
+    Caption := 'Fornecedor - Unid. - ' + nome_produto;
   if (unidade <> '') and modo_insert then
   begin
     btgra.ModalResult := mrOk;

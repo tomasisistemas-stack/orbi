@@ -338,19 +338,30 @@ begin
 end;
 
 procedure Tfr_ultimas_vendas.PrCod_ClienteExit(Sender: TObject);
+var
+   sql_cliente : string;
 begin
+  sql_cliente := '';
+  if FRPRI.TipUsu = '0' then
+  begin
+    if not FRPRI.supervisor then
+      sql_cliente := ' and (ID_REPRESENTANTE = ' + FRPRI.Representante_id + ' OR ID_REPRESENTANTE IS NULL) '
+    else
+      sql_cliente := ' and ID_REPRESENTANTE in (select r.ID from REPRESENTANTE r where r.FUNCIONARIO in (0 , 1) and r.ATIVO = ''S'')  and c.cliente_bloqueado = ''N'' ';
+  end;
+
   if trim(Prcod_cliente.Text) = '' then
     lbNome_Cliente.Caption := '...';
 
   if trim(Prcod_cliente.Text) <> '' then
   begin
     dao.Geral2('select nom_cliente from cliente where cod_cliente=' +
-      QuotedStr(Prcod_cliente.Text));
+      QuotedStr(Prcod_cliente.Text)+ sql_cliente);
     if dao.q2.RecordCount > 0 then
       lbNome_Cliente.Caption := dao.Q2.fieldbyname('nom_cliente').AsString
     else
     begin
-      dao.msg('Registro não Encontrado!');
+      dao.msg('Registro não Encontrado ou cliente de outro representante!');
       Prcod_cliente.Text := '';
       Prcod_cliente.SetFocus;
       Exit;

@@ -850,7 +850,7 @@ type
 
 const
   ////////////////////////////////////////////////////////////
-  versao: ShortString = '2.01.09';
+  versao: ShortString = '2.01.13';
   ///////////////////////////////////////////////////////////
 var
 
@@ -1058,11 +1058,7 @@ end;
 
 procedure TFRPRI.FormKeyPress(Sender: TObject; var Key: Char);
 begin
-  if Key = #27 then
-  begin
-    close;
-    Key := #0;
-  end;
+  // Esc nao fecha o sistema: a tela ativa trata o proprio Esc
   // Enter avanca para o proximo campo (como Tab); memo e botoes mantem o Enter proprio
   if Key = #13 then
   begin
@@ -4958,11 +4954,14 @@ begin
   Oculta_Menu;
   for i := 0 to Menu.Items.count - 1 do
   begin
-    fm_splash.show;
-    fm_splash.ggProgress.MaxValue := Menu.Items.count - 1;
-    fm_splash.ggProgress.Progress := i;
-    fm_splash.lbStatus.Caption := 'Carregando Menu...';
-    fm_splash.Refresh;
+    if Assigned(fm_splash) then
+    begin
+      fm_splash.show;
+      fm_splash.ggProgress.MaxValue := Menu.Items.count - 1;
+      fm_splash.ggProgress.Progress := i;
+      fm_splash.lbStatus.Caption := 'Carregando Menu...';
+      fm_splash.Refresh;
+    end;
 
     ItemM := Menu.Items[i];
     s := ItemM.Caption;
@@ -5927,10 +5926,13 @@ begin
     dao.q2.next;
     end;
 
-    fm_splash.ggProgress.MaxValue := Lista.Count;
-    fm_splash.lbStatus.Caption := 'Carregando Itens...';
-    fm_splash.ggProgress.progress := 0;
-    fm_splash.Show;
+    if Assigned(fm_splash) then
+    begin
+      fm_splash.ggProgress.MaxValue := Lista.Count;
+      fm_splash.lbStatus.Caption := 'Carregando Itens...';
+      fm_splash.ggProgress.progress := 0;
+      fm_splash.Show;
+    end;
 
     for x := 0 to Lista.Count - 1 do
     begin
@@ -7221,10 +7223,9 @@ end;
 
 procedure TFRPRI.ProdutosCdigodeBarras1Click(Sender: TObject);
 begin
-
   Fr_opc_relatorios := TFr_opc_relatorios(AbrirTela(TFr_opc_relatorios));
   AplicaCaptionOpc(Sender);
-    tipo_relatorio := 'produtos_codigo_barra';
+  tipo_relatorio := 'produtos_codigo_barra';
 	SetaAcesso('produtos_codigo_barra');
 Fr_opc_relatorios.Show;
 end;
@@ -7357,6 +7358,8 @@ begin
       Exit;
   end;
   F := AClasse.Create(Self);
+  // telas do dfm podem estar maximizadas: embutidas na aba, ficam com o tamanho errado
+  F.WindowState := wsNormal;
   TS := TTabSheet.Create(pgJanelas);
   TS.PageControl := pgJanelas;
   TS.Caption := F.Caption;
@@ -7375,6 +7378,8 @@ begin
   Scroll.AutoScroll := False;
   F.BorderStyle := bsNone;
   F.Parent := Scroll;
+  // o Windows volta a maximizar a tela ao ganhar o pai: forca o estado normal
+  F.WindowState := wsNormal;
   F.Align := alNone;
   F.Left := 0;
   F.Top := 0;
@@ -7446,6 +7451,13 @@ begin
     Message.Result := 0;
     Exit;
   end;
+  // roda do mouse rola a tela inteira (campos e rotulos nao repassam a roda sozinhos)
+  if Message.Msg = WM_MOUSEWHEEL then
+  begin
+    VertScrollBar.Position := VertScrollBar.Position - SmallInt(HiWord(Message.WParam)) div 2;
+    Message.Result := 0;
+    Exit;
+  end;
   inherited WndProc(Message);
 end;
 
@@ -7457,6 +7469,9 @@ begin
   if not Assigned(FForm) then
     Exit;
   FForm.Align := alNone;
+  // ao voltar para a aba o Windows pode maximizar a tela de novo
+  if FForm.WindowState <> wsNormal then
+    FForm.WindowState := wsNormal;
   // altura acompanha a janela (rodape sempre visivel); largura minima = tamanho original
   H := ClientHeight;
   // janela menor que o projeto: a altura do projeto e mantida e a tela rola
@@ -7468,6 +7483,8 @@ begin
     FForm.SetBounds(0, 0, FormaW, H);
   HorzScrollBar.Range := FForm.Width;
   VertScrollBar.Range := H;
+  // mantem a tela na posicao da barra de rolagem (sem isso o form volta ao topo e deixa faixa vazia)
+  FForm.SetBounds(-HorzScrollBar.Position, -VertScrollBar.Position, FForm.Width, FForm.Height);
 end;
 
 function FormDaAba(TS: TTabSheet): TForm;
@@ -7719,8 +7736,22 @@ begin
 end;
 
 procedure TFRPRI.pgJanelasChange(Sender: TObject);
+var
+  Sc: TTelaScroll;
 begin
   AtualizarMenuAba;
+  if (pgJanelas.ActivePage <> nil) and (pgJanelas.ActivePage.ControlCount > 0) and (pgJanelas.ActivePage.Controls[0] is TTelaScroll) then
+  begin
+    Sc := TTelaScroll(pgJanelas.ActivePage.Controls[0]);
+    if Assigned(Sc.FForm) then
+    begin
+      // sincroniza a posicao da tela com a barra de rolagem ao ativar a aba
+      if Sc.FForm.Top <> -Sc.VertScrollBar.Position then
+        Sc.FForm.Top := -Sc.VertScrollBar.Position;
+      if Sc.FForm.Left <> -Sc.HorzScrollBar.Position then
+        Sc.FForm.Left := -Sc.HorzScrollBar.Position;
+    end;
+  end;
 end;
 
 procedure TFRPRI.LimparMenuAba;
@@ -7810,7 +7841,8 @@ procedure LogAtalho(const S: string);
 var
   Arq: TextFile;
 begin
-  // log de diagnostico (temporario) dos atalhos
+  // log de diagnostico desligado (gravava arquivo a cada tecla)
+  Exit;
   try
     AssignFile(Arq, 'C:\Tomasi Sistemas\Orbi\Logs\debug_atalho.txt');
     if FileExists('C:\Tomasi Sistemas\Orbi\Logs\debug_atalho.txt') then

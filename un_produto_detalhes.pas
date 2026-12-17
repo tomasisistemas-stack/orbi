@@ -69,7 +69,8 @@ var
 
 implementation
 
-uses UnFun, UnPri, Un_localizar, un_escolhe_impressora_termica, Un_dao, Un_dm;
+uses UnFun, UnPri, Un_localizar, un_escolhe_impressora_termica, Un_dao, Un_dm,
+  Un_splash;
 
 {$R *.dfm}
 
@@ -118,7 +119,7 @@ end;
 
 procedure Tfr_produtos_detalhes.btEtiquetasClick(Sender: TObject);
 var
-  X: Integer;
+  X, Total: Integer;
 begin
   Application.CreateForm(Tfr_escolhe_impressora_termica,
     fr_escolhe_impressora_termica);
@@ -137,15 +138,40 @@ begin
     Exit;
   end;
 
+  Total := edQtde.AsInteger;
+  if Total <= 0 then
+    Exit;
+
+  if fm_splash = nil then
+    Application.CreateForm(Tfm_splash, fm_splash);
+
+  fm_splash.ggProgress.MinValue := 0;
+  fm_splash.ggProgress.MaxValue := Total;
+  fm_splash.ggProgress.Progress := 0;
+  fm_splash.lbStatus.Caption := 'Imprimindo etiquetas...';
+  fm_splash.Show;
+  fm_splash.Update;
+  btEtiquetas.Enabled := False;
   try
-    for X := 1 to edQtde.AsInteger do
-      FMFUN.ImprimeEtiqueta(q_produtoCOD_PRODUTO.AsString,
-        q_produtoNOM_PRODUTO.AsString, q_produtoQTD_EMBALAGEM.AsString,
-        q_produtoUNIDADE.AsString, q_produtoCODIGO_BARRA.AsString,
-        FRPRI.Tipo_Etiqueta, True, True);
-  except
-    on E: Exception do
-      dao.msg('Houve um erro ao imprimir a etiqueta!' + #13 + E.Message);
+    try
+      for X := 1 to Total do
+      begin
+        FMFUN.ImprimeEtiqueta(q_produtoCOD_PRODUTO.AsString,
+          q_produtoNOM_PRODUTO.AsString, q_produtoQTD_EMBALAGEM.AsString,
+          q_produtoUNIDADE.AsString, q_produtoCODIGO_BARRA.AsString,
+          FRPRI.Tipo_Etiqueta, True, True);
+
+        fm_splash.ggProgress.Progress := X;
+        fm_splash.Update;
+        Application.ProcessMessages;
+      end;
+    except
+      on E: Exception do
+        dao.msg('Houve um erro ao imprimir a etiqueta!' + #13 + E.Message);
+    end;
+  finally
+    fm_splash.Hide;
+    btEtiquetas.Enabled := True;
   end;
 end;
 procedure Tfr_produtos_detalhes.Prcod_produtoExit(Sender: TObject);

@@ -7399,12 +7399,12 @@ var
   cmd, cmd2, cmd3, relatorio: string;
 begin
   if rbPromocao.Checked then
-    cmd3 := 'preco_promocao as preco_venda,'
+    cmd3 := 'p.preco_promocao as preco_venda,'
   else
-    cmd3 := 'preco_venda,';
+    cmd3 := 'p.preco_venda,';
 
-  cmd := 'select distinct cod_produto, nom_produto, p.ord_pauta, p.unidade, p.codigo_barra, qtd_embalagem, promocao, ' + cmd3 +
-    ' g.cod_grupo, g.nom_grupo, qtd_estoque, ' +
+  cmd := 'select distinct p.cod_produto, p.nom_produto, p.ord_pauta, p.unidade, coalesce(c.cod_barras, p.codigo_barra) as codigo_barra, p.qtd_embalagem, p.promocao, ' + cmd3 +
+    ' g.cod_grupo, g.nom_grupo, p.qtd_estoque, ' +
     ''''' as uf, ' +
     ''''' as ncm,'+
     '   0 as mva,' +
@@ -7419,6 +7419,7 @@ begin
     ''''' AS DESTINO,   ' +
     '   0 perc_st   ' +
     'from produto p ' +
+    'left outer join cod_barras c on c.cod_produto = p.cod_produto '+
     'inner join grupo g on g.cod_grupo=p.cod_grupo ' +
     'left outer join mva n on (n.CEST = coalesce(p.CEST, g.CEST) and ' +
     '                     (                                                          ' +
@@ -8978,7 +8979,11 @@ begin
           '         left join REPRESENTANTE r on r.ID = v1.COD_REPRESENTANTE '+
           '         left join BANCO b on b.ID = CAST (r.NR_BANCO AS INTEGER) '+
           'where V1.NUMDOC_GRUPO IS NULL AND (v1.COD_FISCAL not in (''6152'', ''6409'') OR V1.COD_FISCAL IS NULL) '+
-          '  and V1.NFEENTRADASAIDA = ''0'' AND V1.NUMDOC NOT IN (SELECT NUMDOC_REF_ENT FROM VENDAS1 WHERE FATURADO <> 2 AND NFEENTRADASAIDA = ''1'' AND NUMDOC_REF_ENT IS NOT NULL) AND  (v1.NFE_DEV is null or v1.STATUS_NFE_DEV = 135) and v1.consignacao <> ' + quotedstr('1');
+          '  and V1.NFEENTRADASAIDA = ''0'' '+
+          '  AND V1.NUMDOC NOT IN (SELECT NUMDOC_REF_ENT FROM VENDAS1 WHERE FATURADO <> 2 AND NFEENTRADASAIDA = ''1'' AND NUMDOC_REF_ENT IS NOT NULL) AND  (v1.NFE_DEV is null or v1.STATUS_NFE_DEV = 135) '+
+          '  and v1.consignacao <> ' + quotedstr('1');
+
+
 
   cmd1 := '';
 
@@ -9034,7 +9039,8 @@ begin
   cmd1 := cmd1 + '  and v1.faturado <> ' + quotedstr('2');
 
   if zzfaturado.Checked then
-    cmd1 := cmd1 + ' and v1.faturado=' + quotedstr('1') + ' and v1.orcamento=' + quotedstr('0')
+    cmd1 := cmd1 + ' and v1.faturado=' + quotedstr('1') + ' and v1.orcamento=' + quotedstr('0') +
+                   ' AND v1.cod_fop not in (7, 9, 22, 23, 24, 26, 32, 46, 47, 51, 52, 53, 54, 57, 58)  '
   else if zznao_faturado.Checked then
     cmd1 := cmd1 + ' and v1.faturado=' + quotedstr('0') + ' and v1.orcamento=' + quotedstr('0')
   else if zzdesativados.Checked then

@@ -1412,8 +1412,8 @@ object Fr_vendas_industria2: TFr_vendas_industria2
       end
     end
     object Prcod_cliente: TsComboEdit
-      Left = 32
-      Top = 59
+      Left = 36
+      Top = 54
       Width = 80
       Height = 21
       AutoSize = False
@@ -2439,8 +2439,8 @@ object Fr_vendas_industria2: TFr_vendas_industria2
           BoundLabel.UseSkinColor = True
         end
         object Meqtd: TsDBCalcEdit
-          Left = 197
-          Top = 67
+          Left = 193
+          Top = 66
           Width = 62
           Height = 21
           AutoSize = False
@@ -3883,10 +3883,6 @@ object Fr_vendas_industria2: TFr_vendas_industria2
       ImageIndex = 1
       SkinData.CustomColor = True
       SkinData.CustomFont = False
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
       object Label36: TsLabel
         Left = 768
         Top = 127
@@ -4986,10 +4982,6 @@ object Fr_vendas_industria2: TFr_vendas_industria2
       ImageIndex = 3
       SkinData.CustomColor = True
       SkinData.CustomFont = False
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
       object Btinsere_cheque: TSpeedButton
         Left = 755
         Top = 200
@@ -5853,10 +5845,6 @@ object Fr_vendas_industria2: TFr_vendas_industria2
       TabVisible = False
       SkinData.CustomColor = True
       SkinData.CustomFont = False
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
       object GroupBox1: TsGroupBox
         Left = 0
         Top = 281
@@ -6037,10 +6025,6 @@ object Fr_vendas_industria2: TFr_vendas_industria2
       ImageIndex = 4
       SkinData.CustomColor = True
       SkinData.CustomFont = False
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
       object pgNFE: TsPageControl
         Left = 0
         Top = 0
@@ -6054,10 +6038,6 @@ object Fr_vendas_industria2: TFr_vendas_industria2
           Caption = 'Nota Fiscal Eletr'#244'nica'
           SkinData.CustomColor = True
           SkinData.CustomFont = False
-          ExplicitLeft = 0
-          ExplicitTop = 0
-          ExplicitWidth = 0
-          ExplicitHeight = 0
           object GroupBox9: TsGroupBox
             Left = 0
             Top = 0
@@ -7022,10 +7002,6 @@ object Fr_vendas_industria2: TFr_vendas_industria2
           Caption = 'Carta de Corre'#231#227'o Eletr'#244'nica'
           SkinData.CustomColor = True
           SkinData.CustomFont = False
-          ExplicitLeft = 0
-          ExplicitTop = 0
-          ExplicitWidth = 0
-          ExplicitHeight = 0
           object gbCC: TsGroupBox
             Left = 0
             Top = 211
@@ -7370,10 +7346,6 @@ object Fr_vendas_industria2: TFr_vendas_industria2
           TabVisible = False
           SkinData.CustomColor = True
           SkinData.CustomFont = False
-          ExplicitLeft = 0
-          ExplicitTop = 0
-          ExplicitWidth = 0
-          ExplicitHeight = 0
           object sDBGrid3: TDBGrid
             Left = 0
             Top = 0
@@ -7806,10 +7778,6 @@ object Fr_vendas_industria2: TFr_vendas_industria2
           TabVisible = False
           SkinData.CustomColor = True
           SkinData.CustomFont = False
-          ExplicitLeft = 0
-          ExplicitTop = 0
-          ExplicitWidth = 0
-          ExplicitHeight = 0
           object gbNumDocRef: TsGroupBox
             Left = 5
             Top = 16
@@ -7926,10 +7894,6 @@ object Fr_vendas_industria2: TFr_vendas_industria2
       TabVisible = False
       SkinData.CustomColor = True
       SkinData.CustomFont = False
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
       object btnNfeDev: TSpeedButton
         Left = 372
         Top = 184
@@ -8806,10 +8770,6 @@ object Fr_vendas_industria2: TFr_vendas_industria2
       TabVisible = False
       SkinData.CustomColor = True
       SkinData.CustomFont = False
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
       object sPanel7: TPanel
         Left = 0
         Top = 0
@@ -9120,10 +9080,6 @@ object Fr_vendas_industria2: TFr_vendas_industria2
       TabVisible = False
       SkinData.CustomColor = True
       SkinData.CustomFont = False
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
       object lb_ml_order_id: TsLabel
         Left = 16
         Top = 19
@@ -10330,6 +10286,24 @@ object Fr_vendas_industria2: TFr_vendas_industria2
       item
         Name = 'PRECO_BASE'
         DataType = ftCurrency
+      end
+      item
+        Name = 'CEST'
+        DataType = ftString
+        Size = 10
+      end
+      item
+        Name = 'DESCONTO_VALOR'
+        DataType = ftFloat
+      end
+      item
+        Name = 'DESCONTO_VALOR_GERAL'
+        DataType = ftFloat
+      end
+      item
+        Name = 'NAO_VALIDAR_MARGEM'
+        DataType = ftString
+        Size = 1
       end>
     Left = 464
     Top = 368
@@ -10534,7 +10508,7 @@ object Fr_vendas_industria2: TFr_vendas_industria2
     Left = 152
     Top = 160
     Bitmap = {
-      494C01010100540A540A10001000FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      494C01010100700A700A10001000FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000400000001000000001002000000000000010
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
@@ -10818,110 +10792,138 @@ object Fr_vendas_industria2: TFr_vendas_industria2
     Tag = 1
     Version = '6.9.3'
     DotMatrixReport = False
-    EngineOptions.PrintIfEmpty = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
     PreviewOptions.Zoom = 1.000000000000000000
     PrintOptions.Printer = 'Default'
     PrintOptions.PrintOnSheet = 0
     ReportOptions.CreateDate = 40180.423318680600000000
-    ReportOptions.LastChange = 46178.436914918980000000
+    ReportOptions.LastChange = 46343.444058252310000000
     ScriptLanguage = 'PascalScript'
     ScriptText.Strings = (
       'var linhas, linha_final : integer;'
-      '    ZebraFlag: Integer;'
-      ''
-      'procedure GroupHeader2OnAfterPrint(Sender: TfrxComponent);'
+      'procedure GroupHeader4OnAfterPrint(Sender: TfrxComponent);'
       'begin'
-      '      linha_final := DetailData1.DataSet.RecNo;'
+      ' // linha_final := MasterData2.DataSet.RecNo;'
+      '   mmMedMargem.DisplayFormat.FormatStr := '#39'%2.2n'#39';'
       'end;'
       ''
-      'procedure GroupHeader2OnBeforePrint(Sender: TfrxComponent);'
+      'procedure GroupHeader4OnBeforePrint(Sender: TfrxComponent);'
       'begin'
-      '  linhas := DetailData1.DataSet.RecNo - linha_final;'
-      '//  showmessage(floattostr(linhas));'
+      '{  linhas := MasterData2.DataSet.RecNo - linha_final;'
       
-        '  if ((engine.freespace) < (GroupHeader2.height + (DetailData1.h' +
-        'eight * (linhas+1)) + (GroupFooter2.height))) then'
+        '  if ((engine.freespace-200) < (GroupHeader4.height + (MasterDat' +
+        'a2.height * (linhas+1)))) then'
       '  begin'
-      '//    showmessage(floattostr(linhas));'
-      '    engine.NewPage;'
+      '    engine.NewColumn;'
+      '  end;}'
+      'end;'
+      ''
+      'procedure MasterData2OnBeforePrint(Sender: TfrxComponent);'
+      'begin'
+      ''
+      '  if ((<dst_ultimos_cr."DTAVEN">) < (<Date>-180)) then'
+      '  begin'
+      '    mmTitulo.font.style    := fsItalic;'
+      '    mmHistorico.font.style := fsItalic;'
+      '    mmVcto.font.style      := fsItalic;'
+      '    mmReceb.font.style     := fsItalic;'
+      '    mmValor.font.style     := fsItalic;'
+      '    mmVlrRec.font.style    := fsItalic;'
+      '    mmSituacao.font.style  := fsItalic;'
       '  end'
       '  else begin'
-      '//    GroupFooter2.height := 5;'
+      '    mmTitulo.font.style    := 0;'
+      '    mmHistorico.font.style := 0;'
+      '    mmVcto.font.style      := 0;'
+      '    mmReceb.font.style     := 0;'
+      '    mmValor.font.style     := 0;'
+      '    mmVlrRec.font.style    := 0;'
+      '    mmSituacao.font.style  := 0;'
       '  end;'
-      'end;'
       ''
-      'procedure ZebraBandOnBeforePrint(Sender: TfrxComponent);'
-      'begin'
-      '  if Sender is TfrxBand then'
+      
+        '  if (trim(<dst_venda_espelho."USUARIO_LIBEROU_DESCONTO">) = '#39#39')' +
+        ' then'
       '  begin'
-      '    ZebraFlag := ZebraFlag + 1;'
-      '    with TfrxMasterData(Sender) do'
-      '    begin'
-      '      if (ZebraFlag mod 2) = 0 then'
-      '        TfrxBrushFill(Fill).BackColor := $00E0E0E0'
-      '      else'
-      '        TfrxBrushFill(Fill).BackColor := clwhite;'
-      '    end;'
+      '    mmUsuLib.text := '#39#39';'
+      '    mmdtusulib.text := '#39#39';'
+      '    mmMotLib.text := '#39#39';'
+      '    mmdtMotLib.text := '#39#39';'
       '  end;'
+      ''
+      ''
       'end;'
       ''
+      'procedure GroupFooter2OnBeforePrint(Sender: TfrxComponent);'
+      'var'
+      '  valor_comissao : real;'
+      'begin'
+      
+        '  valor_comissao := <dst_venda_espelho."TOT_LIQUIDO"> * (<dst_ve' +
+        'nda_espelho."PERC_COMISSAO">/100);'
+      
+        '  mmVlrComissao.text := formatfloat('#39'R$ #,##0.00'#39', valor_comissa' +
+        'o  - (valor_comissao * ((<dst_venda_espelho."TOT_LIQUIDO"> - <ds' +
+        't_venda_espelho."VALOR_CR">) / <dst_venda_espelho."TOT_LIQUIDO">' +
+        ')));'
+      'end;'
       ''
       'procedure DetailData1OnBeforePrint(Sender: TfrxComponent);'
-      'var'
-      '  Produto: String;'
-      '  Linhas: Integer;'
-      '  AlturaLinha: Extended;'
       'begin'
-      '  ZebraBandOnBeforePrint(Sender);'
-      ''
-      '  Produto := <dst_palm_pedidos."PRODUTO">;'
-      '  Linhas := 1;'
-      ''
-      '  if Length(Produto) > 100 then'
+      '  if (<dst_venda_espelho."CONTIDO"> = '#39'*'#39') then'
       '  begin'
-      '    Linhas := 3;'
-      '    mmProduto.WordWrap := true;'
+      '    mmProduto.font.color := clMaroon;'
+      '    mmCusto.font.color := clMaroon;'
+      '    mmTabela.font.color := clMaroon;'
+      '    mmQtd.font.color := clMaroon;'
+      '    mmPreco.font.color := clMaroon;'
+      '    mmTotalItem.font.color := clMaroon;'
+      '    mmDesc.font.color := clMaroon;'
+      '    mmMargem.font.color := clMaroon;'
       '  end'
-      '  else if Length(Produto) > 50 then'
-      '  begin'
-      '    Linhas := 2;'
-      '    mmProduto.WordWrap := true;'
-      '  end'
-      '  else'
-      '  begin'
-      '    mmProduto.Text := Produto;'
-      '    mmProduto.WordWrap := false;'
+      '  else begin'
+      '    mmProduto.font.color := clBlack;'
+      '    mmCusto.font.color := clBlack;'
+      '    mmTabela.font.color := clBlack;'
+      '    mmQtd.font.color := clBlack;'
+      '    mmPreco.font.color := clBlack;'
+      '    mmTotalItem.font.color := clBlack;'
+      '    mmDesc.font.color := clBlack;'
+      '    mmMargem.font.color := clBlack;'
       '  end;'
       ''
-      '  AlturaLinha := 17.007885 * Linhas;'
-      '  DetailData1.Height := AlturaLinha;'
-      '  mmProduto.Height := AlturaLinha;'
-      '  Memo42.Height := AlturaLinha;'
-      '  Memo43.Height := AlturaLinha;'
-      '  Memo44.Height := AlturaLinha;'
-      '  Memo12.Height := AlturaLinha;'
+      
+        '  mmMedMargem.text := formatfloat('#39'#,##0.00'#39', ((<dst_venda_espel' +
+        'ho."TOT_LIQUIDO"> / <dst_venda_espelho."TOTAL_CUSTO">)-1)*100);'
+      '  if (<dst_venda_espelho."PROMOCAO"> = '#39'S'#39') then'
+      '  begin'
+      
+        '    mmCusto.text := formatfloat('#39'R$ #,##0.00'#39',<dst_venda_espelho' +
+        '."CUSTO_TOTAL">);'
+      '  end;'
+      ''
       'end;'
-      'procedure ReportOnStartReport(Sender: TfrxComponent);'
+      ''
       'begin'
-      '  ZebraFlag := 0;'
-      'end;'
-      'begin'
+      ''
       'end.')
     OnGetValue = fR_RELATORIOGetValue
-    OnStartReport = 'ReportOnStartReport'
     OnReportPrint = 'frxReportOnReportPrint'
     Left = 360
     Top = 184
     Datasets = <
       item
-        DataSet = Dm.dst_configuracao
-        DataSetName = 'dst_configuracao'
+        DataSet = Dm.dst_pedido_vinculado
+        DataSetName = 'dst_pedido_vinculado'
       end
       item
-        DataSet = Dm.dst_palm_pedidos
-        DataSetName = 'dst_palm_pedidos'
+        DataSet = Dm.dst_ultimos_cr
+        DataSetName = 'dst_ultimos_cr'
+      end
+      item
+        DataSet = Dm.dst_venda_espelho
+        DataSetName = 'dst_venda_espelho'
       end>
     Variables = <>
     Style = <>
@@ -10938,27 +10940,591 @@ object Fr_vendas_industria2: TFr_vendas_industria2
       PaperWidth = 210.000000000000000000
       PaperHeight = 297.000000000000000000
       PaperSize = 9
-      LeftMargin = 10.000000000000000000
-      RightMargin = 10.000000000000000000
-      TopMargin = 10.000000000000000000
-      BottomMargin = 10.000000000000000000
+      LeftMargin = 5.000000000000000000
+      RightMargin = 5.000000000000000000
+      TopMargin = 5.000000000000000000
+      BottomMargin = 5.000000000000000000
+      ColumnWidth = 63.333333333333300000
       Frame.Typ = []
       MirrorMode = []
+      object GroupFooter2: TfrxGroupFooter
+        FillType = ftBrush
+        Frame.Typ = []
+        Height = 190.315090000000000000
+        Top = 226.771800000000000000
+        Width = 755.906000000000000000
+        OnBeforePrint = 'GroupFooter2OnBeforePrint'
+        object Memo6: TfrxMemoView
+          AllowVectorExport = True
+          Left = 572.709030000000000000
+          Top = 3.779529999999990000
+          Width = 75.590600000000000000
+          Height = 15.118120000000000000
+          DisplayFormat.DecimalSeparator = '.'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop]
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[SUM(<dst_venda_espelho."SUB_TOTAL">,DetailData1)]')
+          ParentFont = False
+        end
+        object mmVlrComissao: TfrxMemoView
+          AllowVectorExport = True
+          Left = 688.118129760000000000
+          Top = 22.677180000000000000
+          Width = 60.472480000000000000
+          Height = 15.118120000000000000
+          DisplayFormat.DecimalSeparator = '.'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold, fsItalic]
+          Frame.Typ = [ftTop]
+          HAlign = haRight
+          ParentFont = False
+        end
+        object Memo119: TfrxMemoView
+          AllowVectorExport = True
+          Left = 476.000310000000000000
+          Top = 3.779530000000000000
+          Width = 94.488250000000000000
+          Height = 15.118120000000000000
+          DisplayFormat.DecimalSeparator = '.'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Total de Pedidos:')
+          ParentFont = False
+        end
+        object mmMedMargem: TfrxMemoView
+          AllowVectorExport = True
+          Left = 696.566982830000000000
+          Top = 3.779530000000000000
+          Width = 52.913420000000000000
+          Height = 15.118120000000000000
+          DisplayFormat.DecimalSeparator = '.'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            
+              '[(<dst_venda_espelho."TOT_LIQUIDO">-<dst_venda_espelho."TOTAL_CU' +
+              'STO">)/<dst_venda_espelho."TOTAL_CUSTO">]')
+          ParentFont = False
+        end
+        object Memo63: TfrxMemoView
+          AllowVectorExport = True
+          Left = 203.874150000000000000
+          Top = 3.779529999999990000
+          Width = 68.031540000000000000
+          Height = 15.118120000000000000
+          DataField = 'TOTAL_CUSTO'
+          DataSet = Dm.dst_venda_espelho
+          DataSetName = 'dst_venda_espelho'
+          DisplayFormat.DecimalSeparator = '.'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[dst_venda_espelho."TOTAL_CUSTO"]')
+          ParentFont = False
+        end
+        object Memo64: TfrxMemoView
+          AllowVectorExport = True
+          Left = 4.338590000000000000
+          Top = 4.779529999999990000
+          Width = 196.535560000000000000
+          Height = 15.118120000000000000
+          DisplayFormat.DecimalSeparator = '.'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Total de Custo do Pedido (Custo x Quant.):')
+          ParentFont = False
+        end
+        object Memo26: TfrxMemoView
+          AllowVectorExport = True
+          Left = 652.724463150000000000
+          Top = 3.779529999999990000
+          Width = 41.574830000000000000
+          Height = 15.118120000000000000
+          DisplayFormat.DecimalSeparator = '.'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[dst_venda_espelho."DESCONTO_PEDIDO"]')
+          ParentFont = False
+        end
+        object Memo69: TfrxMemoView
+          AllowVectorExport = True
+          Left = 172.417440000000000000
+          Top = 21.456710000000000000
+          Width = 68.031540000000000000
+          Height = 15.118120000000000000
+          DisplayFormat.DecimalSeparator = '.'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold, fsItalic, fsUnderline]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[dst_venda_espelho."PRAZO"]')
+          ParentFont = False
+        end
+        object Memo70: TfrxMemoView
+          AllowVectorExport = True
+          Left = 4.338590000000000000
+          Top = 21.456710000000000000
+          Width = 162.519790000000000000
+          Height = 15.118120000000000000
+          DisplayFormat.DecimalSeparator = '.'
+          DisplayFormat.FormatStr = '%2.2m'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold, fsItalic]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '* Produto em Promo'#231#227'o         Prazo:')
+          ParentFont = False
+        end
+        object Memo80: TfrxMemoView
+          AllowVectorExport = True
+          Left = 3.779530000000000000
+          Top = 70.488250000000000000
+          Width = 34.015770000000000000
+          Height = 18.897650000000000000
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'OBS.:')
+          ParentFont = False
+        end
+        object Memo81: TfrxMemoView
+          AllowVectorExport = True
+          Left = 41.574830000000000000
+          Top = 69.370130000000000000
+          Width = 706.772110000000000000
+          Height = 34.015770000000000000
+          DataField = 'OBS'
+          DataSet = Dm.dst_venda_espelho
+          DataSetName = 'dst_venda_espelho'
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[dst_venda_espelho."OBS"]')
+          ParentFont = False
+        end
+        object Memo20: TfrxMemoView
+          AllowVectorExport = True
+          Left = 7.559060000000000000
+          Top = 110.283550000000000000
+          Width = 120.944960000000000000
+          Height = 18.897650000000000000
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'Aviso sobre o Cliente:')
+          ParentFont = False
+        end
+        object Memo21: TfrxMemoView
+          AllowVectorExport = True
+          Left = 7.559060000000000000
+          Top = 133.622140000000000000
+          Width = 744.567410000000000000
+          Height = 52.913420000000000000
+          DataSet = Dm.dst_venda_espelho
+          DataSetName = 'dst_venda_espelho'
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[dst_venda_espelho."AVISO"]')
+          ParentFont = False
+        end
+        object mmUsuLib: TfrxMemoView
+          AllowVectorExport = True
+          Left = 18.897650000000000000
+          Top = 132.181200000000000000
+          Width = 257.008040000000000000
+          Height = 15.118120000000000000
+          Visible = False
+          DataSet = Dm.dst_vendas1
+          DataSetName = 'dst_vendas1'
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'Usu'#225'rio que Liberou o Desconto acima do Limite:')
+          ParentFont = False
+        end
+        object mmdtusulib: TfrxMemoView
+          AllowVectorExport = True
+          Left = 287.244280000000000000
+          Top = 132.181200000000000000
+          Width = 574.488560000000000000
+          Height = 15.118120000000000000
+          Visible = False
+          DataSet = Dm.dst_comissao_nova
+          DataSetName = 'dst_comissao_nova'
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[dst_venda_espelho."USUARIO_LIBEROU_DESCONTO"]')
+          ParentFont = False
+        end
+        object mmMotLib: TfrxMemoView
+          AllowVectorExport = True
+          Left = 18.897650000000000000
+          Top = 148.858380000000000000
+          Width = 113.385900000000000000
+          Height = 15.118120000000000000
+          Visible = False
+          DataSet = Dm.dst_vendas1
+          DataSetName = 'dst_vendas1'
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'Motivo da Libera'#231#227'o:')
+          ParentFont = False
+        end
+        object mmdtMotLib: TfrxMemoView
+          AllowVectorExport = True
+          Left = 136.063080000000000000
+          Top = 148.858380000000000000
+          Width = 627.401980000000000000
+          Height = 15.118120000000000000
+          Visible = False
+          DataSet = Dm.dst_comissao_nova
+          DataSetName = 'dst_comissao_nova'
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[dst_venda_espelho."MOTIVO_LIBERACAO_DESCONTO"]')
+          ParentFont = False
+        end
+        object Memo15: TfrxMemoView
+          AllowVectorExport = True
+          Left = 600.945270000000000000
+          Top = 22.677180000000000000
+          Width = 79.370130000000000000
+          Height = 15.118120000000000000
+          DisplayFormat.DecimalSeparator = '.'
+          DisplayFormat.FormatStr = '%2.2m'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Valor Comiss'#227'o:')
+          ParentFont = False
+        end
+        object Memo22: TfrxMemoView
+          AllowVectorExport = True
+          Left = 510.480219760000000000
+          Top = 22.677180000000000000
+          Width = 37.795300000000000000
+          Height = 15.118120000000000000
+          DisplayFormat.DecimalSeparator = '.'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold, fsItalic]
+          Frame.Typ = [ftTop]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[dst_venda_espelho."PERC_COMISSAO"]')
+          ParentFont = False
+        end
+        object Memo23: TfrxMemoView
+          AllowVectorExport = True
+          Left = 438.425480000000000000
+          Top = 22.677180000000000000
+          Width = 64.252010000000000000
+          Height = 15.118120000000000000
+          DisplayFormat.DecimalSeparator = '.'
+          DisplayFormat.FormatStr = '%2.2m'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '% Comiss'#227'o:')
+          ParentFont = False
+        end
+        object Memo25: TfrxMemoView
+          AllowVectorExport = True
+          Left = 391.512060000000000000
+          Top = 3.779530000000000000
+          Width = 68.031540000000000000
+          Height = 15.118120000000000000
+          DisplayFormat.DecimalSeparator = '.'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[dst_venda_espelho."VALOR_CR"]')
+          ParentFont = False
+        end
+        object Memo32: TfrxMemoView
+          AllowVectorExport = True
+          Left = 294.803340000000000000
+          Top = 3.779530000000000000
+          Width = 94.488250000000000000
+          Height = 15.118120000000000000
+          DisplayFormat.DecimalSeparator = '.'
+          DisplayFormat.FormatStr = '%2.2m'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Total Contas Rec.:')
+          ParentFont = False
+        end
+        object Memo82: TfrxMemoView
+          AllowVectorExport = True
+          Left = 353.700990000000000000
+          Top = 45.692950000000000000
+          Width = 52.913420000000000000
+          Height = 15.118120000000000000
+          DisplayFormat.DecimalSeparator = '.'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[dst_venda_espelho."taxa_ml"]')
+          ParentFont = False
+        end
+        object Memo83: TfrxMemoView
+          AllowVectorExport = True
+          Left = 256.992270000000000000
+          Top = 45.692950000000000000
+          Width = 94.488250000000000000
+          Height = 15.118120000000000000
+          DisplayFormat.DecimalSeparator = '.'
+          DisplayFormat.FormatStr = '%2.2m'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Taxa Mercado Livre:')
+          ParentFont = False
+        end
+        object Memo84: TfrxMemoView
+          AllowVectorExport = True
+          Left = 449.748300000000000000
+          Top = 45.692950000000000000
+          Width = 79.370130000000000000
+          Height = 15.118120000000000000
+          DisplayFormat.DecimalSeparator = '.'
+          DisplayFormat.FormatStr = '%2.2m'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Taxa Frete ML: ')
+          ParentFont = False
+        end
+        object Memo85: TfrxMemoView
+          AllowVectorExport = True
+          Left = 532.897960000000000000
+          Top = 45.692950000000000000
+          Width = 52.913420000000000000
+          Height = 15.118120000000000000
+          DisplayFormat.DecimalSeparator = '.'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[dst_venda_espelho."taxa_frete"]')
+          ParentFont = False
+        end
+        object Memo86: TfrxMemoView
+          AllowVectorExport = True
+          Left = 696.566982830000000000
+          Top = 45.692950000000000000
+          Width = 52.913420000000000000
+          Height = 15.118120000000000000
+          DisplayFormat.DecimalSeparator = '.'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            
+              '[((<dst_venda_espelho."TOT_LIQUIDO">-(<dst_venda_espelho."TOTAL_' +
+              'CUSTO">+<dst_venda_espelho."taxa_ml">+<dst_venda_espelho."taxa_f' +
+              'rete">))/(<dst_venda_espelho."TOTAL_CUSTO">+<dst_venda_espelho."' +
+              'taxa_ml">+<dst_venda_espelho."taxa_frete">)*100)]')
+          ParentFont = False
+        end
+        object Memo87: TfrxMemoView
+          AllowVectorExport = True
+          Left = 621.622450000000000000
+          Top = 45.692950000000000000
+          Width = 71.811070000000000000
+          Height = 15.118120000000000000
+          DisplayFormat.DecimalSeparator = '.'
+          DisplayFormat.FormatStr = '%2.2m'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '% Marg. Geral:')
+          ParentFont = False
+        end
+      end
       object MasterData1: TfrxMasterData
         FillType = ftBrush
         Frame.Typ = []
-        Top = 117.165430000000000000
-        Width = 718.110700000000000000
-        DataSet = Dm.dst_palm_pedidos
-        DataSetName = 'dst_palm_pedidos'
+        Height = 7.559060000000000000
+        Top = 18.897650000000000000
+        Width = 755.906000000000000000
+        DataSet = Dm.dst_venda_espelho
+        DataSetName = 'dst_venda_espelho'
         RowCount = 0
       end
       object PageFooter1: TfrxPageFooter
         FillType = ftBrush
         Frame.Typ = []
         Height = 22.677180000000000000
-        Top = 551.811380000000000000
-        Width = 718.110700000000000000
+        Top = 684.094930000000000000
+        Width = 755.906000000000000000
         object Memo1: TfrxMemoView
           AllowVectorExport = True
           Left = 642.520100000000000000
@@ -10970,21 +11536,217 @@ object Fr_vendas_industria2: TFr_vendas_industria2
             '[Page#]')
         end
       end
-      object PageHeader1: TfrxPageHeader
+      object DetailData1: TfrxDetailData
         FillType = ftBrush
         Frame.Typ = []
-        Height = 38.795300000000000000
-        Top = 18.897650000000000000
-        Width = 718.110700000000000000
+        Height = 11.338590000000000000
+        Top = 192.756030000000000000
+        Width = 755.906000000000000000
+        OnBeforePrint = 'DetailData1OnBeforePrint'
+        DataSet = Dm.dst_venda_espelho
+        DataSetName = 'dst_venda_espelho'
+        KeepChild = True
+        RowCount = 0
+        object mmProduto: TfrxMemoView
+          AllowVectorExport = True
+          Left = 3.779530000000000000
+          Top = 1.779530000000000000
+          Width = 370.393664170000000000
+          Height = 11.338590000000000000
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            
+              '[dst_venda_espelho."COD_PRODUTO"]-[dst_venda_espelho."NOM_PRODUT' +
+              'O"]')
+          ParentFont = False
+        end
+        object mmPreco: TfrxMemoView
+          AllowVectorExport = True
+          Left = 530.220780000000000000
+          Top = 1.779529999999990000
+          Width = 52.913420000000000000
+          Height = 11.338590000000000000
+          DataField = 'PRECO'
+          DataSet = Dm.dst_venda_espelho
+          DataSetName = 'dst_venda_espelho'
+          DisplayFormat.DecimalSeparator = ','
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[dst_venda_espelho."PRECO"]')
+          ParentFont = False
+        end
+        object mmQtd: TfrxMemoView
+          AllowVectorExport = True
+          Left = 490.149623390000000000
+          Top = 1.779529999999990000
+          Width = 37.795280470000000000
+          Height = 11.338590000000000000
+          DataField = 'QTD'
+          DataSet = Dm.dst_venda_espelho
+          DataSetName = 'dst_venda_espelho'
+          DisplayFormat.DecimalSeparator = ','
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[dst_venda_espelho."QTD"]')
+          ParentFont = False
+        end
+        object mmTotalItem: TfrxMemoView
+          AllowVectorExport = True
+          Left = 587.031850000000000000
+          Top = 1.779529999999990000
+          Width = 60.472440940000000000
+          Height = 11.338590000000000000
+          DataField = 'SUB_TOTAL'
+          DataSet = Dm.dst_venda_espelho
+          DataSetName = 'dst_venda_espelho'
+          DisplayFormat.DecimalSeparator = ','
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[dst_venda_espelho."SUB_TOTAL"]')
+          ParentFont = False
+        end
+        object mmCusto: TfrxMemoView
+          AllowVectorExport = True
+          Left = 379.039580000000000000
+          Top = 2.000000000000000000
+          Width = 52.913420000000000000
+          Height = 11.338590000000000000
+          DataField = 'CUSTO'
+          DataSet = Dm.dst_venda_espelho
+          DataSetName = 'dst_venda_espelho'
+          DisplayFormat.DecimalSeparator = ','
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[dst_venda_espelho."CUSTO"]')
+          ParentFont = False
+        end
+        object mmTabela: TfrxMemoView
+          AllowVectorExport = True
+          Left = 434.953000000000000000
+          Top = 2.000000000000000000
+          Width = 52.913385830000000000
+          Height = 11.338590000000000000
+          DataField = 'PRECO_VENDA'
+          DataSet = Dm.dst_venda_espelho
+          DataSetName = 'dst_venda_espelho'
+          DisplayFormat.DecimalSeparator = ','
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[dst_venda_espelho."PRECO_VENDA"]')
+          ParentFont = False
+        end
+        object mmMargem: TfrxMemoView
+          AllowVectorExport = True
+          Left = 697.401980000000000000
+          Top = 2.000000000000000000
+          Width = 52.913420000000000000
+          Height = 11.338590000000000000
+          DataField = 'MARGEM'
+          DataSet = Dm.dst_venda_espelho
+          DataSetName = 'dst_venda_espelho'
+          DisplayFormat.DecimalSeparator = ','
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[dst_venda_espelho."MARGEM"]')
+          ParentFont = False
+        end
+        object mmDesc: TfrxMemoView
+          AllowVectorExport = True
+          Left = 652.622450000000000000
+          Top = 2.220470000000010000
+          Width = 41.574830000000000000
+          Height = 11.338590000000000000
+          DataField = 'DESCONTO'
+          DataSet = Dm.dst_venda_espelho
+          DataSetName = 'dst_venda_espelho'
+          DisplayFormat.DecimalSeparator = ','
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[dst_venda_espelho."DESCONTO"]')
+          ParentFont = False
+        end
+      end
+      object GroupHeader2: TfrxGroupHeader
+        FillType = ftBrush
+        Frame.Typ = []
+        Height = 119.094620000000000000
+        Top = 49.133890000000000000
+        Width = 755.906000000000000000
+        Condition = 'dst_venda_espelho."NUMDOC"'
+        KeepChild = True
+        KeepTogether = True
+        StartNewPage = True
         object SysMemo1: TfrxSysMemoView
           AllowVectorExport = True
-          Left = 616.842920000000000000
-          Top = 1.000000000000000000
+          Left = 654.638220000000000000
+          Top = 4.779529999999990000
           Width = 94.488250000000000000
           Height = 15.118120000000000000
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
-          Font.Height = -9
+          Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
           Frame.Typ = []
@@ -10993,55 +11755,10 @@ object Fr_vendas_industria2: TFr_vendas_industria2
             '[DATE]')
           ParentFont = False
         end
-        object SysMemo2: TfrxSysMemoView
-          AllowVectorExport = True
-          Left = 573.488560000000000000
-          Top = 19.897650000000000000
-          Width = 139.842610000000000000
-          Height = 18.897650000000000000
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -9
-          Font.Name = 'Arial'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            '[PAGE#] de [TOTALPAGES#]')
-          ParentFont = False
-        end
-        object Memo24: TfrxMemoView
-          AllowVectorExport = True
-          Left = 3.779530000000000000
-          Top = 18.220470000000000000
-          Width = 710.551640000000000000
-          Height = 18.897650000000000000
-          DisplayFormat.DecimalSeparator = ','
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Arial'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haCenter
-          Memo.UTF8W = (
-            'Listagem de  Pedido')
-          ParentFont = False
-        end
-      end
-      object GroupHeader1: TfrxGroupHeader
-        FillType = ftBrush
-        Frame.Typ = []
-        Height = 22.677180000000000000
-        Top = 139.842610000000000000
-        Width = 718.110700000000000000
-        Condition = 'dst_palm_pedidos."COD_REPRESENTANTE"'
-        KeepTogether = True
-        ReprintOnNewPage = True
         object Memo9: TfrxMemoView
           AllowVectorExport = True
-          Left = 3.779530000000000000
-          Top = 3.779530000000000000
+          Left = 3.559060000000000000
+          Top = 74.149660000000000000
           Width = 86.929190000000000000
           Height = 15.118120000000000000
           DataSet = Dm.dst_vendas1
@@ -11051,7 +11768,7 @@ object Fr_vendas_industria2: TFr_vendas_industria2
           Font.Color = clBlack
           Font.Height = -11
           Font.Name = 'Arial'
-          Font.Style = []
+          Font.Style = [fsBold]
           Frame.Typ = []
           Memo.UTF8W = (
             'Representante:')
@@ -11059,13 +11776,31 @@ object Fr_vendas_industria2: TFr_vendas_industria2
         end
         object Memo10: TfrxMemoView
           AllowVectorExport = True
-          Left = 94.488250000000000000
-          Top = 3.779530000000000000
-          Width = 608.504330000000000000
+          Left = 94.267780000000000000
+          Top = 74.149660000000000000
+          Width = 230.551330000000000000
           Height = 15.118120000000000000
-          DataField = 'REPRESENTANTE'
-          DataSet = Dm.dst_palm_pedidos
-          DataSetName = 'dst_palm_pedidos'
+          DataSet = Dm.dst_comissao_nova
+          DataSetName = 'dst_comissao_nova'
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[dst_venda_espelho."NOM_REPRESENTANTE"]')
+          ParentFont = False
+        end
+        object Memo28: TfrxMemoView
+          AllowVectorExport = True
+          Left = 540.252320000000000000
+          Top = 74.149660000000000000
+          Width = 52.913420000000000000
+          Height = 15.118120000000000000
+          DataSet = Dm.dst_vendas1
+          DataSetName = 'dst_vendas1'
           DisplayFormat.DecimalSeparator = ','
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
@@ -11073,152 +11808,75 @@ object Fr_vendas_industria2: TFr_vendas_industria2
           Font.Name = 'Arial'
           Font.Style = [fsBold]
           Frame.Typ = []
+          HAlign = haRight
           Memo.UTF8W = (
-            '[dst_palm_pedidos."REPRESENTANTE"]')
+            'Fone/Fax:')
           ParentFont = False
         end
-      end
-      object DetailData1: TfrxDetailData
-        FillType = ftBrush
-        Frame.Typ = []
-        Height = 17.007876460000000000
-        Top = 347.716760000000000000
-        Width = 718.110700000000000000
-        OnBeforePrint = 'DetailData1OnBeforePrint'
-        DataSet = Dm.dst_palm_pedidos
-        DataSetName = 'dst_palm_pedidos'
-        KeepChild = True
-        RowCount = 0
-        object Memo42: TfrxMemoView
+        object Memo29: TfrxMemoView
           AllowVectorExport = True
-          Left = 534.456697800000000000
-          Width = 75.590600000000000000
-          Height = 16.049102130000000000
-          DataField = 'PRECO'
-          DataSet = Dm.dst_palm_pedidos
-          DataSetName = 'dst_palm_pedidos'
+          Left = 596.945270000000000000
+          Top = 74.149660000000000000
+          Width = 117.165430000000000000
+          Height = 15.118120000000000000
+          DataSet = Dm.dst_comissao_nova
+          DataSetName = 'dst_comissao_nova'
           DisplayFormat.DecimalSeparator = ','
-          DisplayFormat.FormatStr = '%2.2m'
-          DisplayFormat.Kind = fkNumeric
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
-          Font.Height = -12
-          Font.Name = 'Courier New'
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[dst_venda_espelho."FONE"]')
+          ParentFont = False
+        end
+        object Memo30: TfrxMemoView
+          AllowVectorExport = True
+          Left = 377.732530000000000000
+          Top = 74.149660000000000000
+          Width = 45.354360000000000000
+          Height = 15.118120000000000000
+          DataSet = Dm.dst_vendas1
+          DataSetName = 'dst_vendas1'
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
           Font.Style = [fsBold]
           Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
-            '[dst_palm_pedidos."PRECO"]')
+            'Celular:')
           ParentFont = False
-          VAlign = vaCenter
         end
-        object Memo43: TfrxMemoView
+        object Memo31: TfrxMemoView
           AllowVectorExport = True
-          Left = 403.992035670000000000
-          Width = 56.692950000000000000
-          Height = 16.049102130000000000
-          DataField = 'QTD'
-          DataSet = Dm.dst_palm_pedidos
-          DataSetName = 'dst_palm_pedidos'
-          DisplayFormat.DecimalSeparator = ','
-          DisplayFormat.FormatStr = '%2.2n'
-          DisplayFormat.Kind = fkNumeric
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -12
-          Font.Name = 'Courier New'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            '[dst_palm_pedidos."QTD"]')
-          ParentFont = False
-          VAlign = vaCenter
-        end
-        object Memo44: TfrxMemoView
-          AllowVectorExport = True
-          Left = 612.181510000000000000
-          Width = 102.047310000000000000
-          Height = 16.049102130000000000
-          DataField = 'SUB_TOTAL'
-          DataSet = Dm.dst_palm_pedidos
-          DataSetName = 'dst_palm_pedidos'
-          DisplayFormat.DecimalSeparator = ','
-          DisplayFormat.FormatStr = '%2.2m'
-          DisplayFormat.Kind = fkNumeric
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -12
-          Font.Name = 'Courier New'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            '[dst_palm_pedidos."SUB_TOTAL"]')
-          ParentFont = False
-          VAlign = vaCenter
-        end
-        object Memo12: TfrxMemoView
-          AllowVectorExport = True
-          Left = 464.015762680000000000
-          Width = 68.031540000000000000
-          Height = 16.049102130000000000
-          DataSet = Dm.dst_palm_pedidos
-          DataSetName = 'dst_palm_pedidos'
-          DisplayFormat.DecimalSeparator = ','
-          DisplayFormat.FormatStr = '%2.2n'
-          DisplayFormat.Kind = fkNumeric
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -12
-          Font.Name = 'Courier New'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            '[dst_palm_pedidos."UNIDADE"]/[dst_palm_pedidos."VOLUME"]')
-          ParentFont = False
-          VAlign = vaCenter
-        end
-        object mmProduto: TfrxMemoView
-          AllowVectorExport = True
-          Left = 3.779527560000000000
-          Width = 396.850650000000000000
-          Height = 16.049102130000000000
-          DataField = 'PRODUTO'
-          DataSet = Dm.dst_palm_pedidos
-          DataSetName = 'dst_palm_pedidos'
+          Left = 426.866420000000000000
+          Top = 74.149660000000000000
+          Width = 105.826840000000000000
+          Height = 15.118120000000000000
+          DataSet = Dm.dst_comissao_nova
+          DataSetName = 'dst_comissao_nova'
           DisplayFormat.DecimalSeparator = ','
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
-          Font.Height = -12
-          Font.Name = 'Courier New'
-          Font.Style = [fsBold]
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
           Frame.Typ = []
-          HAlign = haBlock
           Memo.UTF8W = (
-            '[dst_palm_pedidos."PRODUTO"]')
+            '[dst_venda_espelho."CELULAR"]')
           ParentFont = False
-          WordWrap = False
-          VAlign = vaCenter
         end
-      end
-      object GroupHeader2: TfrxGroupHeader
-        FillType = ftBrush
-        Frame.Typ = []
-        Height = 141.401670000000000000
-        Top = 185.196970000000000000
-        Width = 718.110700000000000000
-        OnAfterPrint = 'GroupHeader2OnAfterPrint'
-        OnBeforePrint = 'GroupHeader2OnBeforePrint'
-        Condition = 'dst_palm_pedidos."NUMDOC"'
-        KeepChild = True
         object Memo2: TfrxMemoView
           AllowVectorExport = True
           Left = 3.779530000000000000
-          Top = 0.118119999999976000
-          Width = 64.252010000000000000
-          Height = 15.118120000000000000
+          Top = 5.236239999999980000
+          Width = 71.811070000000000000
+          Height = 18.897650000000000000
           DisplayFormat.DecimalSeparator = ','
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
@@ -11227,15 +11885,32 @@ object Fr_vendas_industria2: TFr_vendas_industria2
           Font.Style = [fsBold]
           Frame.Typ = []
           Memo.UTF8W = (
-            'N'#186' PEDIDO:')
+            'N'#186' Pedido:')
+          ParentFont = False
+        end
+        object Memo3: TfrxMemoView
+          AllowVectorExport = True
+          Left = 383.732530000000000000
+          Top = 4.236240000000000000
+          Width = 102.047310000000000000
+          Height = 18.897650000000000000
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'Data Faturamento :')
           ParentFont = False
         end
         object Memo4: TfrxMemoView
           AllowVectorExport = True
-          Left = 3.559060000000000000
-          Top = 17.795300000000000000
-          Width = 68.031540000000000000
-          Height = 15.118120000000000000
+          Left = 4.559060000000000000
+          Top = 27.795300000000000000
+          Width = 45.354360000000000000
+          Height = 18.897650000000000000
           DisplayFormat.DecimalSeparator = ','
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
@@ -11244,18 +11919,18 @@ object Fr_vendas_industria2: TFr_vendas_industria2
           Font.Style = [fsBold]
           Frame.Typ = []
           Memo.UTF8W = (
-            'CLIENTE:')
+            'Cliente:')
           ParentFont = False
         end
         object dst_vendas1NUMDOC: TfrxMemoView
           AllowVectorExport = True
-          Left = 73.811070000000000000
-          Top = 0.755893309999976100
+          Left = 79.370130000000000000
+          Top = 5.897650000000029000
           Width = 71.811070000000000000
           Height = 15.118120000000000000
-          DataField = 'NUMDOC'
-          DataSet = Dm.dst_palm_pedidos
-          DataSetName = 'dst_palm_pedidos'
+          DataSet = Dm.dst_comissao_nova
+          DataSetName = 'dst_comissao_nova'
+          DisplayFormat.DecimalSeparator = ','
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
           Font.Height = -11
@@ -11263,38 +11938,41 @@ object Fr_vendas_industria2: TFr_vendas_industria2
           Font.Style = []
           Frame.Typ = []
           Memo.UTF8W = (
-            '[dst_palm_pedidos."NUMDOC"]')
+            '[dst_venda_espelho."NUMDOC"]')
           ParentFont = False
         end
         object dst_vendas1DTADOC: TfrxMemoView
           AllowVectorExport = True
-          Left = 181.417440000000000000
-          Top = 0.755893309999976100
+          Left = 491.338900000000000000
+          Top = 4.897650000000000000
           Width = 75.590600000000000000
           Height = 15.118120000000000000
-          DataField = 'DTADOC'
-          DataSet = Dm.dst_palm_pedidos
-          DataSetName = 'dst_palm_pedidos'
+          DataField = 'DTA_EMISSAO'
+          DataSet = Dm.dst_venda_espelho
+          DataSetName = 'dst_venda_espelho'
+          DisplayFormat.DecimalSeparator = ','
+          DisplayFormat.FormatStr = 'dd/mm/yyyy'
+          DisplayFormat.Kind = fkDateTime
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
           Frame.Typ = []
-          HAlign = haCenter
+          HideZeros = True
           Memo.UTF8W = (
-            '[dst_palm_pedidos."DTADOC"]')
+            '[dst_venda_espelho."DTA_EMISSAO"]')
           ParentFont = False
         end
         object dst_vendas1NOM_CLIENTE: TfrxMemoView
           AllowVectorExport = True
-          Left = 74.590600000000000000
-          Top = 17.433073310000000000
-          Width = 657.638220000000000000
+          Left = 52.913420000000000000
+          Top = 28.456710000000000000
+          Width = 272.126160000000000000
           Height = 15.118120000000000000
-          DataField = 'CLIENTE'
-          DataSet = Dm.dst_palm_pedidos
-          DataSetName = 'dst_palm_pedidos'
+          DataSet = Dm.dst_venda_espelho
+          DataSetName = 'dst_venda_espelho'
+          DisplayFormat.DecimalSeparator = ','
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
           Font.Height = -11
@@ -11302,15 +11980,17 @@ object Fr_vendas_industria2: TFr_vendas_industria2
           Font.Style = []
           Frame.Typ = []
           Memo.UTF8W = (
-            '[dst_palm_pedidos."CLIENTE"]')
+            
+              '[dst_venda_espelho."COD_CLIENTE"]-[dst_venda_espelho."NOM_CLIENT' +
+              'E"]')
           ParentFont = False
         end
         object Memo35: TfrxMemoView
           AllowVectorExport = True
-          Left = 3.779527560000000000
-          Top = 127.606370000000000000
-          Width = 396.850650000000000000
-          Height = 12.269572130000000000
+          Left = 5.000000000000000000
+          Top = 107.976500000000000000
+          Width = 370.393940000000000000
+          Height = 11.338590000000000000
           DisplayFormat.DecimalSeparator = ','
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
@@ -11324,9 +12004,9 @@ object Fr_vendas_industria2: TFr_vendas_industria2
         end
         object Memo37: TfrxMemoView
           AllowVectorExport = True
-          Left = 534.456697800000000000
-          Top = 128.385900000000000000
-          Width = 75.590600000000000000
+          Left = 530.252320000000000000
+          Top = 107.756030000000000000
+          Width = 52.913420000000000000
           Height = 11.338590000000000000
           DisplayFormat.DecimalSeparator = ','
           Font.Charset = DEFAULT_CHARSET
@@ -11342,9 +12022,9 @@ object Fr_vendas_industria2: TFr_vendas_industria2
         end
         object Memo38: TfrxMemoView
           AllowVectorExport = True
-          Left = 403.992035670000000000
-          Top = 128.385900000000000000
-          Width = 56.692950000000000000
+          Left = 489.897960000000000000
+          Top = 107.756030000000000000
+          Width = 37.795300000000000000
           Height = 11.338590000000000000
           DisplayFormat.DecimalSeparator = ','
           Font.Charset = DEFAULT_CHARSET
@@ -11360,9 +12040,9 @@ object Fr_vendas_industria2: TFr_vendas_industria2
         end
         object Memo39: TfrxMemoView
           AllowVectorExport = True
-          Left = 612.181510000000000000
-          Top = 128.385900000000000000
-          Width = 102.047310000000000000
+          Left = 586.283860000000000000
+          Top = 107.756030000000000000
+          Width = 60.472480000000000000
           Height = 11.338590000000000000
           DisplayFormat.DecimalSeparator = ','
           Font.Charset = DEFAULT_CHARSET
@@ -11371,16 +12051,16 @@ object Fr_vendas_industria2: TFr_vendas_industria2
           Font.Name = 'Arial'
           Font.Style = [fsBold]
           Frame.Typ = [ftBottom]
-          HAlign = haRight
+          HAlign = haCenter
           Memo.UTF8W = (
             'Total Item')
           ParentFont = False
         end
-        object Memo6: TfrxMemoView
+        object Memo11: TfrxMemoView
           AllowVectorExport = True
-          Left = 464.015762680000000000
-          Top = 128.385900000000000000
-          Width = 68.031540000000000000
+          Left = 379.968770000000000000
+          Top = 107.756030000000000000
+          Width = 52.913420000000000000
           Height = 11.338590000000000000
           DisplayFormat.DecimalSeparator = ','
           Font.Charset = DEFAULT_CHARSET
@@ -11391,15 +12071,69 @@ object Fr_vendas_industria2: TFr_vendas_industria2
           Frame.Typ = [ftBottom]
           HAlign = haRight
           Memo.UTF8W = (
-            'Unid\Volume')
+            'Custo')
           ParentFont = False
         end
-        object Memo3: TfrxMemoView
+        object Memo48: TfrxMemoView
           AllowVectorExport = True
-          Left = 3.779530000000000000
-          Top = 34.157526690000000000
-          Width = 68.031540000000000000
-          Height = 15.118120000000000000
+          Left = 434.882190000000000000
+          Top = 107.756030000000000000
+          Width = 52.913385830000000000
+          Height = 11.338590000000000000
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftBottom]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'R$ Tabela')
+          ParentFont = False
+        end
+        object Memo49: TfrxMemoView
+          AllowVectorExport = True
+          Left = 697.433520000000000000
+          Top = 107.535560000000000000
+          Width = 52.913420000000000000
+          Height = 11.338590000000000000
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftBottom]
+          HAlign = haRight
+          Memo.UTF8W = (
+            '% Margem')
+          ParentFont = False
+        end
+        object Memo24: TfrxMemoView
+          AllowVectorExport = True
+          Left = 652.197280000000000000
+          Top = 108.196970000000000000
+          Width = 41.574830000000000000
+          Height = 11.338590000000000000
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftBottom]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'Dsc %')
+          ParentFont = False
+        end
+        object Memo33: TfrxMemoView
+          AllowVectorExport = True
+          Left = 4.779530000000000000
+          Top = 41.354360000000000000
+          Width = 56.692950000000000000
+          Height = 18.897650000000000000
           DisplayFormat.DecimalSeparator = ','
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
@@ -11408,17 +12142,18 @@ object Fr_vendas_industria2: TFr_vendas_industria2
           Font.Style = [fsBold]
           Frame.Typ = []
           Memo.UTF8W = (
-            'ENDERE'#199'O:')
+            'Endere'#231'o:')
           ParentFont = False
         end
-        object Memo19: TfrxMemoView
+        object Memo34: TfrxMemoView
           AllowVectorExport = True
-          Left = 74.811070000000000000
-          Top = 34.795300000000000000
-          Width = 638.740570000000000000
+          Left = 64.472480000000000000
+          Top = 42.015770000000000000
+          Width = 332.598640000000000000
           Height = 15.118120000000000000
-          DataSet = Dm.dst_palm_pedidos
-          DataSetName = 'dst_palm_pedidos'
+          DataField = 'CLIENTE_ENDERECO'
+          DataSet = Dm.dst_venda_espelho
+          DataSetName = 'dst_venda_espelho'
           DisplayFormat.DecimalSeparator = ','
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
@@ -11427,17 +12162,283 @@ object Fr_vendas_industria2: TFr_vendas_industria2
           Font.Style = []
           Frame.Typ = []
           Memo.UTF8W = (
-            
-              '[<dst_palm_pedidos."ENDERECO">], [<dst_palm_pedidos."NR_ENDERECO' +
-              '">]')
+            '[dst_venda_espelho."CLIENTE_ENDERECO"]')
           ParentFont = False
         end
-        object Memo20: TfrxMemoView
+        object Memo72: TfrxMemoView
+          AllowVectorExport = True
+          Left = 332.598640000000000000
+          Top = 27.677180000000000000
+          Width = 64.252010000000000000
+          Height = 18.897650000000000000
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'CNPJ/CPF:')
+          ParentFont = False
+        end
+        object Memo73: TfrxMemoView
+          AllowVectorExport = True
+          Left = 399.850650000000000000
+          Top = 28.338590000000000000
+          Width = 151.181200000000000000
+          Height = 15.118120000000000000
+          DataField = 'CLIENTE_CNPJ_CPF'
+          DataSet = Dm.dst_venda_espelho
+          DataSetName = 'dst_venda_espelho'
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[dst_venda_espelho."CLIENTE_CNPJ_CPF"]')
+          ParentFont = False
+        end
+        object Memo74: TfrxMemoView
+          AllowVectorExport = True
+          Left = 555.590910000000000000
+          Top = 27.677180000000000000
+          Width = 45.354360000000000000
+          Height = 18.897650000000000000
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'I.E./RG.:')
+          ParentFont = False
+        end
+        object Memo75: TfrxMemoView
+          AllowVectorExport = True
+          Left = 603.945270000000000000
+          Top = 28.338590000000000000
+          Width = 109.606370000000000000
+          Height = 15.118120000000000000
+          DataField = 'CLIENTE_IE_RG'
+          DataSet = Dm.dst_venda_espelho
+          DataSetName = 'dst_venda_espelho'
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[dst_venda_espelho."CLIENTE_IE_RG"]')
+          ParentFont = False
+        end
+        object Memo76: TfrxMemoView
+          AllowVectorExport = True
+          Left = 400.630180000000000000
+          Top = 41.354360000000000000
+          Width = 45.354360000000000000
+          Height = 18.897650000000000000
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'Bairro:')
+          ParentFont = False
+        end
+        object Memo77: TfrxMemoView
+          AllowVectorExport = True
+          Left = 448.984540000000000000
+          Top = 42.015770000000000000
+          Width = 86.929190000000000000
+          Height = 15.118120000000000000
+          DataField = 'CLIENTE_BAIRRO'
+          DataSet = Dm.dst_venda_espelho
+          DataSetName = 'dst_venda_espelho'
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[dst_venda_espelho."CLIENTE_BAIRRO"]')
+          ParentFont = False
+        end
+        object Memo78: TfrxMemoView
+          AllowVectorExport = True
+          Left = 540.472790000000000000
+          Top = 41.354360000000000000
+          Width = 45.354360000000000000
+          Height = 18.897650000000000000
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'Cidade:')
+          ParentFont = False
+        end
+        object Memo79: TfrxMemoView
+          AllowVectorExport = True
+          Left = 588.827150000000000000
+          Top = 42.015770000000000000
+          Width = 158.740260000000000000
+          Height = 15.118120000000000000
+          DataField = 'CLIENTE_CIDADE'
+          DataSet = Dm.dst_venda_espelho
+          DataSetName = 'dst_venda_espelho'
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[dst_venda_espelho."CLIENTE_CIDADE"]')
+          ParentFont = False
+        end
+        object Memo5: TfrxMemoView
+          AllowVectorExport = True
+          Left = 215.433210000000000000
+          Top = 4.779530000000000000
+          Width = 71.811070000000000000
+          Height = 18.897650000000000000
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'Data Pedido :')
+          ParentFont = False
+        end
+        object Memo8: TfrxMemoView
+          AllowVectorExport = True
+          Left = 289.023810000000000000
+          Top = 4.440940000000000000
+          Width = 75.590600000000000000
+          Height = 15.118120000000000000
+          DataField = 'DTADOC'
+          DataSet = Dm.dst_venda_espelho
+          DataSetName = 'dst_venda_espelho'
+          DisplayFormat.DecimalSeparator = ','
+          DisplayFormat.FormatStr = 'dd/mm/yyyy'
+          DisplayFormat.Kind = fkDateTime
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          HideZeros = True
+          Memo.UTF8W = (
+            '[dst_venda_espelho."DTADOC"]')
+          ParentFont = False
+        end
+        object Memo13: TfrxMemoView
+          AllowVectorExport = True
+          Left = 187.976500000000000000
+          Top = 55.472480000000000000
+          Width = 52.913420000000000000
+          Height = 15.118120000000000000
+          DataSet = Dm.dst_vendas1
+          DataSetName = 'dst_vendas1'
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Fone/Fax:')
+          ParentFont = False
+        end
+        object Memo14: TfrxMemoView
+          AllowVectorExport = True
+          Left = 244.669450000000000000
+          Top = 55.472480000000000000
+          Width = 181.417440000000000000
+          Height = 15.118120000000000000
+          DataSet = Dm.dst_comissao_nova
+          DataSetName = 'dst_comissao_nova'
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[dst_venda_espelho."FONE_CLIENTE"]')
+          ParentFont = False
+        end
+        object Memo16: TfrxMemoView
+          AllowVectorExport = True
+          Left = 430.866420000000000000
+          Top = 56.692950000000000000
+          Width = 52.913420000000000000
+          Height = 15.118120000000000000
+          DataSet = Dm.dst_vendas1
+          DataSetName = 'dst_vendas1'
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Contato:')
+          ParentFont = False
+        end
+        object Memo17: TfrxMemoView
+          AllowVectorExport = True
+          Left = 487.559370000000000000
+          Top = 56.692950000000000000
+          Width = 260.787570000000000000
+          Height = 15.118120000000000000
+          DataSet = Dm.dst_comissao_nova
+          DataSetName = 'dst_comissao_nova'
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[dst_venda_espelho."CONTATO"]')
+          ParentFont = False
+        end
+        object Memo18: TfrxMemoView
           AllowVectorExport = True
           Left = 3.779530000000000000
-          Top = 51.913420000000000000
-          Width = 64.252010000000000000
+          Top = 55.472480000000000000
+          Width = 34.015770000000000000
           Height = 15.118120000000000000
+          DataSet = Dm.dst_vendas1
+          DataSetName = 'dst_vendas1'
           DisplayFormat.DecimalSeparator = ','
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
@@ -11449,14 +12450,14 @@ object Fr_vendas_industria2: TFr_vendas_industria2
             'CEP.:')
           ParentFont = False
         end
-        object Memo34: TfrxMemoView
+        object Memo19: TfrxMemoView
           AllowVectorExport = True
-          Left = 74.811070000000000000
-          Top = 51.551193310000000000
-          Width = 94.488250000000000000
+          Left = 41.574830000000000000
+          Top = 55.472480000000000000
+          Width = 124.724490000000000000
           Height = 15.118120000000000000
-          DataSet = Dm.dst_palm_pedidos
-          DataSetName = 'dst_palm_pedidos'
+          DataSet = Dm.dst_comissao_nova
+          DataSetName = 'dst_comissao_nova'
           DisplayFormat.DecimalSeparator = ','
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
@@ -11465,15 +12466,17 @@ object Fr_vendas_industria2: TFr_vendas_industria2
           Font.Style = []
           Frame.Typ = []
           Memo.UTF8W = (
-            '[dst_palm_pedidos."CEP"]')
+            '[dst_venda_espelho."CEP_CLIENTE"]')
           ParentFont = False
         end
-        object Memo40: TfrxMemoView
+        object Memo12: TfrxMemoView
           AllowVectorExport = True
-          Left = 185.196970000000000000
-          Top = 51.496116690000000000
-          Width = 64.252010000000000000
+          Left = 3.559060000000000000
+          Top = 89.267780000000000000
+          Width = 86.929190000000000000
           Height = 15.118120000000000000
+          DataSet = Dm.dst_vendas1
+          DataSetName = 'dst_vendas1'
           DisplayFormat.DecimalSeparator = ','
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
@@ -11481,19 +12484,18 @@ object Fr_vendas_industria2: TFr_vendas_industria2
           Font.Name = 'Arial'
           Font.Style = [fsBold]
           Frame.Typ = []
-          HAlign = haRight
           Memo.UTF8W = (
-            'CIDADE:')
+            'Supervisor:')
           ParentFont = False
         end
         object Memo41: TfrxMemoView
           AllowVectorExport = True
-          Left = 256.228510000000000000
-          Top = 51.133890000000000000
-          Width = 200.315090000000000000
+          Left = 94.267780000000000000
+          Top = 89.267780000000000000
+          Width = 230.551330000000000000
           Height = 15.118120000000000000
-          DataSet = Dm.dst_palm_pedidos
-          DataSetName = 'dst_palm_pedidos'
+          DataSet = Dm.dst_comissao_nova
+          DataSetName = 'dst_comissao_nova'
           DisplayFormat.DecimalSeparator = ','
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
@@ -11502,242 +12504,144 @@ object Fr_vendas_industria2: TFr_vendas_industria2
           Font.Style = []
           Frame.Typ = []
           Memo.UTF8W = (
-            '[dst_palm_pedidos."CIDADE"]')
-          ParentFont = False
-        end
-        object Memo45: TfrxMemoView
-          AllowVectorExport = True
-          Left = 3.779530000000000000
-          Top = 68.393766690000000000
-          Width = 64.252010000000000000
-          Height = 15.118120000000000000
-          DisplayFormat.DecimalSeparator = ','
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Arial'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          Memo.UTF8W = (
-            'CNPJ\CPF:')
-          ParentFont = False
-        end
-        object Memo46: TfrxMemoView
-          AllowVectorExport = True
-          Left = 74.811070000000000000
-          Top = 69.031540000000000000
-          Width = 147.401670000000000000
-          Height = 15.118120000000000000
-          DataSet = Dm.dst_palm_pedidos
-          DataSetName = 'dst_palm_pedidos'
-          DisplayFormat.DecimalSeparator = ','
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Arial'
-          Font.Style = []
-          Frame.Typ = []
-          Memo.UTF8W = (
-            '[<dst_palm_pedidos."CNPJ">]\[<dst_palm_pedidos."CPF">]')
-          ParentFont = False
-        end
-        object Memo47: TfrxMemoView
-          AllowVectorExport = True
-          Left = 291.023810000000000000
-          Top = 68.393766690000000000
-          Width = 64.252010000000000000
-          Height = 15.118120000000000000
-          DisplayFormat.DecimalSeparator = ','
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Arial'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            'I.E.\RG:')
-          ParentFont = False
-        end
-        object Memo48: TfrxMemoView
-          AllowVectorExport = True
-          Left = 362.055350000000000000
-          Top = 68.031540000000000000
-          Width = 94.488250000000000000
-          Height = 15.118120000000000000
-          DataSet = Dm.dst_palm_pedidos
-          DataSetName = 'dst_palm_pedidos'
-          DisplayFormat.DecimalSeparator = ','
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Arial'
-          Font.Style = []
-          Frame.Typ = []
-          Memo.UTF8W = (
-            '[<dst_palm_pedidos."IE">]\[<dst_palm_pedidos."RG">]')
-          ParentFont = False
-        end
-        object Memo49: TfrxMemoView
-          AllowVectorExport = True
-          Left = 3.779530000000000000
-          Top = 85.929190000000000000
-          Width = 64.252010000000000000
-          Height = 15.118120000000000000
-          DisplayFormat.DecimalSeparator = ','
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Arial'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          Memo.UTF8W = (
-            'EMAIL:')
-          ParentFont = False
-        end
-        object Memo50: TfrxMemoView
-          AllowVectorExport = True
-          Left = 74.811070000000000000
-          Top = 86.566963310000000000
-          Width = 381.732530000000000000
-          Height = 15.118120000000000000
-          DataSet = Dm.dst_palm_pedidos
-          DataSetName = 'dst_palm_pedidos'
-          DisplayFormat.DecimalSeparator = ','
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Arial'
-          Font.Style = []
-          Frame.Typ = []
-          Memo.UTF8W = (
-            '[dst_palm_pedidos."EMAIL"]')
-          ParentFont = False
-        end
-        object Memo11: TfrxMemoView
-          AllowVectorExport = True
-          Left = 3.779530000000000000
-          Top = 105.826840000000000000
-          Width = 98.267780000000000000
-          Height = 15.118120000000000000
-          DisplayFormat.DecimalSeparator = ','
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Arial'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          Memo.UTF8W = (
-            'Forma de Pagto.:')
-          ParentFont = False
-        end
-        object Memo13: TfrxMemoView
-          AllowVectorExport = True
-          Left = 105.047310000000000000
-          Top = 106.464613310000000000
-          Width = 608.504330000000000000
-          Height = 15.118120000000000000
-          DataSet = Dm.dst_palm_pedidos
-          DataSetName = 'dst_palm_pedidos'
-          DisplayFormat.DecimalSeparator = ','
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Arial'
-          Font.Style = []
-          Frame.Typ = []
-          Memo.UTF8W = (
-            '[dst_palm_pedidos."FOP"] - [dst_palm_pedidos."PRAZO"] dias.')
-          ParentFont = False
-        end
-        object Memo14: TfrxMemoView
-          AllowVectorExport = True
-          Left = 461.102660000000000000
-          Top = 86.929190000000000000
-          Width = 64.252010000000000000
-          Height = 15.118120000000000000
-          DisplayFormat.DecimalSeparator = ','
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Arial'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            'FONE:')
-          ParentFont = False
-        end
-        object Memo16: TfrxMemoView
-          AllowVectorExport = True
-          Left = 532.134200000000000000
-          Top = 87.566963310000000000
-          Width = 381.732530000000000000
-          Height = 15.118120000000000000
-          DataSet = Dm.dst_palm_pedidos
-          DataSetName = 'dst_palm_pedidos'
-          DisplayFormat.DecimalSeparator = ','
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Arial'
-          Font.Style = []
-          Frame.Typ = []
-          Memo.UTF8W = (
-            '[dst_palm_pedidos."TELEFONE"]')
-          ParentFont = False
-        end
-        object mmPedidoDestino: TfrxMemoView
-          AllowVectorExport = True
-          Left = 642.520100000000000000
-          Width = 71.811070000000000000
-          Height = 15.118120000000000000
-          DisplayFormat.DecimalSeparator = ','
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Arial'
-          Font.Style = []
-          Frame.Typ = []
-          Memo.UTF8W = (
-            '[dst_palm_pedidos."NUMDOC_DESTINO"]')
+            '[dst_venda_espelho."SUPERVISOR"]')
           ParentFont = False
         end
       end
-      object GroupFooter2: TfrxGroupFooter
+      object Footer1: TfrxFooter
         FillType = ftBrush
         Frame.Typ = []
-        Height = 102.047310000000000000
-        Top = 389.291590000000000000
-        Width = 718.110700000000000000
-        object Memo15: TfrxMemoView
+        Height = 185.196970000000000000
+        Top = 438.425480000000000000
+        Width = 755.906000000000000000
+        object Subreport1: TfrxSubreport
           AllowVectorExport = True
-          Left = 595.945270000000000000
-          Top = 3.779530000000020000
-          Width = 117.165430000000000000
-          Height = 15.118120000000000000
-          DisplayFormat.DecimalSeparator = '.'
-          DisplayFormat.FormatStr = '%2.2m'
-          DisplayFormat.Kind = fkNumeric
+          Left = 3.779530000000000000
+          Top = 1.000000000000000000
+          Width = 94.488250000000000000
+          Height = 18.897650000000000000
+          Page = fR_RELATORIO.Page3
+        end
+        object Subreport2: TfrxSubreport
+          AllowVectorExport = True
+          Left = 3.779530000000000000
+          Top = 164.519790000000000000
+          Width = 94.488250000000000000
+          Height = 18.897650000000000000
+          Page = fR_RELATORIO.Page2
+        end
+      end
+    end
+    object Page3: TfrxReportPage
+      PaperWidth = 210.000000000000000000
+      PaperHeight = 297.000000000000000000
+      PaperSize = 9
+      LeftMargin = 10.000000000000000000
+      RightMargin = 10.000000000000000000
+      TopMargin = 10.000000000000000000
+      BottomMargin = 10.000000000000000000
+      Frame.Typ = []
+      MirrorMode = []
+      object MasterData2: TfrxMasterData
+        FillType = ftBrush
+        Frame.Typ = []
+        Height = 11.338590000000000000
+        Top = 75.590600000000000000
+        Width = 718.110700000000000000
+        OnBeforePrint = 'MasterData2OnBeforePrint'
+        DataSet = Dm.dst_ultimos_cr
+        DataSetName = 'dst_ultimos_cr'
+        RowCount = 0
+        object mmTitulo: TfrxMemoView
+          AllowVectorExport = True
+          Left = 9.338590000000000000
+          Width = 71.811070000000000000
+          Height = 11.338590000000000000
+          DisplayFormat.DecimalSeparator = ','
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Courier New'
-          Font.Style = [fsBold]
-          Frame.Typ = [ftTop]
-          HAlign = haRight
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haCenter
           Memo.UTF8W = (
-            '[SUM(<dst_palm_pedidos."SUB_TOTAL">,DetailData1)]')
+            '[dst_ultimos_cr."TITULO"]')
           ParentFont = False
         end
-        object Memo5: TfrxMemoView
+        object mmHistorico: TfrxMemoView
           AllowVectorExport = True
-          Left = 11.338590000000000000
-          Top = 22.677180000000000000
-          Width = 702.992580000000000000
-          Height = 71.811070000000000000
-          DataSet = Dm.dst_palm_pedidos
-          DataSetName = 'dst_palm_pedidos'
+          Left = 85.149660000000000000
+          Width = 136.062957950000000000
+          Height = 11.338590000000000000
+          DataField = 'HISTORICO'
+          DataSet = Dm.dst_ultimos_cr
+          DataSetName = 'dst_ultimos_cr'
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[dst_ultimos_cr."HISTORICO"]')
+          ParentFont = False
+        end
+        object mmVcto: TfrxMemoView
+          AllowVectorExport = True
+          Left = 223.929190000000000000
+          Top = 0.220470000000006000
+          Width = 56.692913390000000000
+          Height = 11.338590000000000000
+          DataSet = Dm.dst_ultimos_cr
+          DataSetName = 'dst_ultimos_cr'
+          DisplayFormat.DecimalSeparator = ','
+          DisplayFormat.FormatStr = 'dd/mm/yyyy'
+          DisplayFormat.Kind = fkDateTime
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[dst_ultimos_cr."DTAVEN"]')
+          ParentFont = False
+        end
+        object mmReceb: TfrxMemoView
+          AllowVectorExport = True
+          Left = 283.299320000000000000
+          Top = 0.220470000000006000
+          Width = 64.251968500000000000
+          Height = 11.338590000000000000
+          DataField = 'DTAREC'
+          DataSet = Dm.dst_ultimos_cr
+          DataSetName = 'dst_ultimos_cr'
+          DisplayFormat.DecimalSeparator = ','
+          DisplayFormat.FormatStr = 'dd/mm/yyyy'
+          DisplayFormat.Kind = fkDateTime
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[dst_ultimos_cr."DTAREC"]')
+          ParentFont = False
+        end
+        object mmValor: TfrxMemoView
+          AllowVectorExport = True
+          Left = 351.992270000000000000
+          Top = 0.220470000000006000
+          Width = 60.472440940000000000
+          Height = 11.338590000000000000
+          DataField = 'VALOR'
+          DataSet = Dm.dst_ultimos_cr
+          DataSetName = 'dst_ultimos_cr'
           DisplayFormat.DecimalSeparator = ','
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
@@ -11745,18 +12649,213 @@ object Fr_vendas_industria2: TFr_vendas_industria2
           Font.Color = clBlack
           Font.Height = -9
           Font.Name = 'Arial'
-          Font.Style = [fsBold]
+          Font.Style = []
           Frame.Typ = []
-          HAlign = haBlock
+          HAlign = haRight
           Memo.UTF8W = (
-            '[dst_palm_pedidos."OBSERVACOES_PEDIDO"]')
+            '[dst_ultimos_cr."VALOR"]')
           ParentFont = False
         end
+        object mmSituacao: TfrxMemoView
+          AllowVectorExport = True
+          Left = 479.496290000000000000
+          Top = 0.220470000000006000
+          Width = 79.370130000000000000
+          Height = 11.338590000000000000
+          DataField = 'SITUACAO'
+          DataSet = Dm.dst_ultimos_cr
+          DataSetName = 'dst_ultimos_cr'
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[dst_ultimos_cr."SITUACAO"]')
+          ParentFont = False
+        end
+        object Memo40: TfrxMemoView
+          AllowVectorExport = True
+          Left = 562.149970000000000000
+          Width = 151.181102362205000000
+          Height = 11.338590000000000000
+          DataField = 'CONTA'
+          DataSet = Dm.dst_ultimos_cr
+          DataSetName = 'dst_ultimos_cr'
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[dst_ultimos_cr."CONTA"]')
+          ParentFont = False
+        end
+        object mmVlrRec: TfrxMemoView
+          AllowVectorExport = True
+          Left = 415.748300000000000000
+          Width = 60.472440940000000000
+          Height = 11.338590000000000000
+          DataField = 'VALOR_RECEBIDO'
+          DataSet = Dm.dst_ultimos_cr
+          DataSetName = 'dst_ultimos_cr'
+          DisplayFormat.DecimalSeparator = ','
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[dst_ultimos_cr."VALOR_RECEBIDO"]')
+          ParentFont = False
+        end
+      end
+      object Header1: TfrxHeader
+        FillType = ftBrush
+        Frame.Typ = []
+        Height = 34.015770000000000000
+        Top = 18.897650000000000000
+        Width = 718.110700000000000000
         object Memo7: TfrxMemoView
           AllowVectorExport = True
-          Left = 3.779530000000000000
-          Top = 3.779530000000020000
-          Width = 37.795300000000000000
+          Left = 9.338590000000000000
+          Top = 20.456710000000000000
+          Width = 71.811070000000000000
+          Height = 11.338590000000000000
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftBottom]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'T'#237'tulo')
+          ParentFont = False
+        end
+        object Memo27: TfrxMemoView
+          AllowVectorExport = True
+          Left = 85.149660000000000000
+          Top = 20.456710000000000000
+          Width = 136.062957950000000000
+          Height = 11.338590000000000000
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftBottom]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'Hist'#243'rico')
+          ParentFont = False
+        end
+        object Memo54: TfrxMemoView
+          AllowVectorExport = True
+          Left = 223.929190000000000000
+          Top = 20.677180000000000000
+          Width = 56.692913390000000000
+          Height = 11.338590000000000000
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftBottom]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'Vencimento')
+          ParentFont = False
+        end
+        object Memo55: TfrxMemoView
+          AllowVectorExport = True
+          Left = 283.299320000000000000
+          Top = 20.677180000000000000
+          Width = 64.251968500000000000
+          Height = 11.338590000000000000
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftBottom]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'Recebimento')
+          ParentFont = False
+        end
+        object Memo56: TfrxMemoView
+          AllowVectorExport = True
+          Left = 351.992270000000000000
+          Top = 20.677180000000000000
+          Width = 60.472440940000000000
+          Height = 11.338590000000000000
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftBottom]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'Valor')
+          ParentFont = False
+        end
+        object Memo57: TfrxMemoView
+          AllowVectorExport = True
+          Left = 416.023810000000000000
+          Top = 20.677180000000000000
+          Width = 60.472440940000000000
+          Height = 11.338590000000000000
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftBottom]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'Valor Rec.')
+          ParentFont = False
+        end
+        object Memo58: TfrxMemoView
+          AllowVectorExport = True
+          Left = 479.496290000000000000
+          Top = 20.677180000000000000
+          Width = 79.370130000000000000
+          Height = 11.338590000000000000
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftBottom]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'Situa'#231#227'o')
+          ParentFont = False
+        end
+        object Memo59: TfrxMemoView
+          AllowVectorExport = True
+          Left = 7.559060000000000000
+          Top = 1.000000000000000000
+          Width = 408.189240000000000000
           Height = 15.118120000000000000
           DisplayFormat.DecimalSeparator = ','
           Font.Charset = DEFAULT_CHARSET
@@ -11766,25 +12865,264 @@ object Fr_vendas_industria2: TFr_vendas_industria2
           Font.Style = [fsBold]
           Frame.Typ = []
           Memo.UTF8W = (
-            'OBS.:')
+            'CONTAS '#192' RECEBER = ULTIMOS 10  + VENCIDOS')
           ParentFont = False
         end
-        object Memo23: TfrxMemoView
+        object Memo36: TfrxMemoView
           AllowVectorExport = True
-          Left = 460.173470000000000000
-          Top = 3.779530000000020000
-          Width = 132.283550000000000000
+          Left = 562.149970000000000000
+          Top = 20.677180000000000000
+          Width = 151.181102360000000000
+          Height = 11.338590000000000000
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftBottom]
+          Memo.UTF8W = (
+            'Conta/Forma Pgto.')
+          ParentFont = False
+        end
+      end
+    end
+    object Page2: TfrxReportPage
+      PaperWidth = 210.000000000000000000
+      PaperHeight = 297.000000000000000000
+      PaperSize = 9
+      LeftMargin = 10.000000000000000000
+      RightMargin = 10.000000000000000000
+      TopMargin = 10.000000000000000000
+      BottomMargin = 10.000000000000000000
+      Frame.Typ = []
+      MirrorMode = []
+      object MasterData3: TfrxMasterData
+        FillType = ftBrush
+        Frame.Typ = []
+        Height = 11.338590000000000000
+        Top = 75.590600000000000000
+        Width = 718.110700000000000000
+        OnBeforePrint = 'MasterData2OnBeforePrint'
+        DataSet = Dm.dst_pedido_vinculado
+        DataSetName = 'dst_pedido_vinculado'
+        RowCount = 0
+        object Memo42: TfrxMemoView
+          AllowVectorExport = True
+          Left = 9.338590000000000000
+          Width = 45.354360000000000000
+          Height = 11.338590000000000000
+          DataField = 'NUMDOC'
+          DataSet = Dm.dst_pedido_vinculado
+          DataSetName = 'dst_pedido_vinculado'
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[dst_pedido_vinculado."NUMDOC"]')
+          ParentFont = False
+        end
+        object Memo47: TfrxMemoView
+          AllowVectorExport = True
+          Left = 56.692950000000000000
+          Width = 498.897960000000000000
+          Height = 11.338590000000000000
+          DataField = 'PRODUTO'
+          DataSet = Dm.dst_pedido_vinculado
+          DataSetName = 'dst_pedido_vinculado'
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[dst_pedido_vinculado."PRODUTO"]')
+          ParentFont = False
+        end
+        object Memo50: TfrxMemoView
+          AllowVectorExport = True
+          Left = 558.370440000000000000
+          Width = 37.795300000000000000
+          Height = 11.338590000000000000
+          DataField = 'QTD'
+          DataSet = Dm.dst_pedido_vinculado
+          DataSetName = 'dst_pedido_vinculado'
+          DisplayFormat.DecimalSeparator = ','
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[dst_pedido_vinculado."QTD"]')
+          ParentFont = False
+        end
+        object Memo51: TfrxMemoView
+          AllowVectorExport = True
+          Left = 598.945270000000000000
+          Width = 52.913420000000000000
+          Height = 11.338590000000000000
+          DataField = 'PRECO'
+          DataSet = Dm.dst_pedido_vinculado
+          DataSetName = 'dst_pedido_vinculado'
+          DisplayFormat.DecimalSeparator = ','
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[dst_pedido_vinculado."PRECO"]')
+          ParentFont = False
+        end
+        object Memo53: TfrxMemoView
+          AllowVectorExport = True
+          Left = 653.858690000000000000
+          Width = 60.472480000000000000
+          Height = 11.338590000000000000
+          DataField = 'SUB_TOTAL'
+          DataSet = Dm.dst_pedido_vinculado
+          DataSetName = 'dst_pedido_vinculado'
+          DisplayFormat.DecimalSeparator = ','
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[dst_pedido_vinculado."SUB_TOTAL"]')
+          ParentFont = False
+        end
+      end
+      object Header2: TfrxHeader
+        FillType = ftBrush
+        Frame.Typ = []
+        Height = 34.015770000000000000
+        Top = 18.897650000000000000
+        Width = 718.110700000000000000
+        object Memo52: TfrxMemoView
+          AllowVectorExport = True
+          Left = 9.338590000000000000
+          Top = 20.456710000000000000
+          Width = 45.354360000000000000
+          Height = 11.338590000000000000
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftBottom]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'Pedido')
+          ParentFont = False
+        end
+        object Memo67: TfrxMemoView
+          AllowVectorExport = True
+          Left = 7.559060000000000000
+          Top = 1.000000000000000000
+          Width = 408.189240000000000000
           Height = 15.118120000000000000
           DisplayFormat.DecimalSeparator = ','
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Courier New'
-          Font.Style = [fsBold, fsItalic]
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
           Frame.Typ = []
+          Memo.UTF8W = (
+            'PEDIDO DE BONIFICA'#199#195'O RELACIONADO')
+          ParentFont = False
+        end
+        object Memo43: TfrxMemoView
+          AllowVectorExport = True
+          Left = 56.692950000000000000
+          Top = 20.677180000000000000
+          Width = 498.897960000000000000
+          Height = 11.338590000000000000
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftBottom]
+          Memo.UTF8W = (
+            'Produto')
+          ParentFont = False
+        end
+        object Memo44: TfrxMemoView
+          AllowVectorExport = True
+          Left = 597.945270000000000000
+          Top = 20.897650000000000000
+          Width = 52.913420000000000000
+          Height = 11.338590000000000000
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftBottom]
           HAlign = haRight
           Memo.UTF8W = (
-            'Total Liquido:')
+            'Pre'#231'o')
+          ParentFont = False
+        end
+        object Memo45: TfrxMemoView
+          AllowVectorExport = True
+          Left = 557.590910000000000000
+          Top = 20.897650000000000000
+          Width = 37.795300000000000000
+          Height = 11.338590000000000000
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftBottom]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Quant.')
+          ParentFont = False
+        end
+        object Memo46: TfrxMemoView
+          AllowVectorExport = True
+          Left = 653.976810000000000000
+          Top = 20.897650000000000000
+          Width = 60.472480000000000000
+          Height = 11.338590000000000000
+          DisplayFormat.DecimalSeparator = ','
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftBottom]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Total Item')
           ParentFont = False
         end
       end

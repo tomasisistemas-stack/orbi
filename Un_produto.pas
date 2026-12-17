@@ -604,7 +604,10 @@ type
 
     campo_pesquisado, dado_pesquisado: string;
     busca_qualquer_posicao_pesquisada: Boolean;
+    pend_ativo: Boolean;
+    pend_nome, pend_unid, pend_ncm, pend_custo, pend_ipi, pend_fornecedor: string;
 
+    procedure PrepararInclusao(nome, unidade, ncm, custo, ipi, fornecedor: string);
     procedure mostra_campos(prefixo: ShortString);
     procedure ativa_produto(id: string; navigator: Boolean);
     // carrega a query q_produto
@@ -649,7 +652,7 @@ var
 
 implementation
 
-uses Un_dao, UnPri, Un_localizar, UnFun, Un_ncm,
+uses StrUtils, Un_dao, UnPri, Un_localizar, UnFun, Un_ncm,
   Un_amplia_foto, Math, un_aviso_representantes, Un_dm,
   un_escolhe_impressora_termica, Un_Error_Logger;
 
@@ -741,6 +744,24 @@ begin
   dao.q_nav.First;
   ativa_produto(dao.q_nav.fieldbyname('cod_produto').AsString, false);
   mostra_campos('Pr');
+
+  if pend_ativo then
+  begin
+    pend_ativo := false;
+    InserirProduto(true);
+    PrNom_produto.Text := pend_nome;
+    Prunidade.Text := pend_unid;
+    PrNCM.Text := pend_ncm;
+    PrCusto.Text := pend_custo;
+    Prfornecedor_principal.Text := pend_fornecedor;
+    Prcod_fiscal_produto.Text := '5102';
+    PrLucro.Text := '100';
+    CalculoPreco;
+    if pend_ipi <> '' then
+      Pripi.Text := pend_ipi;
+
+    PrNCMExit(Self);
+  end;
 end;
 
 procedure TFr_produtos.BtExc_PfClick(Sender: TObject);
@@ -893,10 +914,13 @@ procedure TFr_produtos.CarregarDados;
 begin
 
   habilita_bt_foto(false);
-  if q_produtos.Active then
+  if q_produtos.Active and (Trim(q_produtos.fieldbyname('cod_produto').AsString) <> '') then
   begin
     dao.Geral1('select preco_venda, qtd_estoque, qtd_reservado, (qtd_estoque+qtd_reservado) as qtdtot, grade from produto where cod_produto=' +
       QuotedStr(q_produtos.fieldbyname('cod_produto').AsString));
+    // se a consulta falhou (Q1 fechada), nao le os campos
+    if not dao.Q1.Active then
+      Exit;
     zzestoque_disponivel.Text := dao.Q1.fieldbyname('qtd_estoque').AsString;
     zzestoque.Text := dao.Q1.fieldbyname('qtd_estoque').AsString;
     zzqtdrea.Text := dao.Q1.fieldbyname('qtd_estoque').AsString;
@@ -1215,11 +1239,11 @@ begin
           (dao.cn.StartTransaction);
         if Prcod_produto.Value = 0 then
         begin
-          id := dao.insert('Pr', 'produto', 'cod_produto', Fr_produtos, 'gen_produto');
+          id := dao.insert('Pr', 'produto', 'cod_produto', Self, 'gen_produto');
           Prcod_produto.Text := id;
         end
         else
-          dao.insert('Pr', 'produto', '', Fr_produtos, '');
+          dao.insert('Pr', 'produto', '', Self, '');
         dao.cn.Commit;
       except
         dao.cn.Rollback;
@@ -1231,7 +1255,7 @@ begin
       try
         //if not(dao.cn. InTransaction) then
           (dao.cn.StartTransaction);
-        dao.update('produto', 'cod_produto', q_produtos.fieldbyname('cod_produto').AsString, 'Pr', Fr_produtos);
+        dao.update('produto', 'cod_produto', q_produtos.fieldbyname('cod_produto').AsString, 'Pr', Self);
         dao.cn.Commit;
       except
         dao.cn.Rollback;
@@ -1409,6 +1433,18 @@ begin
   FMFUN.AtualizarSite(Consulta);
 
   Consulta.free;
+end;
+
+procedure TFr_produtos.PrepararInclusao(nome, unidade, ncm, custo, ipi, fornecedor: string);
+begin
+  // os valores sao aplicados em FormShow, depois que a tela carrega os dados
+  pend_nome := nome;
+  pend_unid := unidade;
+  pend_ncm := ncm;
+  pend_custo := custo;
+  pend_ipi := ipi;
+  pend_fornecedor := fornecedor;
+  pend_ativo := true;
 end;
 
 procedure TFr_produtos.InserirProduto(limpar: Boolean);
@@ -1866,6 +1902,7 @@ begin
   Fr_localizar.Caption := 'Localizar Grupo';
 
   chamou_pesquisa := 'fr_grupo';
+  Fr_produtos := Self;
   chamou_form := 'fr_produto_grupo';
   chamou_cadastro := 'fr_grupo';
 
@@ -2560,6 +2597,7 @@ begin
       Fr_localizar.Caption := 'Localizar Grupo';
 
       chamou_pesquisa := 'fr_grupo';
+      Fr_produtos := Self;
       chamou_form := 'fr_produto_grupo';
       chamou_cadastro := 'fr_grupo';
 
@@ -3640,14 +3678,18 @@ begin
           ', qtd_embalagem= ' + QuotedStr(PrQtd_embalagem.Text) + ', ref_fabrica=' + QuotedStr(PrRef_fabrica.Text) + ', observacao= ' + QuotedStr(PrObservacao.Text) + ', origem_mercadoria=' +
           QuotedStr(IntToStr(PrOrigem_mercadoria.ItemIndex)) + ', trib_icms= ' + QuotedStr(IntToStr(PrTrib_icms.ItemIndex)) + ', custo=' + QuotedStr(FMFUN.prepara_valor(PrCusto.Text)) + ', lucro= ' +
           QuotedStr(FMFUN.prepara_valor(PrLucro.Text)) + ', preco_venda=' + QuotedStr(FMFUN.prepara_valor(Prpreco_venda.Text)) + ', grade= ' + QuotedStr(IntToStr(Prgrade.ItemIndex)) +
-          ', fornecedor_principal=' + QuotedStr(Prfornecedor_principal.Text) + ' where cod_produto=' + QuotedStr(Prcod_produto.Text))
+          ', fornecedor_principal=' + QuotedStr(Prfornecedor_principal.Text) + ', ipi=' + QuotedStr(FMFUN.prepara_valor(Pripi.Text)) +
+          ', cest=' + IfThen(Trim(PrCest.Text) = '', 'NULL', QuotedStr(Trim(PrCest.Text))) + ', ncm=' + IfThen(Trim(PrNCM.Text) = '', 'NULL', QuotedStr(Trim(PrNCM.Text))) +
+          ', cod_fiscal_produto=' + IfThen(Trim(Prcod_fiscal_produto.Text) = '', 'NULL', QuotedStr(Trim(Prcod_fiscal_produto.Text))) + ' where cod_produto=' + QuotedStr(Prcod_produto.Text))
       else
         dao.Execsql_NET('insert into produto (cod_produto, nom_produto, cod_grupo, unidade, qtd_embalagem, ref_fabrica, observacao, origem_mercadoria, ' +
-          'trib_icms, custo, lucro, preco_venda, grade, fornecedor_principal) values (' + QuotedStr(Prcod_produto.Text) + ',' + QuotedStr(PrNom_produto.Text) + ',' + QuotedStr(Prcod_grupo.Text) + ','
+          'trib_icms, custo, lucro, preco_venda, grade, fornecedor_principal, ipi, cest, ncm, cod_fiscal_produto) values (' + QuotedStr(Prcod_produto.Text) + ',' + QuotedStr(PrNom_produto.Text) + ',' + QuotedStr(Prcod_grupo.Text) + ','
           + QuotedStr(Prunidade.Text) + ',' + QuotedStr(PrQtd_embalagem.Text) + ',' + QuotedStr(PrRef_fabrica.Text) + ',' + QuotedStr(PrObservacao.Text) + ',' +
           QuotedStr(IntToStr(PrOrigem_mercadoria.ItemIndex)) + ',' + QuotedStr(IntToStr(PrTrib_icms.ItemIndex)) + ',' + QuotedStr(FMFUN.prepara_valor(PrCusto.Text)) + ',' +
           QuotedStr(FMFUN.prepara_valor(PrLucro.Text)) + ',' + QuotedStr(FMFUN.prepara_valor(Prpreco_venda.Text)) + ',' + QuotedStr(IntToStr(Prgrade.ItemIndex)) + ',' +
-          QuotedStr(Prfornecedor_principal.Text) + ')');
+          QuotedStr(Prfornecedor_principal.Text) + ',' + QuotedStr(FMFUN.prepara_valor(Pripi.Text)) + ',' +
+          IfThen(Trim(PrCest.Text) = '', 'NULL', QuotedStr(Trim(PrCest.Text))) + ',' + IfThen(Trim(PrNCM.Text) = '', 'NULL', QuotedStr(Trim(PrNCM.Text))) + ',' +
+          IfThen(Trim(Prcod_fiscal_produto.Text) = '', 'NULL', QuotedStr(Trim(Prcod_fiscal_produto.Text))) + ')');
       // **final produto
 
       // produto_empresa
@@ -4347,7 +4389,7 @@ begin
   PrNCM.Text := FMFUN.TratarCodigoNCM(PrNCM.Text, 0);
   if not FMFUN.ValidaNCM(PrNCM.Text, PrCest.Text) then
   begin
-    if ActiveControl.Name = 'BtCan' then
+    if (ActiveControl <> nil) and (ActiveControl.Name = 'BtCan') then
       Exit;
     Application.CreateForm(Tfr_ncm, fr_ncm);
     fr_ncm.modo_insert := true;
@@ -4362,7 +4404,14 @@ begin
     fr_ncm.PrCest.Text := PrCest.Text;
     fr_ncm.chamada_tela_grupo_produto := true;
     fr_ncm.ShowModal;
-    PrNCM.SetFocus;
+    if fr_ncm.ModalResult = mrOk then
+    begin
+      PrNCM.Text := fr_ncm.PrCODIGO.Text;
+      PrCest.Text := fr_ncm.PrCest.Text;
+    end;
+
+    if PrNCM.CanFocus then
+      PrNCM.SetFocus;
   end
   else
     Lb_NCM.Caption := FMFUN.BuscaDescNCM(PrNCM.Text);
@@ -4370,6 +4419,8 @@ begin
 end;
 
 procedure TFr_produtos.PrNCMExit(Sender: TObject);
+var
+  cest_unico: string;
 begin
   if Trim(PrNCM.Text) = '' then
     Exit;
@@ -4378,10 +4429,26 @@ begin
 
   if Trim(PrCest.Text) = '' then
   begin
-    dao.msg('O código CEST deve ser preenchido!');
-    FMFUN.ListaNCM('fr_produto_ncm', PrNCM.Text, true);
-    PrNCM.SetFocus;
-    Exit;
+    // busca os CESTs cadastrados para este NCM
+    dao.Geral1('select distinct cest from ncm where codigo = ' + QuotedStr(PrNCM.Text));
+    if not dao.q1.IsEmpty then
+    begin
+      cest_unico := dao.q1.fieldbyname('cest').AsString;
+      dao.q1.Next;
+      if dao.q1.Eof and (cest_unico <> '') then
+        // NCM com um unico CEST: preenche direto
+        PrCest.Text := cest_unico
+      else
+      begin
+        // NCM com varios CESTs: usuario escolhe na lista
+        dao.msg('O código CEST deve ser preenchido!');
+        Fr_produtos := Self;
+        FMFUN.ListaNCM('fr_produto_ncm', PrNCM.Text, true);
+        if PrNCM.CanFocus then
+          PrNCM.SetFocus;
+        Exit;
+      end;
+    end;
   end;
 
   TratarNCM;
@@ -4390,6 +4457,7 @@ end;
 
 procedure TFr_produtos.PrNCMButtonClick(Sender: TObject);
 begin
+  Fr_produtos := Self;
   FMFUN.ListaNCM('fr_produto_ncm', PrNCM.Text, false);
 end;
 

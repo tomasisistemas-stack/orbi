@@ -1601,13 +1601,13 @@ object fr_veiculo: Tfr_veiculo
       FieldName = 'custo_final'
       Origin = 'custo_final'
       Precision = 15
-      Size = 2
+      Size = 4
     end
     object q_consumosub_total: TBCDField
       FieldName = 'sub_total'
       Origin = 'sub_total'
       Precision = 15
-      Size = 2
+      Size = 4
     end
     object q_consumomedia_consumo: TFMTBCDField
       AutoGenerateValue = arDefault

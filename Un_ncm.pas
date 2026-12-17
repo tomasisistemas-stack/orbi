@@ -249,7 +249,7 @@ begin
       btNov.setFocus;
     end
     else
-      dao.update('NCM', 'CODIGO', PrCODIGO.Text, 'Pr', fr_ncm);
+      dao.update('NCM', 'CODIGO', 'CEST', PrCODIGO.Text, PrCest.Text, 'Pr', fr_ncm);
     dao.cn.commit;
     readonly_true;
   except
@@ -556,6 +556,8 @@ begin
   BtExcMVA.Enabled := false;
   BtNovoMVA.Enabled := false;
 
+  if not mmMVA.Active then
+    mmMVA.Open;
   mmMVA.Append;
   edUF.SetFocus;
 end;
@@ -568,13 +570,16 @@ begin
   BtExcMVA.Enabled := false;
   BtNovoMVA.Enabled := false;
 
+  if not mmMVA.Active then
+    mmMVA.Open;
   mmMVA.Edit;
   edUF.SetFocus;
 end;
 
 procedure Tfr_ncm.BtGravarMVAClick(Sender: TObject);
 begin
-  mmMVA.post;
+  if mmMVA.State in [dsEdit, dsInsert] then
+    mmMVA.post;
 
   BtGravarMVA.Enabled := false;
   BtCancMVA.Enabled := false;

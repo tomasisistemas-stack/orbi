@@ -253,7 +253,11 @@ var
 begin
   Titulo := BBFieldStr(Q, 'titulo', '');
   Sequencia := BBFieldStr(Q, 'sequencia', '');
-  Result := BBRightStr(Titulo, 10) + BBLeftPadDigits(Sequencia, 1);
+  // Parcelas 1 a 9: formato original. A partir da 10: 2 digitos (evita colisao).
+  if StrToIntDef(BBOnlyNumbers(Sequencia), 0) < 10 then
+    Result := BBRightStr(Titulo, 10) + BBLeftPadDigits(Sequencia, 1)
+  else
+    Result := BBRightStr(Titulo, 8) + BBLeftPadDigits(Sequencia, 2);
   Result := FMFUN.MontaNossoNumero(Result);
 end;
 

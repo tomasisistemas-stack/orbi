@@ -61,7 +61,7 @@ var
 implementation
 
 uses
-  Un_dao, UnFun, UnPri, un_escolhe_impressora_termica, Un_localizar;
+  Un_dao, UnFun, UnPri, un_escolhe_impressora_termica, Un_localizar, Un_splash;
 
 {$R *.dfm}
 
@@ -395,10 +395,31 @@ begin
   nrLinha := 1;
   mostrarUnidade := True;
   mmItens.DisableControls;
+
+  if fm_splash = nil then
+    Application.CreateForm(Tfm_splash, fm_splash);
+
+
+  fm_splash.pgArquivos.Visible := True;
+  fm_splash.lbArquivos.Visible := True;
+
+  fm_splash.pgArquivos.MinValue := 0;
+  fm_splash.pgArquivos.MaxValue := mmItens.RecordCount;
+  fm_splash.pgArquivos.Progress := 0;
+  fm_splash.lbArquivos.Caption  := '';
+
+  fm_splash.ggProgress.MinValue := 0;
+  fm_splash.ggProgress.MaxValue := 0;
+  fm_splash.ggProgress.Progress := 0;
+  fm_splash.lbStatus.Caption := '';
+  fm_splash.Show;
+  fm_splash.Update;
+  Application.ProcessMessages;
   try
     mmItens.First;
     while not mmItens.Eof do
     begin
+      fm_splash.lbArquivos.Caption  := mmItensCODIGO.AsString + '-'+mmItensPRODUTO.AsString;
       codigo := Trim(mmItensCODIGO.AsString);
       if codigo <> '' then
       begin
@@ -417,14 +438,27 @@ begin
             mmItens.Post;
           end;
 
+          fm_splash.ggProgress.MinValue := 0;
+          fm_splash.ggProgress.MaxValue := qtd;
+          fm_splash.ggProgress.Progress := 0;
+          fm_splash.lbStatus.Caption := 'Imprimindo Etiquetas...';
+          fm_splash.Update;
+          Application.ProcessMessages;
+
           for x := 1 to qtd do
           begin
             Fmfun.ImprimeEtiqueta(codigo, nome, qtdEmb, unidade, codigoBarra,
               FRPRI.Tipo_Etiqueta, True, True);
             Inc(totalEtiquetas);
+            fm_splash.ggProgress.Progress := totalEtiquetas;
+            fm_splash.Update;
+            Application.ProcessMessages;
           end;
 
           Inc(totalItens);
+          fm_splash.pgArquivos.Progress := totalItens;
+          fm_splash.Update;
+          Application.ProcessMessages;
         end;
       end;
 
@@ -435,6 +469,12 @@ begin
     mmItens.EnableControls;
     if not mmItens.IsEmpty then
       mmItens.First;
+
+
+    fm_splash.pgArquivos.Visible := False;
+    fm_splash.lbArquivos.Visible := False;
+
+    fm_splash.Hide;
   end;
 
   if totalEtiquetas = 0 then

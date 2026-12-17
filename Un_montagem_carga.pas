@@ -2653,7 +2653,7 @@ begin
     'inner join prazo p on (p.ID = a.COD_PRAZO_PGTO) ' +
     'inner join fop f on (f.COD_FOP = a.COD_FOP) ' +
     'left join carga1 c1 on (a.COD_CARGA = cast(c1.ID as VARCHAR(20))) ' +
-    'where a.NUMDOC_GRUPO IS NULL AND (a.COD_FISCAL not in (''6152'', ''6409'') OR a.COD_FISCAL IS NULL) '+
+    'where a.NUMDOC_GRUPO IS NULL '+
     '  and a.NFEENTRADASAIDA = ''0'' '+
     '  AND a.NUMDOC NOT IN (SELECT NUMDOC_REF_ENT FROM VENDAS1 WHERE FATURADO <> 2 AND NFEENTRADASAIDA = ''1'' AND NUMDOC_REF_ENT IS NOT NULL) '+
     '  AND  (a.NFE_DEV is null or a.STATUS_NFE_DEV = 135) and a.consignacao <> ' + quotedstr('1') +

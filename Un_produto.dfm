@@ -5,7 +5,7 @@ object Fr_produtos: TFr_produtos
   BorderStyle = bsSingle
   Caption = 'Cadastro de Produtos'
   ClientHeight = 565
-  ClientWidth = 772
+  ClientWidth = 773
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
@@ -1949,17 +1949,22 @@ object Fr_produtos: TFr_produtos
   object Pc_produto: TsPageControl
     Left = 0
     Top = 48
-    Width = 772
+    Width = 773
     Height = 422
-    ActivePage = tab_dados
+    ActivePage = tab_custo_valores
     Align = alClient
     TabOrder = 0
     OnChange = Pc_produtoChange
     SkinData.SkinSection = 'PAGECONTROL'
+    ExplicitWidth = 772
     object tab_dados: TsTabSheet
       Caption = 'Dados do Produto'
       SkinData.CustomColor = False
       SkinData.CustomFont = False
+      ExplicitLeft = 0
+      ExplicitTop = 0
+      ExplicitWidth = 0
+      ExplicitHeight = 0
       object Lblutiliza_grade: TsLabel
         Left = 106
         Top = 324
@@ -4678,10 +4683,7 @@ object Fr_produtos: TFr_produtos
       ImageIndex = 2
       SkinData.CustomColor = False
       SkinData.CustomFont = False
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 0
-      ExplicitHeight = 0
+      ExplicitWidth = 764
       object btGrafico: TsSpeedButton
         Left = 627
         Top = 127
@@ -8452,12 +8454,13 @@ object Fr_produtos: TFr_produtos
   object Panel2: TsPanel
     Left = 0
     Top = 0
-    Width = 772
+    Width = 773
     Height = 48
     Align = alTop
     Color = clMoneyGreen
     TabOrder = 1
     SkinData.SkinSection = 'PANEL'
+    ExplicitWidth = 772
     object Label1: TsLabel
       Left = 8
       Top = 6
@@ -8605,11 +8608,12 @@ object Fr_produtos: TFr_produtos
   object Panel3: TsPanel
     Left = 0
     Top = 470
-    Width = 772
+    Width = 773
     Height = 54
     Align = alBottom
     TabOrder = 3
     SkinData.SkinSection = 'PANEL'
+    ExplicitWidth = 772
     object sbCodeBar: TsSpeedButton
       Left = 7
       Top = 4
@@ -8939,11 +8943,12 @@ object Fr_produtos: TFr_produtos
   object sPanel2: TsPanel
     Left = 0
     Top = 524
-    Width = 772
+    Width = 773
     Height = 41
     Align = alBottom
     TabOrder = 4
     SkinData.SkinSection = 'PANEL'
+    ExplicitWidth = 772
     object sbClonar: TSpeedButton
       Left = 4
       Top = 4
@@ -9182,14 +9187,12 @@ object Fr_produtos: TFr_produtos
       FieldName = 'custo'
       Origin = 'custo'
       Precision = 15
-      Size = 4
     end
     object q_mov_entcusto_final: TBCDField
       AutoGenerateValue = arDefault
       FieldName = 'custo_final'
       Origin = 'custo_final'
       Precision = 15
-      Size = 4
     end
   end
   object q_mov_res: TFDQuery

@@ -1478,6 +1478,8 @@ type
     q_ordem_compraqtd_multipla: TBCDField;
     q_ordem_compram3: TBCDField;
     q_ranking_vendasid: TIntegerField;
+    q_venda_espelhotaxa_ml: TFMTBCDField;
+    q_venda_espelhotaxa_frete: TFMTBCDField;
     procedure ftpSiteWorkBegin(Sender: TObject; AWorkMode: TWorkMode;
       const AWorkCountMax: Integer);
     procedure ftpSiteWork(Sender: TObject; AWorkMode: TWorkMode;

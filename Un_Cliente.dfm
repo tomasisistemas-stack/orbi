@@ -5180,6 +5180,10 @@ object Fr_Cliente: TFr_Cliente
       Caption = 'Etiquetas para Mala Direta'
       OnClick = EtiquetasparaMalaDireta1Click
     end
+    object ExportarClientesAlessi1: TMenuItem
+      Caption = 'Exportar Clientes para Alessi (CSV)'
+      OnClick = ExportarClientesAlessiClick
+    end
   end
   object ACBrCEP1: TACBrCEP
     ProxyPort = '8080'

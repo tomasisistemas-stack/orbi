@@ -606,6 +606,7 @@ type
     gbPedidoRef: TsGroupBox;
     PrNumdoc_ref_ent: TsComboBox;
     btnImpXMLDev: TSpeedButton;
+    scrPainel: TScrollBox;
     procedure ChecarBoletoEmpresa(cc, empresa: string);
     procedure Prcod_clienteButtonClick(Sender: TObject);
     procedure Prcod_clienteKeyPress(Sender: TObject; var Key: Char);
@@ -6320,6 +6321,9 @@ begin
 
     cliente_alterado := false;
 
+    if not ChecarValorMinimoPedido then
+      Exit;
+
     Pc_vendas.TabIndex := 0;
     if (Prcod_representante.Text = '') and (Lbnom_fop.Caption <> 'DEVOLUÇÃO') then
     begin
@@ -7344,8 +7348,11 @@ var
   QApi: TFDQuery;
   LDataPagamento: TDateTime;
   LValorPago: Double;
+  Banco: string;
+  LCefTestado: Boolean;
+  LCefIndisponivel: Boolean;
 begin
-  QApi := TFDQuery.Create(nil);
+{  QApi := TFDQuery.Create(nil);
   try
     QApi.Connection := dao.cn;
     QApi.SQL.Text :=
@@ -7365,28 +7372,47 @@ begin
     QApi.ParamByName('numdoc').AsInteger := StrToIntDef(numdoc, 0);
     QApi.Open;
 
-    while not QApi.Eof do
+    LCefIndisponivel := Un_CEF_Cobrancas_Api.CEFApiRetorna504(QApi, CEFAmbienteApi, CEFLogApi);
+
+    if not LCefIndisponivel then
     begin
-      try
-        if BoletoRegistradoNaApi(QApi, LDataPagamento, LValorPago) then
-        begin
-          if QApi.FindField('id') <> nil then
-            BBMarcarBoletoRegistrado(QApi.FieldByName('id').AsInteger,
-              LDataPagamento, LValorPago)
-          else
-            BBLogApi('ativa_cr1 boleto registrado sem campo id na consulta');
+
+      while not QApi.Eof do
+      begin
+        try
+          Banco := BBOnlyNumbers(BBFieldStr(QApi, 'nr_banco', ''));
+          // Teste de funcionamento da API CEF: feito uma vez, no primeiro boleto Caixa.
+          if (Banco = '104') and (not LCefTestado) then
+          begin
+            LCefIndisponivel := Un_CEF_Cobrancas_Api.CEFApiRetorna504(QApi, CEFAmbienteApi, CEFLogApi);
+            LCefTestado := True;
+            if LCefIndisponivel then
+              BBLogApi('ativa_cr1 API CEF HTTP 504 - verificacao de boletos registrados ignorada');
+          end;
+          // API CEF fora do ar (HTTP 504): nao verifica boletos Caixa
+          if not ((Banco = '104') and LCefIndisponivel) then
+          begin
+            if BoletoRegistradoNaApi(QApi, LDataPagamento, LValorPago) then
+            begin
+              if QApi.FindField('id') <> nil then
+                BBMarcarBoletoRegistrado(QApi.FieldByName('id').AsInteger,
+                  LDataPagamento, LValorPago)
+              else
+                BBLogApi('ativa_cr1 boleto registrado sem campo id na consulta');
+            end;
+          end;
+        except
+          on E: Exception do
+            BBLogApi('ativa_cr1 verificar boleto registrado ERRO - cr1_id=' +
+              BBFieldStr(QApi, 'id', '?') + ', erro=' + E.Message);
         end;
-      except
-        on E: Exception do
-          BBLogApi('ativa_cr1 verificar boleto registrado ERRO - cr1_id=' +
-            BBFieldStr(QApi, 'id', '?') + ', erro=' + E.Message);
+        QApi.Next;
       end;
-      QApi.Next;
     end;
   finally
     QApi.Free;
   end;
-
+ }
   with q_cr1 do
   begin
     Close;
@@ -8527,6 +8553,17 @@ begin
   ini_etiquetas := fm_definir_saldo_inicial.edSaldo.AsInteger;
   total_etiquetas := fm_definir_saldo_inicial.edPeso.AsInteger;
 
+    if fm_splash = nil then
+    Application.CreateForm(Tfm_splash, fm_splash);
+
+  fm_splash.ggProgress.MinValue := 0;
+  fm_splash.ggProgress.MaxValue := total_etiquetas;
+  fm_splash.ggProgress.Progress := 0;
+  fm_splash.lbStatus.Caption := 'Imprimindo Etiq. Transportadoras...';
+  fm_splash.Show;
+  fm_splash.Update;
+
+
   for i := ini_etiquetas to total_etiquetas do
   begin
     AssignFile(f, caminho_imp_cod_barras);
@@ -8584,7 +8621,13 @@ begin
 
     // Sleep(1000);
     CloseFile(f);
+
+    fm_splash.ggProgress.Progress := i;
+    fm_splash.Update;
+    Application.ProcessMessages;
   end;
+
+  fm_splash.Hide;
 end;
 
 
@@ -12182,6 +12225,8 @@ var
   VariacaoCarteira: Integer;
   LDataPagamento: TDateTime;
   LValorPago: Double;
+  LCefTestado: Boolean;
+  LCefIndisponivel: Boolean;
 begin
   Q := TFDQuery.Create(nil);
   try
@@ -12206,6 +12251,8 @@ begin
     Q.ParamByName('numdoc').AsInteger := StrToIntDef(Prnumdoc.Text, 0);
     Q.Open;
 
+    LCefTestado := False;
+    LCefIndisponivel := False;
     while not Q.Eof do
     begin
       Banco := BBOnlyNumbers(BBFieldStr(Q, 'nr_banco', ''));
@@ -12315,6 +12362,18 @@ begin
       end
       else if Banco = '104' then
       begin
+        if not LCefTestado then
+        begin
+          LCefIndisponivel := Un_CEF_Cobrancas_Api.CEFApiRetorna504(Q, CEFAmbienteApi, CEFLogApi);
+          LCefTestado := True;
+        end;
+        if LCefIndisponivel then
+        begin
+          // API CEF fora do ar (HTTP 504): pula este boleto Caixa
+          CEFLogApi('Registrar boleto CEF ignorado - API CEF HTTP 504, cr1_id=' + Q.FieldByName('id').AsString);
+          Q.Next;
+          Continue;
+        end;
         CodigoBeneficiarioCEF := CEFCodigoBeneficiarioApi(Q);
         NossoNumeroCEF := CEFMontarNossoNumeroApi(Q);
         if (CodigoBeneficiarioCEF <> '') and (NossoNumeroCEF <> '') and
@@ -12414,6 +12473,8 @@ var
   NumeroConvenio: Int64;
   LDataPagamento: TDateTime;
   LValorPago: Double;
+  LCefTestado: Boolean;
+  LCefIndisponivel: Boolean;
 begin
   Q := TFDQuery.Create(nil);
   try
@@ -12433,6 +12494,8 @@ begin
     Q.ParamByName('numdoc').AsInteger := StrToIntDef(Prnumdoc.Text, 0);
     Q.Open;
 
+    LCefTestado := False;
+    LCefIndisponivel := False;
     while not Q.Eof do
     begin
       Banco := BBOnlyNumbers(BBFieldStr(Q, 'nr_banco', ''));
@@ -12482,6 +12545,18 @@ begin
       end
       else if Banco = '104' then
       begin
+        if not LCefTestado then
+        begin
+          LCefIndisponivel := Un_CEF_Cobrancas_Api.CEFApiRetorna504(Q, CEFAmbienteApi, CEFLogApi);
+          LCefTestado := True;
+        end;
+        if LCefIndisponivel then
+        begin
+          // API CEF fora do ar (HTTP 504): pula este boleto Caixa
+          CEFLogApi('Baixar boleto CEF ignorado - API CEF HTTP 504, cr1_id=' + Q.FieldByName('id').AsString);
+          Q.Next;
+          Continue;
+        end;
         CodigoBeneficiarioCEF := CEFCodigoBeneficiarioApi(Q);
         NossoNumeroCEF := CEFMontarNossoNumeroApi(Q);
         if (CodigoBeneficiarioCEF <> '') and (NossoNumeroCEF <> '') and
@@ -14376,7 +14451,9 @@ begin
          '                  select sum(vc.preco_custo * vc.qtd)  '+#13+
          '                  from vendas2 as vc  '+#13+
          '                  where vc.numdoc = v.NUMDOC  '+#13+
-         '       ), V.TOT_LIQUIDO) as total_custo  '+#13+
+         '       ), V.TOT_LIQUIDO) as total_custo,  '+#13+
+         '       coalesce(ml.taxa_ml,0) taxa_ml, '+#13+
+         '       coalesce(ml.taxa_frete,0) taxa_frete '+#13+
          'from vendas1 v  '+#13+
          'inner join cliente c on (c.COD_CLIENTE = v.cod_cliente)  '+#13+
          'inner join CIDADES cd on (c.COD_CIDADE = cd.COD_CIDADE)  '+#13+
@@ -14388,6 +14465,7 @@ begin
          'left join grupo g on (g.COD_GRUPO = p.COD_GRUPO) '+#13+
          'INNER JOIN PRAZO PZ ON (PZ.ID = V.COD_PRAZO_PGTO) '+#13+
          'left outer join tbusu tl on tl.codusu = cast(v.USUARIO_LIBEROU_DESCONTO as integer)  '+#13+
+         'left outer join ml_pedido ml on ml.numdoc = v.numdoc '+#13+
          'where '+
          '  p.custo is not null and ' +
          '  p.custo > 0 and ' +
@@ -15062,14 +15140,12 @@ begin
   end;
 end;
 
-var
-  scrPainel: TScrollBox;
-
 procedure TFr_vendas_industria2.AjustaGradeItens(Sender: TObject);
 var
   alt, gh: Integer;
 begin
-  if not Assigned(scrPainel) then
+  // formulario sendo destruido: nao redimensiona mais nada
+  if (csDestroying in ComponentState) or not Assigned(scrPainel) then
     Exit;
   // a tela filha mantem o tamanho original: a grade e o painel dividem o espaco da aba;
   // o painel de produto rola dentro do scroll box
@@ -15834,11 +15910,6 @@ end;
 
 procedure TFr_vendas_industria2.MeqtdExit(Sender: TObject);
 begin
-  if (csDestroying in ComponentState) or
-     (not Assigned(ActiveControl)) or
-     SameText(ActiveControl.Name, 'btcan') then
-    Exit;
-
   if mmVendas2.State in [dsBrowse] then
     Exit;
 
@@ -16896,6 +16967,16 @@ begin
   else
     Exit;
 
+  if fm_splash = nil then
+    Application.CreateForm(Tfm_splash, fm_splash);
+
+  fm_splash.ggProgress.MinValue := 0;
+  fm_splash.ggProgress.MaxValue := total_etiquetas;
+  fm_splash.ggProgress.Progress := 0;
+  fm_splash.lbStatus.Caption := 'Imprimindo etiquetas...';
+  fm_splash.Show;
+  fm_splash.Update;
+
   for i := 1 to total_etiquetas do
   begin
     if peso > 0 then
@@ -16903,7 +16984,12 @@ begin
     else
       FMFUN.ImprimeEtiqueta(mmVendas2COD_PRODUTO.AsString, mmVendas2NOM_PRODUTO.AsString, zzqtd_embalagem.Text, zzunidade.Text, mmVendas2CODIGO_BARRAS.AsString, FRPRI.Tipo_Etiqueta, mostrar_unidade, mostrar_empresa);
     // sleep(1000);
+    fm_splash.ggProgress.Progress := i;
+    fm_splash.Update;
+    Application.ProcessMessages;
   end;
+
+  fm_splash.Hide;
 end;
 
 procedure TFr_vendas_industria2.PrMOTIVO_NFE_CANCEL_INTERNOButtonClick(Sender: TObject);

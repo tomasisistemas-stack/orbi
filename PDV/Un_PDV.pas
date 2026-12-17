@@ -80,6 +80,7 @@ type
       Shift: TShiftState);
     procedure edQuantidadeItemExit(Sender: TObject);
     procedure edPrecoItemExit(Sender: TObject);
+    procedure edDescontoItemKeyPress(Sender: TObject; var Key: Char);
     procedure edDescontoItemExit(Sender: TObject);
     procedure ConfirmarItemPendente;
     procedure edDescontoGeralChange(Sender: TObject);
@@ -273,11 +274,9 @@ procedure TFr_PDV.AjustaPaginaPDV(Sender: TObject);
 var
   lar, alt: Integer;
 begin
-  if not (Sender is TScrollBox) then
-    Exit;
   // layout de projeto 1280 x 760; acima disso a pagina acompanha a janela
-  lar := TScrollBox(Sender).ClientWidth;
-  alt := TScrollBox(Sender).ClientHeight;
+  lar := ClientWidth;
+  alt := ClientHeight;
   if lar < 1280 then
     lar := 1280;
   if alt < 760 then
@@ -290,27 +289,19 @@ begin
 end;
 
 procedure TFr_PDV.FormCreate(Sender: TObject);
-var
-  sbPagina: TScrollBox;
 begin
-  // a pagina do PDV rola dentro da tela filha, que mantem o tamanho original
-  sbPagina := TScrollBox.Create(Self);
-  sbPagina.Parent := Self;
-  sbPagina.Align := alClient;
-  sbPagina.BorderStyle := bsNone;
-  sbPagina.AutoScroll := True;
-  sbPagina.OnResize := AjustaPaginaPDV;
+  // o dfm deixa a tela maximizada: ao embutir, ela nao pode ficar maximizada
+  WindowState := wsNormal;
+  // altura de projeto: a tela embutida guarda este tamanho para a rolagem
+  ClientHeight := 760;
+  // a tela usa o formulario inteiro; a barra de rolagem externa (TTelaScroll) rola tudo
   pnCabecalho.Align := alNone;
-  pnCabecalho.Parent := sbPagina;
   pnEntrada.Align := alNone;
-  pnEntrada.Parent := sbPagina;
   pnItens.Align := alNone;
-  pnItens.Parent := sbPagina;
   pnResumo.Align := alNone;
-  pnResumo.Parent := sbPagina;
   pnRodape.Align := alNone;
-  pnRodape.Parent := sbPagina;
-  AjustaPaginaPDV(sbPagina);
+  OnResize := AjustaPaginaPDV;
+  AjustaPaginaPDV(Self);
   FNFCe := nil;
   FNumDoc := '';
   FFaturado := False;
@@ -418,6 +409,21 @@ begin
       Exit;
     end;
 
+    if ActiveControl = edDescontoItem then
+    begin
+      Key := #0;
+      if edCodigoBarras.CanFocus then
+        edCodigoBarras.SetFocus;
+      Exit;
+    end;
+
+    { Estes campos possuem tratamento proprio para o Enter. }
+    if (ActiveControl = edCodigoBarras) or
+       (ActiveControl = edDescontoItem) or
+       (ActiveControl = Prcod_fop) or
+       (ActiveControl = Prcod_prazo_pgto) then
+      Exit;
+
     if Assigned(ActiveControl) and (ActiveControl is TWinControl) then
     begin
       { Reenvia um Tab pela fila de mensagens, igual ao Tab do teclado, para
@@ -440,6 +446,14 @@ begin
       PrepararEdicaoCodigo(Trim(edCodigoBarras.Text));
     end;
   end;
+end;
+
+procedure TFr_PDV.edDescontoItemKeyPress(Sender: TObject; var Key: Char);
+begin
+  if Key <> #13 then
+    Exit;
+  Key := #0;
+  ConfirmarItemPendente;
 end;
 
 procedure TFr_PDV.ConfirmarItemPendente;
@@ -478,7 +492,10 @@ begin
   if not ValidarDescontoItem(Desconto) then
     Exit;
   AtualizarTotalItemEdicao;
-  ConfirmarItemPendente;
+  { Tab no campo de desconto tambem confirma o item pendente. Shift+Tab apenas volta. }
+  if (Trim(FPendenteCodigoProduto) <> '') and
+     ((GetAsyncKeyState(VK_SHIFT) and $8000) = 0) then
+    ConfirmarItemPendente;
 end;
 
 procedure TFr_PDV.PrepararEdicaoCodigo(const ACodigo: string);

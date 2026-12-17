@@ -13,7 +13,8 @@ uses
   ComObj,
   EncdDecd,
   IdURI,
-  Un_BB_Cobrancas;
+  Un_BB_Cobrancas,
+  Un_Api_Log;
 
 type
   TBBApiAmbiente = (bbSandbox, bbHomologacao, bbProducao);
@@ -270,7 +271,13 @@ begin
   Convenio := BBBBOnlyNumbers(BBBBFieldStr(ADataSet, 'convenio', ''));
   Titulo := BBBBFieldStr(ADataSet, 'titulo', '');
   Sequencia := BBBBFieldStr(ADataSet, 'sequencia', '');
-  NossoNumero := BBBBMontaNossoNumero(BBBBRightStr(Titulo, 10) + BBBBLeftPadDigits(Sequencia, 1));
+  // Parcelas 1 a 9 mantem o formato original (1 digito).
+  // A partir da 10, usa 2 digitos: antes, 10, 11 e 12 viravam 0, 1 e 2 e
+  // colidiam com as parcelas 1 e 2 do mesmo titulo.
+  if StrToIntDef(BBBBOnlyNumbers(Sequencia), 0) < 10 then
+    NossoNumero := BBBBMontaNossoNumero(BBBBRightStr(Titulo, 10) + BBBBLeftPadDigits(Sequencia, 1))
+  else
+    NossoNumero := BBBBMontaNossoNumero(BBBBRightStr(Titulo, 8) + BBBBLeftPadDigits(Sequencia, 2));
 
   if Length(Convenio) = 7 then
     Result := BBBBLeftPadDigits(Convenio, 7) + NossoNumero.PadLeft(10, '0')
@@ -780,8 +787,10 @@ procedure TBBApiCobrancas.ExecuteRequest(const AMethod, AEndpoint, ABody: string
 var
   Http: OleVariant;
   ComInit: Integer;
+  T0: Cardinal;
 begin
   ComInit := BeginComThread;
+  T0 := ApiLogTickCount;
   try
     Http := CreateOleObject('WinHttp.WinHttpRequest.5.1');
     ConfigureWinHttpSecureProtocols(Http);
@@ -793,14 +802,32 @@ begin
       Http.SetRequestHeader('Content-Type', 'application/json');
     Http.SetTimeouts(FTimeoutConexao, FTimeoutConexao, FTimeoutEnvio, FTimeoutRecebimento);
 
-    if Trim(ABody) <> '' then
-      Http.Send(ABody)
-    else
-      Http.Send(EmptyParam);
+    try
+      if Trim(ABody) <> '' then
+        Http.Send(ABody)
+      else
+        Http.Send(EmptyParam);
+    except
+      on E: Exception do
+      begin
+        LogApiCobranca('BB', BBBBAmbienteNome(FAmbiente), AMethod, AEndpoint, 0,
+          ApiLogTickCount - T0, 'ERRO_CONEXAO', E.Message);
+        raise;
+      end;
+    end;
 
     ARetorno.StatusCode := Integer(Http.Status);
     ARetorno.StatusText := VarToStr(Http.StatusText);
     ARetorno.ResponseText := VarToStr(Http.ResponseText);
+
+    // Resposta de sucesso nao e gravada (pode conter dados do pagador).
+    if (ARetorno.StatusCode < 200) or (ARetorno.StatusCode > 299) then
+      LogApiCobranca('BB', BBBBAmbienteNome(FAmbiente), AMethod, AEndpoint,
+        ARetorno.StatusCode, ApiLogTickCount - T0, ApiLogResultado(ARetorno.StatusCode),
+        ARetorno.ResponseText)
+    else
+      LogApiCobranca('BB', BBBBAmbienteNome(FAmbiente), AMethod, AEndpoint,
+        ARetorno.StatusCode, ApiLogTickCount - T0, ApiLogResultado(ARetorno.StatusCode), '');
 
     if (ARetorno.StatusCode < 200) or (ARetorno.StatusCode > 299) then
       raise TBBApiException.Create(ARetorno.StatusCode, ARetorno.StatusText, ARetorno.ResponseText);
@@ -826,7 +853,9 @@ var
   Http: OleVariant;
   Body: string;
   ComInit: Integer;
+  T0: Cardinal;
 begin
+  T0 := ApiLogTickCount;
   Body := 'grant_type=client_credentials';
   if Trim(AScope) <> '' then
     Body := Body + '&scope=' + TIdURI.ParamsEncode(AScope);
@@ -841,6 +870,15 @@ begin
     Http.SetRequestHeader('Authorization', 'Basic ' + BasicAuthValue(AClientId, AClientSecret));
     Http.SetTimeouts(FTimeoutConexao, FTimeoutConexao, FTimeoutEnvio, FTimeoutRecebimento);
     Http.Send(Body);
+
+    // Token nunca e gravado; apenas status e tempo.
+    if (Integer(Http.Status) < 200) or (Integer(Http.Status) > 299) then
+      LogApiCobranca('BB', BBBBAmbienteNome(FAmbiente), 'POST', 'oauth/token',
+        Integer(Http.Status), ApiLogTickCount - T0, ApiLogResultado(Integer(Http.Status)),
+        VarToStr(Http.ResponseText))
+    else
+      LogApiCobranca('BB', BBBBAmbienteNome(FAmbiente), 'POST', 'oauth/token',
+        Integer(Http.Status), ApiLogTickCount - T0, ApiLogResultado(Integer(Http.Status)), '');
 
     if (Integer(Http.Status) < 200) or (Integer(Http.Status) > 299) then
       raise TBBApiException.Create(Integer(Http.Status), VarToStr(Http.StatusText), VarToStr(Http.ResponseText));

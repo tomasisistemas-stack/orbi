@@ -7459,7 +7459,9 @@ object Dm: TDm
       '                  select sum(vc.preco_custo * vc.qtd)'
       '                  from vendas2 as vc'
       '                  where vc.numdoc = v.NUMDOC'
-      '       ), V.TOT_LIQUIDO) as total_custo'
+      '       ), V.TOT_LIQUIDO) as total_custo,'
+      '       coalesce(ml.taxa_ml,0) taxa_ml,'
+      '       coalesce(ml.taxa_frete,0) taxa_frete'
       'from vendas1 v'
       '     inner join cliente c on (c.COD_CLIENTE = v.cod_cliente)'
       '     inner join CIDADES cd on (c.COD_CIDADE = cd.COD_CIDADE)'
@@ -7473,6 +7475,7 @@ object Dm: TDm
       
         '     left outer join tbusu tl on tl.codusu = cast(v.USUARIO_LIBE' +
         'ROU_DESCONTO as integer)'
+      '     left outer join ml_pedido ml on ml.numdoc = v.numdoc'
       'where v.consignacao <> '#39'1'#39' and'
       '      p.custo is not null and'
       '      p.custo > 0 and'
@@ -7855,6 +7858,22 @@ object Dm: TDm
       FieldName = 'perc_comissao'
       Origin = 'perc_comissao'
     end
+    object q_venda_espelhotaxa_ml: TFMTBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'taxa_ml'
+      Origin = 'taxa_ml'
+      ReadOnly = True
+      Precision = 64
+      Size = 0
+    end
+    object q_venda_espelhotaxa_frete: TFMTBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'taxa_frete'
+      Origin = 'taxa_frete'
+      ReadOnly = True
+      Precision = 64
+      Size = 0
+    end
   end
   object ds_venda_espelho: TDataSource
     DataSet = q_venda_espelho
@@ -7913,17 +7932,18 @@ object Dm: TDm
       'subtotal_rateado=SUBTOTAL_RATEADO'
       'vlr_comissao_rateado=VLR_COMISSAO_RATEADO'
       'faturado=FATURADO'
-      'promocao=PROMOCAO'
       'volume=VOLUME'
+      'promocao=PROMOCAO'
       'tipo=TIPO'
       'supervisao=SUPERVISAO'
-      'perc_comissao=PERC_COMISSAO'
-      'perc_comissao_antiga=PERC_COMISSAO_ANTIGA'
+      'supervisor=SUPERVISOR'
+      'contido=CONTIDO'
       'usuario_liberou_desconto=USUARIO_LIBEROU_DESCONTO'
       'motivo_liberacao_desconto=MOTIVO_LIBERACAO_DESCONTO'
       'total_custo=TOTAL_CUSTO'
-      'supervisor=SUPERVISOR'
-      'contido=CONTIDO')
+      'perc_comissao=PERC_COMISSAO'
+      'taxa_ml=taxa_ml'
+      'taxa_frete=taxa_frete')
     DataSet = q_venda_espelho
     BCDToCurrency = False
     Left = 736

@@ -1043,8 +1043,8 @@ object Fr_contas_receber: TFr_contas_receber
           SkinData.SkinSection = 'BUTTON'
         end
         object btok: TsBitBtn
-          Left = 146
-          Top = -1
+          Left = 153
+          Top = 3
           Width = 75
           Height = 43
           Glyph.Data = {
@@ -1218,7 +1218,7 @@ object Fr_contas_receber: TFr_contas_receber
         end
         object Bt_imp_cop: TsBitBtn
           Left = 396
-          Top = -1
+          Top = 3
           Width = 139
           Height = 43
           Glyph.Data = {
@@ -4595,22 +4595,82 @@ object Fr_contas_receber: TFr_contas_receber
   object mmContasPagar: TRxMemoryData
     FieldDefs = <
       item
-        Name = 'Num_Doc'
+        Name = 'ID'
         DataType = ftInteger
       end
       item
-        Name = 'Data_Saida'
-        DataType = ftDateTime
+        Name = 'TITULO'
+        DataType = ftString
+        Size = 20
       end
       item
-        Name = 'Cliente'
+        Name = 'NR_DOCUMENTO'
+        DataType = ftInteger
+      end
+      item
+        Name = 'SEQUENCIA'
+        DataType = ftInteger
+      end
+      item
+        Name = 'RAZAO_SOCIAL'
         DataType = ftString
         Size = 100
       end
       item
-        Name = 'Chave_NFE'
+        Name = 'HISTORICO'
         DataType = ftString
-        Size = 44
+        Size = 500
+      end
+      item
+        Name = 'DTAVEN'
+        DataType = ftDate
+      end
+      item
+        Name = 'DTAPAG'
+        DataType = ftDate
+      end
+      item
+        Name = 'TOTAL_PEDIDO'
+        DataType = ftCurrency
+      end
+      item
+        Name = 'VALOR'
+        DataType = ftCurrency
+      end
+      item
+        Name = 'VALOR_PAGO'
+        DataType = ftCurrency
+      end
+      item
+        Name = 'VALOR_CORRIGIDO'
+        DataType = ftCurrency
+      end
+      item
+        Name = 'NOM_FOP'
+        DataType = ftString
+        Size = 100
+      end
+      item
+        Name = 'EXTRATO'
+        DataType = ftInteger
+      end
+      item
+        Name = 'Check'
+        DataType = ftBoolean
+      end
+      item
+        Name = 'DESCONTADA'
+        DataType = ftString
+        Size = 1
+      end
+      item
+        Name = 'CONTA'
+        DataType = ftString
+        Size = 100
+      end
+      item
+        Name = 'BOLETO_REGISTRADO'
+        DataType = ftBoolean
       end>
     Left = 360
     Top = 208
@@ -7715,7 +7775,7 @@ object Fr_contas_receber: TFr_contas_receber
     Left = 152
     Top = 160
     Bitmap = {
-      494C01010100E809E80910001000FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
+      494C01010100EC09EC0910001000FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000400000001000000001002000000000000010
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000

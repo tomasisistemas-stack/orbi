@@ -892,9 +892,11 @@ procedure TFr_Empresa.sbBuscaCertClick(Sender: TObject);
 begin
   try
     ACBrNFe1.SSL.SelecionarCertificado;
-  finally
     PrSERIE_CERTIFICADO.Text := ACBrNFe1.SSL.CertNumeroSerie;
     PrCERTIFICADO_VCTO.Date  := ACBrNFe1.SSL.CertDataVenc;
+  except
+    on E: Exception do
+      dao.msg('Nao foi possivel selecionar o certificado digital. Verifique se o certificado esta instalado ou informe o arquivo PFX.' + #13 + E.Message);
   end;
 
 end;

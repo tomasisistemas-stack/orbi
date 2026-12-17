@@ -711,6 +711,16 @@ begin
 
 end;
 
+function SoDigitosLoc(const AValor: string): string;
+var
+  i: Integer;
+begin
+  Result := '';
+  for i := 1 to Length(AValor) do
+    if AValor[i] in ['0'..'9'] then
+      Result := Result + AValor[i];
+end;
+
 procedure TFr_localizar.loc_Cliente(valor: string);
 var
   i: Integer;
@@ -743,7 +753,8 @@ begin
   end
   else if CBcampos.Text = 'CNPJ' then
   begin
-    cmd := cmd + ' and cnpj = ' + QuotedStr(valor);
+    cmd := cmd + ' and regexp_replace(coalesce(cnpj, ''''), ''[^0-9]'', '''', ''g'') = ' +
+      QuotedStr(SoDigitosLoc(valor));
 
     with Qu_localizar do
     begin
@@ -756,7 +767,8 @@ begin
   end
   else if CBcampos.Text = 'CPF' then
   begin
-    cmd := cmd + ' and cpf = ' + QuotedStr(valor);
+    cmd := cmd + ' and regexp_replace(coalesce(cpf, ''''), ''[^0-9]'', '''', ''g'') = ' +
+      QuotedStr(SoDigitosLoc(valor));
 
     with Qu_localizar do
     begin
@@ -1606,7 +1618,7 @@ begin
   end
   else if chamou_form = 'fr_produto' then
   begin
-    if not Qu_localizar.IsEmpty then
+    if Assigned(Fr_produtos) and (not Qu_localizar.IsEmpty) then
     begin
       Fr_produtos.ativa_produto(mmLocalizar.fieldbyname('cod_produto')
         .AsString, true);
@@ -1633,7 +1645,7 @@ begin
   end
   else if chamou_form = 'fr_produto_grupo' then
   begin
-    if not Qu_localizar.IsEmpty then
+    if Assigned(Fr_produtos) and (not Qu_localizar.IsEmpty) then
     begin
       Fr_produtos.Prcod_grupo.Text := mmLocalizar.fieldbyname
         ('cod_grupo').AsString;
@@ -3846,6 +3858,17 @@ begin
       Fr_vendas_industria2.Prcod_prazo_pgto.Text :=
         mmLocalizar.fieldbyname('id').AsString;
       Fr_vendas_industria2.Lbprazo_pgto.caption :=
+        mmLocalizar.fieldbyname('prazo').AsString;
+    end;
+    close;
+  end
+  else if chamou_form = 'fr_entrada_prazo' then
+  begin
+    if not Qu_localizar.IsEmpty then
+    begin
+      Fr_entrada.Prcod_prazo_pgto.Text :=
+        mmLocalizar.fieldbyname('id').AsString;
+      Fr_entrada.Lbprazo_pgto.caption :=
         mmLocalizar.fieldbyname('prazo').AsString;
     end;
     close;
@@ -7615,7 +7638,8 @@ begin
 
   if CBcampos.Text = 'NCM' then
   begin
-    cmd := cmd + 'where codigo like ' + QuotedStr('%' + valor + '%') +
+    // ignora os pontos da mascara (9999.99.99) no campo e no valor digitado
+    cmd := cmd + 'where replace(codigo, ''.'', '''') like ' + QuotedStr('%' + StringReplace(valor, '.', '', [rfReplaceAll]) + '%') +
       ' order by codigo';
     with Qu_localizar do
     begin

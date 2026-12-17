@@ -21,7 +21,7 @@ uses
     AdvObj, RxToolEdit, FireDAC.Stan.Intf,
   FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
   FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt,
-  FireDAC.Comp.DataSet, FireDAC.Comp.Client;
+  FireDAC.Comp.DataSet, FireDAC.Comp.Client, sDBCalcEdit;
 
 type
   TFr_entrada = class(TForm)
@@ -35,10 +35,8 @@ type
     Lbnom_cod_fiscal: tsLabel;
     Prcod_fiscal: TsComboEdit;
     Gbcp1: TsGroupBox;
-    Label8: tsLabel;
     Label9: tsLabel;
     Lbnom_fop: tsLabel;
-    PrQtd_parcelas: TsCurrencyEdit;
     Prcod_fop: TsComboEdit;
     GroupBox4: TsGroupBox;
     Label12: tsLabel;
@@ -52,14 +50,14 @@ type
     Label15: tsLabel;
     Emcod_produto: TRxDBComboEdit;
     Lbnom_produto: tsLabel;
-    Emqtd_entrada: TDBEdit;
+    Emqtd_entrada: TsDBCalcEdit;
     Label17: tsLabel;
-    Emcusto: TDBEdit;
+    Emcusto: TsDBCalcEdit;
     Label18: tsLabel;
-    EmIcms: TDBEdit;
+    EmIcms: TsDBCalcEdit;
     Label19: tsLabel;
     Label20: tsLabel;
-    Emsub_total: TDBEdit;
+    Emsub_total: TsDBCalcEdit;
     q_entrada2: TFDQuery;
     q_entrada1: TFDQuery;
     TabSheet3: TsTabSheet;
@@ -83,7 +81,7 @@ type
     LbNom_transportadora: tsLabel;
     Label16: tsLabel;
     Prfrete_separado: tscheckbox;
-    EmCusto_final: TDBEdit;
+    EmCusto_final: TsDBCalcEdit;
     Label21: tsLabel;
     paAtributo: tsPanel;
     Emid_cor: TRxDBComboEdit;
@@ -113,8 +111,6 @@ type
     RomaneiodeTransfernciadeMercadoria1: TMenuItem;
     Prtot_itens: TsCurrencyEdit;
     Label26: tsLabel;
-    zzPreco_venda_atualizar: TsCurrencyEdit;
-    Label31: tsLabel;
     ImprimirEtiquetaUnitria1: TMenuItem;
     EspelhodeNotacomPreodeCustoeVenda1: TMenuItem;
     ransferirMercadoriasparaLojaDestino1: TMenuItem;
@@ -152,7 +148,7 @@ type
     Prcod_cliente: TsComboEdit;
     Lbnom_cliente: tsLabel;
     Label39: tsLabel;
-    EmVolume: TDBEdit;
+    EmVolume: TsDBCalcEdit;
     mmEntradas2: TRxMemoryData;
     dsEntradas2: TDataSource;
     mmEntradas2ID: TIntegerField;
@@ -186,18 +182,19 @@ type
     Panel4: tsPanel;
     Gbanalise_custo: TsGroupBox;
     Label40: tsLabel;
-    emCustoPro: TDBEdit;
+    emCustoPro: TsDBCalcEdit;
     Label41: tsLabel;
-    emImpostosPro: TDBEdit;
+    emImpostosPro: TsDBCalcEdit;
     Label42: tsLabel;
-    emIPIPro: TDBEdit;
+    emIPIPro: TsDBCalcEdit;
     Label43: tsLabel;
-    emGeralPro: TDBEdit;
+    emGeralPro: TsDBCalcEdit;
     mmEntradas2CUSTO_PRO: TFloatField;
     mmEntradas2IMPOSTO_PRO: TCurrencyField;
     mmEntradas2IPI_PRO: TCurrencyField;
     mmEntradas2GERAL_PRO: TCurrencyField;
     mmEntradas2IMAGEM_PRO: TBlobField;
+    mmEntradas2ipi_item: TFloatField;
     btGrafico: TsSpeedButton;
     q_foto: TFDQuery;
     Foto: TImage;
@@ -209,7 +206,6 @@ type
     mmEntradas2ID_VEICULO: TIntegerField;
     mmEntradas2HODOMETRO: TIntegerField;
     PrTIPO_NF: tscheckbox;
-    sbParc: TsSpeedButton;
     sDBGrid1: Tdbgrid;
     GroupBox8: TsGroupBox;
     sLabel1: tsLabel;
@@ -262,6 +258,12 @@ type
     q_fotoqtd_total: TFMTBCDField;
     q_fotoqtd_embalagem: TBCDField;
     q_fotounidade: TStringField;
+    mmEntradas2vlr_ipi_item: TCurrencyField;
+    zzPreco_venda_atualizar: TsCurrencyEdit;
+    sLabel8: TsLabel;
+    sLabel9: TsLabel;
+    Prcod_prazo_pgto: TsComboEdit;
+    Lbprazo_pgto: TsLabel;
     procedure BtAltClick(Sender: TObject);
     procedure BtCanClick(Sender: TObject);
     procedure BtExcClick(Sender: TObject);
@@ -363,9 +365,6 @@ type
     procedure Emqtd_entradaKeyPress(Sender: TObject; var Key: Char);
     procedure EmcustoKeyPress(Sender: TObject; var Key: Char);
     procedure EmCusto_finalKeyPress(Sender: TObject; var Key: Char);
-    procedure EmIcmsKeyPress(Sender: TObject; var Key: Char);
-    procedure Emsub_totalKeyPress(Sender: TObject; var Key: Char);
-    procedure PrQtd_parcelasEnter(Sender: TObject);
     procedure EmID_VEICULOExit(Sender: TObject);
     procedure EmID_VEICULOButtonClick(Sender: TObject);
     procedure Emcod_produtoKeyDown(Sender: TObject; var Key: Word;
@@ -380,6 +379,9 @@ type
     procedure Prvalor_icms_substExit(Sender: TObject);
     procedure Prtotal_ipiExit(Sender: TObject);
     procedure PrDescontoExit(Sender: TObject);
+    procedure emipi_itemExit(Sender: TObject);
+    procedure Prcod_prazo_pgtoExit(Sender: TObject);
+    procedure Prcod_prazo_pgtoButtonClick(Sender: TObject);
   private
     procedure habilitaCamposAreaAtuacao(CodAtuacao: string);
     procedure CarregaFoto(produto: string);
@@ -388,6 +390,8 @@ type
     procedure AtualizaTotais;
     procedure SomaValorTotal;
     procedure CalculoDesconto;
+    procedure CalcularImpostosItem;
+    procedure AtualizarItem;
     { Private declarations }
   public
     { Public declarations }
@@ -475,7 +479,7 @@ implementation
 
 uses Un_dao, UnPri, Un_localizar, UnFun, Math,
   Un_dm, UnSenha_especial, Un_Fornecedor, Un_Transportadora,
-  Un_produto_fornecedor, Un_produto_fornecedor_unidade;
+  Un_produto_fornecedor, Un_produto_fornecedor_unidade, Un_produto;
 
 {$R *.dfm}
 
@@ -734,12 +738,12 @@ begin
     if (Prcod_fiscal.Text = '1102') or (Prcod_fiscal.Text = '2102') or
       (Prcod_fiscal.Text = '1900') or (Prcod_fiscal.Text = '2900') then
     begin
-      if (trim(PrQtd_parcelas.Text) = '0') or (trim(PrQtd_parcelas.Text) = '')
+      if (trim(Prcod_prazo_pgto.Text) = '')
       then
       begin
-        dao.msg('O campo Qtd Parcelas não pode ficar em vazio ou zero!');
+        dao.msg('O campo Prazo de Pagamento não pode ficar em vazio ou zero!');
         PcEntrada.ActivePageIndex := 0;
-        PrQtd_parcelas.SetFocus;
+        Prcod_prazo_pgto.SetFocus;
         Exit;
       end;
       if (trim(Prcod_fop.Text) = '') then
@@ -817,18 +821,20 @@ begin
           hodometro := mmEntradas2HODOMETRO.AsString;
 
         sql_entrada2 :=
-          ' INSERT INTO ENTRADA2 (NR_DOCUMENTO, COD_FORNECEDOR, COD_PRODUTO, QTD_ENTRADA, CUSTO, ICMS, VALOR_ICMS, SUB_TOTAL, CUSTO_FINAL, VOLUME, ID_VEICULO, HODOMETRO) '
+          ' INSERT INTO ENTRADA2 (NR_DOCUMENTO, COD_FORNECEDOR, COD_PRODUTO, QTD_ENTRADA, CUSTO, ICMS, VALOR_ICMS, SUB_TOTAL, CUSTO_FINAL, VOLUME, ID_VEICULO, HODOMETRO, IPI_ITEM, VLR_IPI_ITEM) '
           + ' VALUES ( ' + PrNr_documento.Text + ', ' + Prcod_fornecedor.Text +
-          ', ' + mmEntradas2COD_PRODUTO.AsString + ', ' +
-          Fmfun.BuscaTroca(mmEntradas2QTD_ENTRADA.AsString, ',', '.') + ', ' +
-          Fmfun.BuscaTroca(mmEntradas2CUSTO.AsString, ',', '.') + ', ' +
-          Fmfun.BuscaTroca(mmEntradas2ICMS.AsString, ',', '.') + ', ' +
-          Fmfun.BuscaTroca(mmEntradas2VALOR_ICMS.AsString, ',', '.') + ', ' +
-          Fmfun.BuscaTroca(mmEntradas2SUB_TOTAL.AsString, ',', '.') + ', ' +
-          Fmfun.BuscaTroca(mmEntradas2CUSTO_FINAL.AsString, ',', '.') + ', ' +
-          Fmfun.BuscaTroca(mmEntradas2VOLUME.AsString, ',', '.') + ', ' +
+          ', ' + IntToStr(mmEntradas2COD_PRODUTO.AsInteger) + ', ' +
+          Fmfun.BuscaTroca(FloatToStr(mmEntradas2QTD_ENTRADA.AsFloat), ',', '.') + ', ' +
+          Fmfun.BuscaTroca(FloatToStr(mmEntradas2CUSTO.AsFloat), ',', '.') + ', ' +
+          Fmfun.BuscaTroca(FloatToStr(mmEntradas2ICMS.AsFloat), ',', '.') + ', ' +
+          Fmfun.BuscaTroca(FloatToStr(mmEntradas2VALOR_ICMS.AsFloat), ',', '.') + ', ' +
+          Fmfun.BuscaTroca(FloatToStr(mmEntradas2SUB_TOTAL.AsFloat), ',', '.') + ', ' +
+          Fmfun.BuscaTroca(FloatToStr(mmEntradas2CUSTO_FINAL.AsFloat), ',', '.') + ', ' +
+          Fmfun.BuscaTroca(FloatToStr(mmEntradas2VOLUME.AsFloat), ',', '.') + ', ' +
           Fmfun.BuscaTroca(id_veiculo, ',', '.') + ', ' +
-          Fmfun.BuscaTroca(hodometro, ',', '.') + ')';
+          Fmfun.BuscaTroca(hodometro, ',', '.') + ', ' +
+          Fmfun.BuscaTroca(FloatToStr(mmEntradas2ipi_item.AsFloat), ',', '.') + ', ' +
+          Fmfun.BuscaTroca(FloatToStr(mmEntradas2vlr_ipi_item.AsFloat), ',', '.') + ')';
         dao.Execsql(sql_entrada2);
 
         ReativaProduto(mmEntradas2COD_PRODUTO.AsString);
@@ -955,9 +961,8 @@ end;
 
 procedure TFr_entrada.CalculoDesconto;
 begin
-  if Prvalor_icms_subst.Value > 0 then
-    Prvl_total.Value := (Prtotal_mercadorias.Value + Prvalor_icms_subst.Value +
-      Prtotal_ipi.Value) - PrDesconto.Value;
+  Prvl_total.Value := Prtotal_mercadorias.Value + Prvalor_icms_subst.Value +
+    Prtotal_ipi.Value + Prvl_outros.Value - PrDesconto.Value;
 end;
 
 procedure TFr_entrada.ReativaProduto(produto: string);
@@ -1116,7 +1121,7 @@ end;
 
 procedure TFr_entrada.BtNovEmClick(Sender: TObject);
 begin
-  try
+//  try
     { if (Prcod_fiscal.Text = '1102') or (Prcod_fiscal.text = '2102') or
       (Prcod_fiscal.text = '5918') or (Prcod_fiscal.text = '6918') then
       if (Prtotal_mercadorias.Value = 0) then
@@ -1178,9 +1183,9 @@ begin
     BtexcEm.Enabled := false;
     GbProduto.Enabled := false;
 
-  except
+{  except
 
-  end;
+  end;}
 
 end;
 
@@ -1294,8 +1299,7 @@ begin
     // zzPreco_venda_atualizar.ReadOnly:= true;
 
     // recalcular o sub_total
-    mmEntradas2SUB_TOTAL.Value := mmEntradas2CUSTO.Value *
-      mmEntradas2QTD_ENTRADA.Value;
+    mmEntradas2SUB_TOTAL.Value := (mmEntradas2CUSTO.Value * mmEntradas2QTD_ENTRADA.Value) + mmEntradas2vlr_ipi_item.Value;
     if mmEntradas2ICMS.IsNull then
       mmEntradas2ICMS.Value := 0;
     if mmEntradas2VALOR_ICMS.IsNull then
@@ -2101,7 +2105,8 @@ begin
       if dados_produto(copy(Emcod_produto.Text, 1, 4)) = false then
       begin
         showmessage('Produto inexistente ou desativado!');
-        Emcod_produto.SetFocus;
+        if Emcod_produto.CanFocus then
+          Emcod_produto.SetFocus;
         Exit;
       end;
     end
@@ -2110,7 +2115,8 @@ begin
       if dados_produto(Emcod_produto.Text) = false then
       begin
         showmessage('Produto inexistente ou desativado!');
-        Emcod_produto.SetFocus;
+        if Emcod_produto.CanFocus then
+          Emcod_produto.SetFocus;
         Exit;
       end;
     end;
@@ -2297,6 +2303,81 @@ begin
   end;
 end;
 
+procedure TFr_entrada.Prcod_prazo_pgtoButtonClick(Sender: TObject);
+var
+  Campos_combo: array of string;
+  i: integer;
+  valor_combo: string;
+  // variavel para armazenar o valor antigo de chamou_form e chamou_pesquisa
+  chamou_form_old, chamou_pesquisa_old: string;
+begin
+  if Assigned(Fr_localizar) and Fr_localizar.Visible then
+    Fr_localizar := nil; // ja esta aberto (chamada aninhada): cria nova instancia
+  if not Assigned(Fr_localizar) then
+  Application.CreateForm(TFr_localizar, Fr_localizar);
+
+  // guardar os valores antigos
+  chamou_form_old := chamou_form;
+  chamou_pesquisa_old := chamou_pesquisa;
+
+  Fr_localizar.Caption := 'Localizar Forma de Pagamento';
+  chamou_pesquisa := 'fr_prazo';
+  chamou_form := 'fr_entrada_prazo';
+  chamou_cadastro := 'fr_prazo';
+
+  Fr_localizar.BT_cadastro.Caption := 'Cadastro de' + #13 + 'prazo';
+  Fr_localizar.BT_cadastro.Visible := true;
+
+  SetLength(Campos_combo, 2);
+  Campos_combo[0] := 'Código';
+  Campos_combo[1] := 'Descrição';
+
+  for i := 0 to 1 do
+  begin
+    valor_combo := Campos_combo[i];
+    Fr_localizar.CBcampos.Items.Add(Campos_combo[i]);
+  end;
+  Fr_localizar.CBcampos.ItemIndex := 1;
+  Fr_localizar.loc_prazo_pagamento('');
+  Fr_localizar.ShowModal;
+  if Assigned(Fr_localizar) then
+  begin
+    Fr_localizar.Free;
+    Fr_localizar := nil;
+  end;
+
+  chamou_form := chamou_form_old;
+  chamou_pesquisa := chamou_pesquisa_old;
+end;
+
+procedure TFr_entrada.Prcod_prazo_pgtoExit(Sender: TObject);
+begin
+  if trim(Prcod_prazo_pgto.Text) = '' then
+    Lbprazo_pgto.Caption := '...';
+
+  if Prcod_prazo_pgto.Text <> '' then
+  begin
+    if (not FMFUN.verificaNumerico(Prcod_prazo_pgto.Text)) and (length(Prcod_prazo_pgto.Text) > 0) then
+    begin
+      showmessage('Dado tem que ser sempre Numérico!');
+      Prcod_prazo_pgto.SetFocus;
+      Exit;
+    end;
+
+    dao.Geral2('select p.prazo from prazo p where p.id = ' + QuotedStr(Prcod_prazo_pgto.Text));
+
+    if dao.q2.RecordCount > 0 then
+      Lbprazo_pgto.Caption := dao.q2.fieldbyname('prazo').AsString
+    else
+    begin
+      dao.msg('Registro não Encontrado ou não Ativo!');
+      Prcod_prazo_pgto.Text := '';
+      Prcod_prazo_pgto.SetFocus;
+      Exit;
+    end;
+  end;
+end;
+
 procedure TFr_entrada.Probs_nota3KeyPress(Sender: TObject; var Key: Char);
 begin
   if Key = #13 then
@@ -2353,6 +2434,11 @@ begin
 
     if not q_entrada2.fieldbyname('ipi').IsNull then
       mmEntradas2IPI_PRO.Value := q_entrada2.fieldbyname('IPI').Value;
+
+    if not q_entrada2.fieldbyname('IPI_ITEM').IsNull then
+      mmEntradas2ipi_item.Value := q_entrada2.fieldbyname('IPI_ITEM').Value;
+    if not q_entrada2.fieldbyname('VLR_IPI_ITEM').IsNull then
+      mmEntradas2vlr_ipi_item.Value := q_entrada2.fieldbyname('VLR_IPI_ITEM').Value;
 
     if not q_entrada2.fieldbyname('impostos').IsNull then
       mmEntradas2IMPOSTO_PRO.Value := q_entrada2.fieldbyname('IMPOSTOS').Value;
@@ -2478,23 +2564,13 @@ procedure TFr_entrada.EmcustoExit(Sender: TObject);
 begin
 
   if (BtNovEm.Enabled = false) or (BtAltEm.Enabled = false) then
-    mmEntradas2SUB_TOTAL.Value := mmEntradas2CUSTO.Value *
-      mmEntradas2QTD_ENTRADA.Value;
+    mmEntradas2SUB_TOTAL.Value := (mmEntradas2CUSTO.Value * mmEntradas2QTD_ENTRADA.Value) + mmEntradas2vlr_ipi_item.Value;
 
 end;
 
 procedure TFr_entrada.EmIcmsExit(Sender: TObject);
-var
-  vl_icms, sub_total: real;
 begin
-  if (BtNovEm.Enabled = false) or (BtAltEm.Enabled = false) then
-  begin
-    vl_icms := mmEntradas2SUB_TOTAL.Value * (mmEntradas2ICMS.Value / 100);
-    sub_total := mmEntradas2SUB_TOTAL.Value;
-    mmEntradas2VALOR_ICMS.Value := vl_icms;
-    mmEntradas2SUB_TOTAL.Value := 0;
-    mmEntradas2SUB_TOTAL.Value := sub_total + vl_icms;
-  end;
+  CalcularImpostosItem;
 end;
 
 procedure TFr_entrada.scroll_sgpro;
@@ -2533,6 +2609,9 @@ end;
 
 procedure TFr_entrada.CarregaDadosProdutos(cod_produto: string);
 begin
+  if Trim(cod_produto) = '' then
+    Exit;
+
   with Q_produto do
   begin
     close;
@@ -2560,10 +2639,9 @@ begin
   begin
     close;
     sql.clear;
-    sql.add('select p.nom_produto, p.unidade, p.qtd_embalagem, p.custo, p.ipi, p.IMPOSTOS, p.GERAL, p.qtd_estoque, p.preco_venda, s.SUBCATEGORIA, s.IMAGEM_BD from produto p '
-      + 'left outer join SUBCATEGORIA s on (s.ID = p.SUBCATEGORIA) ' +
-      'where p.cod_produto =  ' + QuotedStr(cod_produto) +
-      ' and (p.status = ''N'' OR P.COD_PRODUTO IN (SELECT PRA.COD_PRODUTO FROM PRODUTO_REPRESENTANTE_INATIVOS PRA )) ');
+    sql.add('select p.nom_produto, p.unidade, p.qtd_embalagem, p.custo, p.ipi, p.IMPOSTOS, p.GERAL, p.qtd_estoque, p.preco_venda, s.SUBCATEGORIA, s.IMAGEM_BD from produto p ' +
+            'left outer join SUBCATEGORIA s on (s.ID = p.SUBCATEGORIA) ' +
+            'where p.cod_produto =  ' + QuotedStr(cod_produto));
     open;
   end;
   if Q_produto.RecordCount > 0 then
@@ -3635,6 +3713,8 @@ var
   MDIAVEN: Integer;
   MNUMTIT, MNUMORI, FLANOR: string;
   cmd: string;
+  totalMerc, vlFrete: Double;
+  codFop: string;
 begin
   try
     if not gerar_cp then
@@ -3659,16 +3739,25 @@ begin
     { if not importar_xml then
       begin }
     FLANOR := 'NOV';
-    CTPAR := strtoint(PrQtd_parcelas.Text);
+    // qtd de parcelas vem somente do prazo de pagamento (como no vendas_industria2)
+    dao.Geral1('select qtd_parcelas from prazo where id=' + QuotedStr(Prcod_prazo_pgto.Text));
+    if dao.Q1.IsEmpty then
+      raise Exception.Create('Prazo de pagamento nao informado');
+    CTPAR := dao.Q1.fieldbyname('qtd_parcelas').AsInteger;
+    if CTPAR <= 0 then
+      raise Exception.Create('Prazo de pagamento sem quantidade de parcelas');
     i := 1;
     MDIAVEN := 0;
-    // le o total direto da entrada1 (q_entrada1 pode estar fechado neste ponto)
-    dao.Geral1('select total_mercadorias from entrada1 where nr_documento=' +
+    // le os valores da entrada direto do banco (nao depende do dataset da tela)
+    dao.Geral1('select total_mercadorias, cod_fop, vl_frete from entrada1 where nr_documento=' +
       QuotedStr(PrNr_documento.Text) + ' and cod_fornecedor=' +
       QuotedStr(Prcod_fornecedor.Text));
-    MVLRPAR := Fmfun.arredonda(dao.Q1.fieldbyname('total_mercadorias').AsFloat / CTPAR);
+    totalMerc := dao.Q1.fieldbyname('total_mercadorias').AsFloat;
+    codFop := dao.Q1.fieldbyname('cod_fop').AsString;
+    vlFrete := dao.Q1.fieldbyname('vl_frete').AsFloat;
+    MVLRPAR := Fmfun.arredonda(totalMerc / CTPAR);
     MNEWVLR := MVLRPAR * CTPAR;
-    MVLRDIF := dao.Q1.fieldbyname('total_mercadorias').AsFloat - MNEWVLR;
+    MVLRDIF := totalMerc - MNEWVLR;
     sequencia := 1;
     CTPGT := 1;
     for i := 1 to CTPAR do
@@ -3687,7 +3776,7 @@ begin
       FLANOR := 'FIM';
       // preenche a cr1.
 
-      if (q_entrada1.fieldbyname('cod_fop').AsString = '1') then
+      if (codFop = '1') then
       // or (q_venda1.FieldByName('cod_fop').AsString = '2') then
       begin
         FORMATSETTINGS.DecimalSeparator := '.';
@@ -3699,7 +3788,7 @@ begin
           + ' , ' + QuotedStr(stringreplace(floattostr(MVLRPAR), ',', '.',
           [rfReplaceAll])) + ',' + QuotedStr(stringreplace(floattostr(MVLRPAR),
           ',', '.', [rfReplaceAll])) + ',' +
-          QuotedStr(q_entrada1.fieldbyname('cod_fop').AsString) + ' , ' +
+          QuotedStr(codFop) + ' , ' +
           QuotedStr(stringreplace(floattostr(MVLRPAR), ',', '.', [rfReplaceAll])
           ) + ' , ' + QuotedStr('0') + ')';
         dao.Execsql(cmd);
@@ -3713,8 +3802,7 @@ begin
           + ' , ' + QuotedStr(MNUMTIT) + ',' + QuotedStr(inttostr(sequencia)) +
           ' , ' + QuotedStr(FormatDateTime('dd.mm.yyyy', now + MDIAVEN)) + ' , '
           + QuotedStr(stringreplace(floattostr(MVLRPAR), ',', '.',
-          [rfReplaceAll])) + ',' + QuotedStr(q_entrada1.fieldbyname('cod_fop')
-          .AsString) + ' , ' + QuotedStr(stringreplace(floattostr(MVLRPAR), ',',
+          [rfReplaceAll])) + ',' + QuotedStr(codFop) + ' , ' + QuotedStr(stringreplace(floattostr(MVLRPAR), ',',
           '.', [rfReplaceAll])) + ')';
         dao.Execsql(cmd);
         FORMATSETTINGS.DecimalSeparator := ',';
@@ -3731,11 +3819,9 @@ begin
         + ' values (41,' + PrNr_documento.Text + ',' + Prcod_fornecedor.Text +
         ' , ' + QuotedStr(MNUMTIT) + ',' + QuotedStr(inttostr(sequencia)) +
         ' , ' + QuotedStr(FormatDateTime('dd.mm.yyyy', now + MDIAVEN)) + ' , ' +
-        QuotedStr(stringreplace(floattostr(q_entrada1.fieldbyname('vl_frete')
-        .AsFloat), ',', '.', [rfReplaceAll])) + ',' +
-        QuotedStr(q_entrada1.fieldbyname('cod_fop').AsString) + ' , ' +
-        QuotedStr(stringreplace(floattostr(q_entrada1.fieldbyname('vl_frete')
-        .AsFloat), ',', '.', [rfReplaceAll])) + ')';
+        QuotedStr(stringreplace(floattostr(vlFrete), ',', '.', [rfReplaceAll])) + ',' +
+        QuotedStr(codFop) + ' , ' +
+        QuotedStr(stringreplace(floattostr(vlFrete), ',', '.', [rfReplaceAll])) + ')';
       dao.Execsql(cmd);
       FORMATSETTINGS.DecimalSeparator := ',';
     end;
@@ -5623,7 +5709,10 @@ end;
 
 procedure TFr_entrada.BtnNFEClick(Sender: TObject);
 var
-  NodePai, NodeFilho, NodeSec, NodeFat, NodeDup, NodeTmp, NodeAux, NodeEAN: IXMLNode;
+  NodePai, NodeFilho, NodeSec, NodeFat, NodeDup, NodeTmp, NodeAux, NodeEAN, NodeIPI: IXMLNode;
+  ProdForm: TFr_produtos;
+  vinc_cod, ncm_item, nome_xml, unid_xml, custo_xml, ipi_xml: string;
+  escolha: Integer;
   data: Tdate;
   data_arr, arquivo: TStringList;
   produto, duplicata, EAN, ProdutoVinculado: string;
@@ -5670,6 +5759,7 @@ var
       Application.CreateForm(TFr_produto_fornecedor_unidade,
         Fr_produto_fornecedor_unidade);
       Fr_produto_fornecedor_unidade.modo_insert := true;
+      Fr_produto_fornecedor_unidade.nome_produto := produto;
       Fr_produto_fornecedor_unidade.unidade := unidade;
       Fr_produto_fornecedor_unidade.id := id;
       Fr_produto_fornecedor_unidade.ShowModal;
@@ -5706,10 +5796,10 @@ var
 
 begin
 
-  importar_xml := true;
   // busca xml;
-
-  DlgXml.Execute;
+  if not DlgXml.Execute then
+    Exit;
+  importar_xml := true;
 
   // XMLGeral.DOMVendor := GetDOMVendor('Open XML');
   XMLGeral.Active := true;
@@ -5990,6 +6080,24 @@ begin
               stringreplace(NodeAux.childNodes['ICMS'].childNodes['ICMS00']
               .childNodes['pICMS'].NodeValue, '.', ',', [rfReplaceAll]);
 
+        // IPI do item: <imposto><IPI><IPITrib><pIPI> / <vIPI>
+        mmEntradas2ipi_item.Value := 0;
+        mmEntradas2vlr_ipi_item.Value := 0;
+        NodeIPI := NodeAux.childNodes.FindNode('IPI');
+        if NodeIPI <> nil then
+          NodeIPI := NodeIPI.childNodes.FindNode('IPITrib');
+        if NodeIPI <> nil then
+        begin
+          if NodeIPI.childNodes.FindNode('pIPI') <> nil then
+            mmEntradas2ipi_item.AsString :=
+              stringreplace(NodeIPI.childNodes.FindNode('pIPI').Text, '.', ',',
+              [rfReplaceAll]);
+          if NodeIPI.childNodes.FindNode('vIPI') <> nil then
+            mmEntradas2vlr_ipi_item.AsString :=
+              stringreplace(NodeIPI.childNodes.FindNode('vIPI').Text, '.', ',',
+              [rfReplaceAll]);
+        end;
+
         dao.Geral1
           ('SELECT a.ID, a.COD_PRODUTO, a.COD_FORNECEDOR, a.COD_PRODUTO_FORNECEDOR FROM PRODUTO_FORNECEDOR a WHERE a.COD_FORNECEDOR = '
           + Prcod_fornecedor.Text + ' AND A.COD_PRODUTO_FORNECEDOR =' +
@@ -6006,21 +6114,57 @@ begin
         end
         else
         begin
-          Application.CreateForm(Tfm_produto_fornecedor, fm_produto_fornecedor);
-          fm_produto_fornecedor.produto_servico := servico;
+          ncm_item := '';
+          if NodeTmp.childNodes.FindNode('NCM') <> nil then
+            ncm_item := Fmfun.TratarCodigoNCM(NodeTmp.childNodes.FindNode('NCM').Text, 0);
 
-          fm_produto_fornecedor.EmCOD_PRODUTO_FORNECEDOR.Text :=
-            NodeTmp.childNodes['cProd'].Text;
-          fm_produto_fornecedor.lbProdutoFornecedor.Caption :=
-            NodeTmp.childNodes['xProd'].Text;
-          fm_produto_fornecedor.EmCOD_PRODUTO_FORNECEDOR.Enabled := false;
+          vinc_cod := '';
+          escolha := MessageDlg('Produto do fornecedor ' + NodeTmp.childNodes['cProd'].Text +
+            ' - ' + NodeTmp.childNodes['xProd'].Text + ' nao esta vinculado.' + #13#10 +
+            #13#10 + 'Sim: cadastrar novo produto com os dados do XML.' + #13#10 +
+            'Nao: vincular a um produto ja cadastrado.' + #13#10 +
+            'Cancelar: nao lancar este item.', mtConfirmation, [mbYes, mbNo, mbCancel], 0);
 
-          fm_produto_fornecedor.ShowModal;
-
-          if fm_produto_fornecedor.ModalResult = mrok then
+          if escolha = mrYes then
           begin
-            Emcod_produto.Text := fm_produto_fornecedor.Emcod_produto.Text;
-            mmEntradas2COD_PRODUTO.AsString := fm_produto_fornecedor.Emcod_produto.Text;
+            // tags opcionais: evita acesso a no nulo (access violation)
+            nome_xml := '';
+            unid_xml := '';
+            custo_xml := '';
+            ipi_xml := '';
+            if NodeTmp.childNodes.FindNode('xProd') <> nil then
+              nome_xml := NodeTmp.childNodes.FindNode('xProd').Text;
+            if NodeTmp.childNodes.FindNode('uCom') <> nil then
+              unid_xml := NodeTmp.childNodes.FindNode('uCom').Text;
+            if NodeTmp.childNodes.FindNode('vUnCom') <> nil then
+              custo_xml := stringreplace(NodeTmp.childNodes.FindNode('vUnCom').Text, '.', ',', [rfReplaceAll]);
+            if (NodeIPI <> nil) and (NodeIPI.childNodes.FindNode('pIPI') <> nil) then
+              ipi_xml := stringreplace(NodeIPI.childNodes.FindNode('pIPI').Text, '.', ',', [rfReplaceAll]);
+
+            Application.CreateForm(TFr_produtos, ProdForm);
+            ProdForm.PrepararInclusao(nome_xml, unid_xml, ncm_item, custo_xml, ipi_xml, Prcod_fornecedor.Text);
+            ProdForm.ShowModal;
+            vinc_cod := ProdForm.Prcod_produto.Text;
+            ProdForm.Free;
+          end
+          else if escolha = mrNo then
+          begin
+            Application.CreateForm(Tfm_produto_fornecedor, fm_produto_fornecedor);
+            fm_produto_fornecedor.produto_servico := servico;
+            fm_produto_fornecedor.EmCOD_PRODUTO_FORNECEDOR.Text :=
+              NodeTmp.childNodes['cProd'].Text;
+            fm_produto_fornecedor.lbProdutoFornecedor.Caption :=
+              NodeTmp.childNodes['xProd'].Text;
+            fm_produto_fornecedor.EmCOD_PRODUTO_FORNECEDOR.Enabled := false;
+            fm_produto_fornecedor.ShowModal;
+            if fm_produto_fornecedor.ModalResult = mrok then
+              vinc_cod := fm_produto_fornecedor.Emcod_produto.Text;
+          end;
+
+          if vinc_cod <> '' then
+          begin
+            Emcod_produto.Text := vinc_cod;
+            mmEntradas2COD_PRODUTO.AsString := vinc_cod;
             ProdutoVinculado := mmEntradas2COD_PRODUTO.AsString;
             dao.Exec_sql.sql.clear;
             dao.Exec_sql.sql.add
@@ -6132,7 +6276,6 @@ begin
     until NodeTmp = nil;
   end;
 
-  PrQtd_parcelas.Value := parcelas;
   Prtot_itens.Value := item;
   ativa_cp1(PrNr_documento.Text, Prcod_fornecedor.Text);
 end;
@@ -6226,30 +6369,36 @@ begin
   Fmfun.GraficoCusto(Emcod_produto.Text);
 end;
 
+procedure TFr_entrada.AtualizarItem;
+begin
+  if mmEntradas2.IsEmpty then Exit;
+
+  CarregaDadosProdutos(mmEntradas2COD_PRODUTO.AsString);
+  CarregaFoto(mmEntradas2COD_PRODUTO.AsString);
+end;
+
+
+
 procedure TFr_entrada.DBGrid1CellClick(Column: TColumn);
 begin
-  CarregaDadosProdutos(Emcod_produto.Text);
-  CarregaFoto(mmEntradas2COD_PRODUTO.AsString);
+  AtualizarItem;
 end;
 
 procedure TFr_entrada.DBGrid1Enter(Sender: TObject);
 begin
-  CarregaDadosProdutos(Emcod_produto.Text);
-  CarregaFoto(mmEntradas2COD_PRODUTO.AsString);
+  AtualizarItem;
 end;
 
 procedure TFr_entrada.DBGrid1KeyDown(Sender: TObject; var Key: Word;
   Shift: TShiftState);
 begin
-  CarregaDadosProdutos(Emcod_produto.Text);
-  CarregaFoto(mmEntradas2COD_PRODUTO.AsString);
+  AtualizarItem;
 end;
 
 procedure TFr_entrada.DBGrid1KeyUp(Sender: TObject; var Key: Word;
   Shift: TShiftState);
 begin
-  CarregaDadosProdutos(Emcod_produto.Text);
-  CarregaFoto(mmEntradas2COD_PRODUTO.AsString);
+  AtualizarItem;
 end;
 
 procedure TFr_entrada.EmVolumeKeyPress(Sender: TObject; var Key: Char);
@@ -6278,25 +6427,6 @@ begin
   if (Key in [',']) and (Pos(FORMATSETTINGS.DecimalSeparator,
     EmCusto_final.Text) <> 0) then
     Key := #0;
-end;
-
-procedure TFr_entrada.EmIcmsKeyPress(Sender: TObject; var Key: Char);
-begin
-  if (Key in [',']) and (Pos(FORMATSETTINGS.DecimalSeparator, EmIcms.Text) <> 0)
-  then
-    Key := #0;
-end;
-
-procedure TFr_entrada.Emsub_totalKeyPress(Sender: TObject; var Key: Char);
-begin
-  if (Key in [',']) and (Pos(FORMATSETTINGS.DecimalSeparator, Emsub_total.Text)
-    <> 0) then
-    Key := #0;
-end;
-
-procedure TFr_entrada.PrQtd_parcelasEnter(Sender: TObject);
-begin
-  qtd_parcela := PrQtd_parcelas.AsInteger;
 end;
 
 procedure TFr_entrada.EmID_VEICULOExit(Sender: TObject);
@@ -6392,6 +6522,28 @@ begin
   if Key = VK_F9 then
     EmID_VEICULOButtonClick(self);
 end;
+
+procedure TFr_entrada.emipi_itemExit(Sender: TObject);
+begin
+  CalcularImpostosItem;
+end;
+
+procedure TFr_entrada.CalcularImpostosItem;
+var
+  vl_icms, vl_ipi, sub_total: real;
+begin
+  if (BtNovEm.Enabled = false) or (BtAltEm.Enabled = false) then
+  begin
+    sub_total := (mmEntradas2QTD_ENTRADA.Value * mmEntradas2CUSTO.Value);
+    vl_icms := sub_total * (mmEntradas2ICMS.Value / 100);
+    mmEntradas2VALOR_ICMS.Value := vl_icms;
+    vl_ipi := sub_total * (mmEntradas2ipi_item.Value / 100);
+    mmEntradas2vlr_ipi_item.Value := vl_ipi;
+    mmEntradas2sub_total.Value := sub_total + vl_ipi;
+  end;
+end;
+
+
 
 procedure TFr_entrada.sbParcClick(Sender: TObject);
 begin
